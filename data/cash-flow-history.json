@@ -17876,8 +17876,8 @@
             "method": "cumulative-difference",
             "concept": "NetCashProvidedByUsedInOperatingActivities",
             "startDate": "2025-08-01",
-            "filed": "2025-12-03",
-            "accession": "0000104169-25-000191",
+            "filed": "2026-11-30",
+            "accession": "0000104169-26-000174",
             "nativeCurrency": "USD",
             "nativeValue": 9100000000,
             "basis": "reported-cash-flow"
@@ -17888,8 +17888,8 @@
             "method": "cumulative-difference",
             "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
             "startDate": "2025-08-01",
-            "filed": "2025-12-03",
-            "accession": "0000104169-25-000191",
+            "filed": "2026-11-30",
+            "accession": "0000104169-26-000174",
             "nativeCurrency": "USD",
             "nativeValue": 7218000000,
             "basis": "reported-cash-flow"
@@ -19953,14 +19953,28 @@
         },
         "2026Q4": {
           "operatingCashFlow": {
-            "source": "https://stockanalysis.com/stocks/wmt/financials/cash-flow-statement/?p=quarterly",
+            "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000104169.json",
             "periodEnd": "2026-10-31",
-            "method": "reported-quarter"
+            "method": "cumulative-difference",
+            "concept": "NetCashProvidedByUsedInOperatingActivities",
+            "startDate": "2026-08-01",
+            "filed": "2026-11-30",
+            "accession": "0000104169-26-000174",
+            "nativeCurrency": "USD",
+            "nativeValue": 9726000000,
+            "basis": "reported-cash-flow"
           },
           "capex": {
-            "source": "https://stockanalysis.com/stocks/wmt/financials/cash-flow-statement/?p=quarterly",
+            "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000104169.json",
             "periodEnd": "2026-10-31",
-            "method": "reported-quarter"
+            "method": "cumulative-difference",
+            "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+            "startDate": "2026-08-01",
+            "filed": "2026-11-30",
+            "accession": "0000104169-26-000174",
+            "nativeCurrency": "USD",
+            "nativeValue": 8440000000,
+            "basis": "reported-cash-flow"
           }
         }
       },
