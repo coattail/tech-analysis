@@ -930,20 +930,29 @@
     },
     "salesforce": {
       "first": "2005Q1",
-      "last": "2026Q3",
-      "expected": 87,
+      "last": "2026Q4",
+      "expected": 88,
       "metrics": {
         "operatingCashFlow": {
           "present": 87,
-          "missing": []
+          "missing": [
+            "2026Q4"
+          ],
+          "reason": "No verified standalone quarter available in SEC facts, provider history, or published overrides."
         },
         "capex": {
           "present": 87,
-          "missing": []
+          "missing": [
+            "2026Q4"
+          ],
+          "reason": "No verified standalone quarter available in SEC facts, provider history, or published overrides."
         },
         "freeCashFlow": {
           "present": 87,
-          "missing": []
+          "missing": [
+            "2026Q4"
+          ],
+          "reason": "No verified standalone quarter available in SEC facts, provider history, or published overrides."
         }
       }
     },
@@ -1005,11 +1014,11 @@
     },
     "snowflake": {
       "first": "2018Q4",
-      "last": "2026Q3",
-      "expected": 32,
+      "last": "2026Q4",
+      "expected": 33,
       "metrics": {
         "operatingCashFlow": {
-          "present": 30,
+          "present": 31,
           "missing": [
             "2018Q4",
             "2019Q1"
@@ -1017,7 +1026,7 @@
           "reason": "Public IPO filings and released drafts disclose annual or half-year cash flows for these early periods, without sufficient standalone-quarter facts to separate them accurately."
         },
         "capex": {
-          "present": 30,
+          "present": 31,
           "missing": [
             "2018Q4",
             "2019Q1"
@@ -1025,7 +1034,7 @@
           "reason": "Public IPO filings and released drafts disclose annual or half-year cash flows for these early periods, without sufficient standalone-quarter facts to separate them accurately."
         },
         "freeCashFlow": {
-          "present": 30,
+          "present": 31,
           "missing": [
             "2018Q4",
             "2019Q1"

@@ -70895,24 +70895,40 @@
               "https://www.sec.gov/Archives/edgar/data/1640147/000164014720000023/snow-20201031.htm"
             ]
           }
+        },
+        "2026Q4": {
+          "operatingCashFlow": {
+            "source": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm",
+            "periodEnd": "2026-10-31",
+            "method": "earnings-release",
+            "basis": "reported-quarter",
+            "filed": "2026-12-02"
+          },
+          "capex": {
+            "source": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm",
+            "periodEnd": "2026-10-31",
+            "method": "earnings-release",
+            "basis": "reported-quarter",
+            "filed": "2026-12-02"
+          }
         }
       },
       "reportingCurrency": "USD",
       "coverage": {
         "operatingCashFlow": {
-          "count": 30,
+          "count": 31,
           "first": "2019Q2",
-          "last": "2026Q3"
+          "last": "2026Q4"
         },
         "capex": {
-          "count": 30,
+          "count": 31,
           "first": "2019Q2",
-          "last": "2026Q3"
+          "last": "2026Q4"
         },
         "freeCashFlow": {
-          "count": 30,
+          "count": 31,
           "first": "2019Q2",
-          "last": "2026Q3"
+          "last": "2026Q4"
         }
       }
     },
