@@ -1,7 +1,7 @@
 window.FINANCIAL_SOURCE_DATA = {
   "meta": {
     "source": "SEC Company Facts + StockAnalysis + Macrotrends historical Operating Income/TTM reconstruction + SK hynix official earnings / archived statements / FRED DEXKOUS",
-    "generatedAt": "2026-12-02T22:48:18.598Z",
+    "generatedAt": "2026-12-03T11:16:45.747Z",
     "periodicity": "quarterly",
     "periodRange": "2004Q2-2026Q4",
     "note": "Sources: SEC CompanyFacts, CompaniesMarketCap, StockAnalysis, and audited historical SEC backfills. Revenue and net income are quarterly reported values in USD; P/E reflects period valuation metrics; ROE is calculated as net income divided by net assets; revenue growth is year-over-year. Views support quarterly, annual, and rolling annual (TTM). Rolling annual values are emitted only when all four source quarters are auditable and present; 2004Q2-Q4 are included as calculation context so early 2005 TTM values can be real where source coverage exists, while incomplete windows remain null. Points without auditable values remain null; forecast values are shown only when explicit company guidance exists. Microsoft net income corrected for 2005Q1-2006Q4 using SEC primary filings (10-Q/10-K, USD millions) with fiscal-year bridge for CY Q2 (FY[Jul-Jun] minus adjacent quarters); Microsoft ROE recalculated accordingly. Added Broadcom (AVGO) and Tesla (TSLA) with SEC CompanyFacts quarterly fundamentals plus CompaniesMarketCap quarterly P/E; missing fiscal-Q4 flows are bridged from annual filings minus Q1-Q3. Gross margin is added as quarterly gross profit divided by revenue (SEC primary tags, with annual bridge for missing fiscal Q4 where possible; TSMC uses IFRS annual gross margin fallback when quarterly SEC points are unavailable). Gross margin gaps backfilled from SEC CompanyFacts quarterly facts with fiscal/calendar year-end Q4 bridge where auditable annual values exist; unresolved earliest-start quarters without sufficient filing granularity remain null. TSMC quarterly gross margin corrected from SEC 6-K press release exhibits (actual quarterly margins), replacing prior annual-flat fallback where available.",
@@ -38838,7 +38838,7 @@ window.FINANCIAL_SOURCE_DATA = {
         "2026Q1": 5464000000,
         "2026Q2": 6701000000,
         "2026Q3": 1269000000,
-        "2026Q4": null
+        "2026Q4": 1634000000
       },
       "capex": {
         "2004Q2": 278000,
@@ -38931,7 +38931,7 @@ window.FINANCIAL_SOURCE_DATA = {
         "2026Q1": 141000000,
         "2026Q2": 145000000,
         "2026Q3": 171000000,
-        "2026Q4": null
+        "2026Q4": 168000000
       },
       "freeCashFlow": {
         "2004Q2": 6382000,
@@ -39024,7 +39024,7 @@ window.FINANCIAL_SOURCE_DATA = {
         "2026Q1": 5323000000,
         "2026Q2": 6556000000,
         "2026Q3": 1098000000,
-        "2026Q4": null
+        "2026Q4": 1466000000
       }
     },
     "servicenow": {

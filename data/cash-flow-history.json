@@ -65477,8 +65477,8 @@
             "method": "reported-quarter",
             "concept": "NetCashProvidedByUsedInOperatingActivities",
             "startDate": "2025-08-01",
-            "filed": "2025-12-04",
-            "accession": "0001108524-25-000238",
+            "filed": "2026-12-03",
+            "accession": "0001108524-26-000260",
             "nativeCurrency": "USD",
             "nativeValue": 2316000000,
             "basis": "reported-cash-flow"
@@ -65489,8 +65489,8 @@
             "method": "reported-quarter",
             "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
             "startDate": "2025-08-01",
-            "filed": "2025-12-04",
-            "accession": "0001108524-25-000238",
+            "filed": "2026-12-03",
+            "accession": "0001108524-26-000260",
             "nativeCurrency": "USD",
             "nativeValue": 139000000,
             "basis": "reported-cash-flow"
@@ -67571,24 +67571,50 @@
             "precision": 10,
             "periodEndPrecision": "month"
           }
+        },
+        "2026Q4": {
+          "operatingCashFlow": {
+            "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001108524.json",
+            "periodEnd": "2026-10-31",
+            "method": "reported-quarter",
+            "concept": "NetCashProvidedByUsedInOperatingActivities",
+            "startDate": "2026-08-01",
+            "filed": "2026-12-03",
+            "accession": "0001108524-26-000260",
+            "nativeCurrency": "USD",
+            "nativeValue": 1634000000,
+            "basis": "reported-cash-flow"
+          },
+          "capex": {
+            "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001108524.json",
+            "periodEnd": "2026-10-31",
+            "method": "reported-quarter",
+            "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+            "startDate": "2026-08-01",
+            "filed": "2026-12-03",
+            "accession": "0001108524-26-000260",
+            "nativeCurrency": "USD",
+            "nativeValue": 168000000,
+            "basis": "reported-cash-flow"
+          }
         }
       },
       "reportingCurrency": "USD",
       "coverage": {
         "operatingCashFlow": {
-          "count": 90,
+          "count": 91,
           "first": "2004Q2",
-          "last": "2026Q3"
+          "last": "2026Q4"
         },
         "capex": {
-          "count": 90,
+          "count": 91,
           "first": "2004Q2",
-          "last": "2026Q3"
+          "last": "2026Q4"
         },
         "freeCashFlow": {
-          "count": 90,
+          "count": 91,
           "first": "2004Q2",
-          "last": "2026Q3"
+          "last": "2026Q4"
         }
       }
     },
