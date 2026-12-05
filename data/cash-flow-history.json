@@ -70253,8 +70253,8 @@
             "method": "cumulative-difference",
             "concept": "NetCashProvidedByUsedInOperatingActivities",
             "startDate": "2025-08-01",
-            "filed": "2025-12-05",
-            "accession": "0001640147-25-000211",
+            "filed": "2026-12-04",
+            "accession": "0001640147-26-000051",
             "nativeCurrency": "USD",
             "nativeValue": 137519000,
             "basis": "reported-cash-flow"
@@ -70265,8 +70265,8 @@
             "method": "cumulative-difference",
             "concept": "PaymentsToAcquirePropertyPlantAndEquipment + PaymentsToDevelopSoftware + PaymentsToAcquireIntangibleAssets",
             "startDate": "2025-08-01",
-            "filed": "2025-12-05",
-            "accession": "0001640147-25-000211",
+            "filed": "2026-12-04",
+            "accession": "0001640147-26-000051",
             "nativeCurrency": "USD",
             "nativeValue": 23905000,
             "basis": "cash-capital-spending-including-capitalized-intangibles"
@@ -70924,18 +70924,28 @@
         },
         "2026Q4": {
           "operatingCashFlow": {
-            "source": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm",
+            "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001640147.json",
             "periodEnd": "2026-10-31",
-            "method": "earnings-release",
-            "basis": "reported-quarter",
-            "filed": "2026-12-02"
+            "method": "cumulative-difference",
+            "concept": "NetCashProvidedByUsedInOperatingActivities",
+            "startDate": "2026-08-01",
+            "filed": "2026-12-04",
+            "accession": "0001640147-26-000051",
+            "nativeCurrency": "USD",
+            "nativeValue": 170054000,
+            "basis": "reported-cash-flow"
           },
           "capex": {
-            "source": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm",
+            "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001640147.json",
             "periodEnd": "2026-10-31",
-            "method": "earnings-release",
-            "basis": "reported-quarter",
-            "filed": "2026-12-02"
+            "method": "cumulative-difference",
+            "concept": "PaymentsToAcquirePropertyPlantAndEquipment + PaymentsToAcquireIntangibleAssets",
+            "startDate": "2026-08-01",
+            "filed": "2026-12-04",
+            "accession": "0001640147-26-000051",
+            "nativeCurrency": "USD",
+            "nativeValue": 4301000,
+            "basis": "cash-capital-spending-including-capitalized-intangibles"
           }
         }
       },
