@@ -12932,24 +12932,40 @@
             "precision": 10000,
             "periodEndPrecision": "month"
           }
+        },
+        "2026Q4": {
+          "operatingCashFlow": {
+            "source": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm",
+            "periodEnd": "2026-11-01",
+            "method": "earnings-release",
+            "basis": "reported-quarter",
+            "filed": "2026-12-09"
+          },
+          "capex": {
+            "source": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm",
+            "periodEnd": "2026-11-01",
+            "method": "earnings-release",
+            "basis": "reported-quarter",
+            "filed": "2026-12-09"
+          }
         }
       },
       "reportingCurrency": "USD",
       "coverage": {
         "operatingCashFlow": {
-          "count": 80,
+          "count": 81,
           "first": "2006Q1",
-          "last": "2026Q3"
+          "last": "2026Q4"
         },
         "capex": {
-          "count": 80,
+          "count": 81,
           "first": "2006Q1",
-          "last": "2026Q3"
+          "last": "2026Q4"
         },
         "freeCashFlow": {
-          "count": 80,
+          "count": 81,
           "first": "2006Q1",
-          "last": "2026Q3"
+          "last": "2026Q4"
         }
       }
     },
@@ -74114,24 +74130,40 @@
             "precision": 10000,
             "periodEndPrecision": "month"
           }
+        },
+        "2026Q4": {
+          "operatingCashFlow": {
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm",
+            "periodEnd": "2026-11-27",
+            "method": "earnings-release",
+            "basis": "reported-quarter",
+            "filed": "2026-12-09"
+          },
+          "capex": {
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm",
+            "periodEnd": "2026-11-27",
+            "method": "earnings-release",
+            "basis": "reported-quarter",
+            "filed": "2026-12-09"
+          }
         }
       },
       "reportingCurrency": "USD",
       "coverage": {
         "operatingCashFlow": {
-          "count": 90,
+          "count": 91,
           "first": "2004Q2",
-          "last": "2026Q3"
+          "last": "2026Q4"
         },
         "capex": {
-          "count": 87,
+          "count": 88,
           "first": "2005Q1",
-          "last": "2026Q3"
+          "last": "2026Q4"
         },
         "freeCashFlow": {
-          "count": 87,
+          "count": 88,
           "first": "2005Q1",
-          "last": "2026Q3"
+          "last": "2026Q4"
         }
       }
     },
