@@ -193,8 +193,8 @@
             "method": "cumulative-difference",
             "concept": "NetCashProvidedByUsedInOperatingActivities",
             "startDate": "2025-07-28",
-            "filed": "2025-11-19",
-            "accession": "0001045810-25-000230",
+            "filed": "2026-12-09",
+            "accession": "0001045810-26-000101",
             "nativeCurrency": "USD",
             "nativeValue": 23751000000,
             "basis": "reported-cash-flow"
@@ -205,8 +205,8 @@
             "method": "cumulative-difference",
             "concept": "PaymentsToAcquireProductiveAssets",
             "startDate": "2025-07-28",
-            "filed": "2025-11-19",
-            "accession": "0001045810-25-000230",
+            "filed": "2026-12-09",
+            "accession": "0001045810-26-000101",
             "nativeCurrency": "USD",
             "nativeValue": 1636000000,
             "basis": "reported-cash-flow"

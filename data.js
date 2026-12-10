@@ -1,42 +1,31 @@
 window.FINANCIAL_SOURCE_DATA = {
   "meta": {
     "source": "SEC Company Facts + StockAnalysis + Macrotrends historical Operating Income/TTM reconstruction + SK hynix official earnings / archived statements / FRED DEXKOUS",
-    "generatedAt": "2026-12-10T00:10:02.913Z",
+    "generatedAt": "2026-12-10T00:55:08.901Z",
     "periodicity": "quarterly",
     "periodRange": "2004Q2-2026Q4",
     "note": "Sources: SEC CompanyFacts, CompaniesMarketCap, StockAnalysis, and audited historical SEC backfills. Revenue and net income are quarterly reported values in USD; P/E reflects period valuation metrics; ROE is calculated as net income divided by net assets; revenue growth is year-over-year. Views support quarterly, annual, and rolling annual (TTM). Rolling annual values are emitted only when all four source quarters are auditable and present; 2004Q2-Q4 are included as calculation context so early 2005 TTM values can be real where source coverage exists, while incomplete windows remain null. Points without auditable values remain null; forecast values are shown only when explicit company guidance exists. Microsoft net income corrected for 2005Q1-2006Q4 using SEC primary filings (10-Q/10-K, USD millions) with fiscal-year bridge for CY Q2 (FY[Jul-Jun] minus adjacent quarters); Microsoft ROE recalculated accordingly. Added Broadcom (AVGO) and Tesla (TSLA) with SEC CompanyFacts quarterly fundamentals plus CompaniesMarketCap quarterly P/E; missing fiscal-Q4 flows are bridged from annual filings minus Q1-Q3. Gross margin is added as quarterly gross profit divided by revenue (SEC primary tags, with annual bridge for missing fiscal Q4 where possible; TSMC uses IFRS annual gross margin fallback when quarterly SEC points are unavailable). Gross margin gaps backfilled from SEC CompanyFacts quarterly facts with fiscal/calendar year-end Q4 bridge where auditable annual values exist; unresolved earliest-start quarters without sufficient filing granularity remain null. TSMC quarterly gross margin corrected from SEC 6-K press release exhibits (actual quarterly margins), replacing prior annual-flat fallback where available.",
     "autoRefresh": {
       "source": "StockAnalysis quarterly financials / ratios / balance sheet + CompaniesMarketCap quarterly P/E",
-      "refreshedAt": "2026-12-08T21:58:04.677Z",
+      "refreshedAt": "2026-12-10T00:55:08.901Z",
       "updatedCompanies": [
         "iren",
         "nvidia",
         "avgo",
         "walmart",
-        "berkshire",
-        "jpmorgan",
-        "exxon",
         "visa",
         "micron",
         "oracle",
         "amd",
         "costco",
         "caterpillar",
-        "chevron",
         "palantir",
         "cisco",
-        "abbvie",
-        "homedepot",
-        "crowdstrike",
         "salesforce",
-        "datadog",
-        "snowflake",
-        "cloudflare",
         "adobe",
-        "zoom",
         "coreweave"
       ],
-      "changedPoints": 1828,
+      "changedPoints": 759,
       "changedPeriods": [
         "2004Q2",
         "2004Q3",
@@ -50,7 +39,6 @@ window.FINANCIAL_SOURCE_DATA = {
         "2009Q2",
         "2010Q2",
         "2011Q2",
-        "2013Q1",
         "2018Q1",
         "2018Q2",
         "2018Q3",
@@ -113,286 +101,286 @@ window.FINANCIAL_SOURCE_DATA = {
     },
     "marketCaps": {
       "alphabet": {
-        "value": 3498257700000,
+        "value": 3473546760000,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/googl/statistics/",
-        "retrievedAt": "2026-12-08T21:58:05.108Z"
+        "retrievedAt": "2026-12-10T00:55:09.100Z"
       },
       "nvidia": {
-        "value": 3135729420000,
+        "value": 3207204540000,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/nvda/statistics/",
-        "retrievedAt": "2026-12-08T21:58:04.953Z"
+        "retrievedAt": "2026-12-10T00:55:09.100Z"
       },
       "spacex": {
-        "value": 1835141233679,
+        "value": 1873915170568,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/spcx/statistics/",
-        "retrievedAt": "2026-12-08T21:58:04.933Z"
+        "retrievedAt": "2026-12-10T00:55:09.099Z"
       },
       "apple": {
         "value": 5145119037100,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/aapl/statistics/",
-        "retrievedAt": "2026-12-08T21:58:05.286Z"
+        "retrievedAt": "2026-12-10T00:55:09.219Z"
       },
       "avgo": {
-        "value": 1489563463075,
+        "value": 1510233280390,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/avgo/statistics/",
-        "retrievedAt": "2026-12-08T21:58:05.317Z"
+        "retrievedAt": "2026-12-10T00:55:09.342Z"
       },
       "amazon": {
-        "value": 2805252470726,
+        "value": 2784923770710,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/amzn/statistics/",
-        "retrievedAt": "2026-12-08T21:58:05.262Z"
+        "retrievedAt": "2026-12-10T00:55:09.196Z"
       },
       "microsoft": {
-        "value": 3541403657958,
+        "value": 3400380223415,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/msft/statistics/",
-        "retrievedAt": "2026-12-08T21:58:05.290Z"
+        "retrievedAt": "2026-12-10T00:55:09.236Z"
       },
       "meta": {
-        "value": 1688704096557,
+        "value": 1664547616716,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/meta/statistics/",
-        "retrievedAt": "2026-12-08T21:58:05.480Z"
+        "retrievedAt": "2026-12-10T00:55:09.420Z"
       },
       "berkshire": {
-        "value": 1227185063575,
+        "value": 1226982223088,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/brk.b/statistics/",
-        "retrievedAt": "2026-12-08T21:58:05.686Z"
+        "retrievedAt": "2026-12-10T00:55:09.514Z"
       },
       "tsmc": {
-        "value": 1674983681163,
+        "value": 1663336967217,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/tsm/statistics/",
-        "retrievedAt": "2026-12-08T21:58:05.501Z"
+        "retrievedAt": "2026-12-10T00:55:09.428Z"
       },
       "walmart": {
-        "value": 1000181932816,
+        "value": 999469270526,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/wmt/statistics/",
-        "retrievedAt": "2026-12-08T21:58:05.494Z"
+        "retrievedAt": "2026-12-10T00:55:09.440Z"
       },
       "tsla": {
-        "value": 1441570822906,
+        "value": 1379591578313,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/tsla/statistics/",
-        "retrievedAt": "2026-12-08T21:58:05.512Z"
+        "retrievedAt": "2026-12-10T00:55:09.440Z"
       },
       "exxon": {
-        "value": 663852660537,
+        "value": 666177817330,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/xom/statistics/",
-        "retrievedAt": "2026-12-08T21:58:05.699Z"
+        "retrievedAt": "2026-12-10T00:55:09.551Z"
       },
       "visa": {
-        "value": 825200961161,
+        "value": 829445142848,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/v/statistics/",
-        "retrievedAt": "2026-12-08T21:58:05.905Z"
+        "retrievedAt": "2026-12-10T00:55:09.629Z"
       },
       "jpmorgan": {
-        "value": 827302030339,
+        "value": 830382537369,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/jpm/statistics/",
-        "retrievedAt": "2026-12-08T21:58:05.736Z"
+        "retrievedAt": "2026-12-10T00:55:09.529Z"
       },
       "lilly": {
-        "value": 1268518677113,
+        "value": 1253901451151,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/lly/statistics/",
-        "retrievedAt": "2026-12-08T21:58:05.688Z"
+        "retrievedAt": "2026-12-10T00:55:09.525Z"
       },
       "jnj": {
-        "value": 644773981645,
+        "value": 641740770710,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/jnj/statistics/",
-        "retrievedAt": "2026-12-08T21:58:06.104Z"
+        "retrievedAt": "2026-12-10T00:55:09.739Z"
       },
       "micron": {
-        "value": 754901558292,
+        "value": 838807252052,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/mu/statistics/",
-        "retrievedAt": "2026-12-08T21:58:05.928Z"
+        "retrievedAt": "2026-12-10T00:55:09.656Z"
       },
       "skhynix": {
-        "value": 701062128331,
+        "value": 693632650561,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/skhy/statistics/",
-        "retrievedAt": "2026-12-08T21:58:05.926Z"
+        "retrievedAt": "2026-12-10T00:55:09.641Z"
       },
       "asml": {
-        "value": 507033050870,
+        "value": 491471331708,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/asml/statistics/",
-        "retrievedAt": "2026-12-08T21:58:05.910Z"
+        "retrievedAt": "2026-12-10T00:55:09.634Z"
       },
       "mastercard": {
-        "value": 590160834907,
+        "value": 589524876344,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/ma/statistics/",
-        "retrievedAt": "2026-12-08T21:58:06.116Z"
+        "retrievedAt": "2026-12-10T00:55:09.755Z"
       },
       "amd": {
-        "value": 693930783571,
+        "value": 725218621316,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/amd/statistics/",
-        "retrievedAt": "2026-12-08T21:58:06.102Z"
+        "retrievedAt": "2026-12-10T00:55:09.747Z"
       },
       "costco": {
-        "value": 481176434905,
+        "value": 479133608606,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/cost/statistics/",
-        "retrievedAt": "2026-12-08T21:58:06.298Z"
+        "retrievedAt": "2026-12-10T00:55:09.835Z"
       },
       "oracle": {
-        "value": 302978867910,
+        "value": 309744294370,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/orcl/statistics/",
-        "retrievedAt": "2026-12-08T21:58:06.124Z"
+        "retrievedAt": "2026-12-10T00:55:09.751Z"
       },
       "netflix": {
-        "value": 244162138192,
+        "value": 246133174626,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/nflx/statistics/",
-        "retrievedAt": "2026-12-08T21:58:06.279Z"
+        "retrievedAt": "2026-12-10T00:55:09.857Z"
       },
       "caterpillar": {
-        "value": 257583197632,
+        "value": 262827214807,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/cat/statistics/",
-        "retrievedAt": "2026-12-08T21:58:06.302Z"
+        "retrievedAt": "2026-12-10T00:55:09.842Z"
       },
       "bankofamerica": {
-        "value": 321135727139,
+        "value": 320445706239,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/bac/statistics/",
-        "retrievedAt": "2026-12-08T21:58:06.293Z"
+        "retrievedAt": "2026-12-10T00:55:09.843Z"
       },
       "chevron": {
-        "value": 414543845591,
+        "value": 414387745296,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/cvx/statistics/",
-        "retrievedAt": "2026-12-08T21:58:06.508Z"
+        "retrievedAt": "2026-12-10T00:55:09.957Z"
       },
       "abbvie": {
-        "value": 514217259578,
+        "value": 515330857851,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/abbv/statistics/",
-        "retrievedAt": "2026-12-08T21:58:06.505Z"
+        "retrievedAt": "2026-12-10T00:55:09.955Z"
       },
       "homedepot": {
-        "value": 347681658422,
+        "value": 349866954843,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/hd/statistics/",
-        "retrievedAt": "2026-12-08T21:58:06.678Z"
+        "retrievedAt": "2026-12-10T00:55:10.051Z"
       },
       "cisco": {
-        "value": 461305862010,
+        "value": 475340977545,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/csco/statistics/",
-        "retrievedAt": "2026-12-08T21:58:06.482Z"
+        "retrievedAt": "2026-12-10T00:55:09.941Z"
       },
       "palantir": {
-        "value": 444359524155,
+        "value": 453973419076,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/pltr/statistics/",
-        "retrievedAt": "2026-12-08T21:58:06.496Z"
+        "retrievedAt": "2026-12-10T00:55:09.968Z"
       },
       "sap": {
-        "value": 244915710519,
+        "value": 240743754984,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/sap/statistics/",
-        "retrievedAt": "2026-12-08T21:58:06.666Z"
+        "retrievedAt": "2026-12-10T00:55:10.043Z"
       },
       "ibm": {
-        "value": 270484123183,
+        "value": 268026809090,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/ibm/statistics/",
-        "retrievedAt": "2026-12-08T21:58:06.867Z"
+        "retrievedAt": "2026-12-10T00:55:10.051Z"
       },
       "salesforce": {
-        "value": 145970480000,
+        "value": 139116920000,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/crm/statistics/",
-        "retrievedAt": "2026-12-08T21:58:07.106Z"
+        "retrievedAt": "2026-12-10T00:55:10.164Z"
       },
       "crowdstrike": {
-        "value": 265100343097,
+        "value": 253908064879,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/crwd/statistics/",
-        "retrievedAt": "2026-12-08T21:58:06.695Z"
+        "retrievedAt": "2026-12-10T00:55:10.050Z"
       },
       "servicenow": {
-        "value": 89437307890,
+        "value": 87164269660,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/now/statistics/",
-        "retrievedAt": "2026-12-08T21:58:07.051Z"
+        "retrievedAt": "2026-12-10T00:55:10.145Z"
       },
       "datadog": {
-        "value": 68193715900,
+        "value": 66731493592,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/ddog/statistics/",
-        "retrievedAt": "2026-12-08T21:58:07.029Z"
+        "retrievedAt": "2026-12-10T00:55:10.161Z"
       },
       "snowflake": {
-        "value": 106153079520,
+        "value": 104003540160,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/snow/statistics/",
-        "retrievedAt": "2026-12-08T21:58:07.040Z"
+        "retrievedAt": "2026-12-10T00:55:10.169Z"
       },
       "cloudflare": {
-        "value": 134755487880,
+        "value": 125293932348,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/net/statistics/",
-        "retrievedAt": "2026-12-08T21:58:07.288Z"
+        "retrievedAt": "2026-12-10T00:55:10.263Z"
       },
       "adobe": {
-        "value": 85849736000,
+        "value": 80992520000,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/adbe/statistics/",
-        "retrievedAt": "2026-12-08T21:58:07.268Z"
+        "retrievedAt": "2026-12-10T00:55:10.285Z"
       },
       "zoom": {
-        "value": 27713513223,
+        "value": 26019426992,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/zm/statistics/",
-        "retrievedAt": "2026-12-08T21:58:07.303Z"
+        "retrievedAt": "2026-12-10T00:55:10.263Z"
       },
       "coreweave": {
-        "value": 24953361236,
+        "value": 26104541485,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/crwv/statistics/",
-        "retrievedAt": "2026-12-08T21:58:07.286Z"
+        "retrievedAt": "2026-12-10T00:55:10.276Z"
       },
       "nebius": {
-        "value": 27103724047,
+        "value": 29322459765,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/nbis/statistics/",
-        "retrievedAt": "2026-12-08T21:58:07.474Z"
+        "retrievedAt": "2026-12-10T00:55:10.359Z"
       },
       "sharonai": {
-        "value": 845368866,
+        "value": 921555956,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/shaz/statistics/",
-        "retrievedAt": "2026-12-08T21:58:07.468Z"
+        "retrievedAt": "2026-12-10T00:55:10.381Z"
       },
       "chronoscale": {
-        "value": 1638421335,
+        "value": 1342777307,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/chrn/statistics/",
-        "retrievedAt": "2026-12-08T21:58:07.490Z"
+        "retrievedAt": "2026-12-10T00:55:10.367Z"
       },
       "iren": {
-        "value": 5665171036,
+        "value": 6064066974,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/iren/statistics/",
-        "retrievedAt": "2026-12-08T21:58:04.964Z"
+        "retrievedAt": "2026-12-10T00:55:09.100Z"
       }
     },
     "earningsWatch": {
@@ -7279,7 +7267,7 @@ window.FINANCIAL_SOURCE_DATA = {
         "2021Q3": 2444000000,
         "2021Q4": 2671000000,
         "2022Q1": 2970000000,
-        "2022Q2": 3221000000,
+        "2022Q2": 1868000000,
         "2022Q3": 499000000,
         "2022Q4": 601000000,
         "2023Q1": 1256000000,
@@ -9376,7 +9364,7 @@ window.FINANCIAL_SOURCE_DATA = {
         "2026Q1": 68.13,
         "2026Q2": 69.478,
         "2026Q3": 69.12912709945591,
-        "2026Q4": 67.67394616556628
+        "2026Q4": 67.674
       },
       "periodEndDates": {
         "2008Q4": "2008-10-31",
@@ -9547,25 +9535,25 @@ window.FINANCIAL_SOURCE_DATA = {
         "2021Q1": 1837000000,
         "2021Q2": 1975000000,
         "2021Q3": 2126000000,
-        "2021Q4": 2607000000,
-        "2022Q1": 3127000000,
-        "2022Q2": 3413000000,
-        "2022Q3": 3745000000,
-        "2022Q4": 4001000000,
-        "2023Q1": 4115000000,
-        "2023Q2": 4017000000,
-        "2023Q3": 4069000000,
-        "2023Q4": 4253000000,
-        "2024Q1": 2795000000,
-        "2024Q2": 3310000000,
-        "2024Q3": 4149000000,
-        "2024Q4": 5544000000,
-        "2025Q1": 6446000000,
-        "2025Q2": 6033000000,
-        "2025Q3": 6100000000,
-        "2025Q4": 7878000000,
-        "2026Q1": 8679000000,
-        "2026Q2": 10869000000,
+        "2021Q4": 2581000000,
+        "2022Q1": 3108000000,
+        "2022Q2": 3394000000,
+        "2022Q3": 3737000000,
+        "2022Q4": 3986000000,
+        "2023Q1": 4103000000,
+        "2023Q2": 4008000000,
+        "2023Q3": 3856000000,
+        "2023Q4": 4240000000,
+        "2024Q1": 2083000000,
+        "2024Q2": 2965000000,
+        "2024Q3": 3788000000,
+        "2024Q4": 4627000000,
+        "2025Q1": 6260000000,
+        "2025Q2": 5829000000,
+        "2025Q3": 5887000000,
+        "2025Q4": 7508000000,
+        "2026Q1": 8563000000,
+        "2026Q2": 10788000000,
         "2026Q3": 15955000000,
         "2026Q4": 19436000000
       },
@@ -11534,7 +11522,7 @@ window.FINANCIAL_SOURCE_DATA = {
         "2026Q1": 23.978,
         "2026Q2": 24.263,
         "2026Q3": 26.143335,
-        "2026Q4": 25.330050043688935
+        "2026Q4": 25.33005
       },
       "revenueGrowth": {
         "2004Q2": null,
@@ -11627,7 +11615,7 @@ window.FINANCIAL_SOURCE_DATA = {
         "2026Q1": 5.638315718839121,
         "2026Q2": 7.136802434428378,
         "2026Q3": 6.9342816500711235,
-        "2026Q4": 6.224932356035073
+        "2026Q4": 6.2249323560350796
       },
       "forecastFlags": {
         "revenue": [],
@@ -11882,11 +11870,11 @@ window.FINANCIAL_SOURCE_DATA = {
         "2021Q2": 6909000000,
         "2021Q3": 7354000000,
         "2021Q4": 5792000000,
-        "2022Q1": 8387000000,
+        "2022Q1": 5887000000,
         "2022Q2": 5318000000,
         "2022Q3": 6854000000,
-        "2022Q4": 5995000000,
-        "2023Q1": 6361000000,
+        "2022Q4": 2695000000,
+        "2023Q1": 5561000000,
         "2023Q2": 6240000000,
         "2023Q3": 7316000000,
         "2023Q4": 6202000000,
@@ -11896,11 +11884,11 @@ window.FINANCIAL_SOURCE_DATA = {
         "2024Q4": 6708000000,
         "2025Q1": 7859000000,
         "2025Q2": 7135000000,
-        "2025Q3": 7686000000,
+        "2025Q3": 7286000000,
         "2025Q4": 6696000000,
         "2026Q1": 8708000000,
         "2026Q2": 7493000000,
-        "2026Q3": 6483000000,
+        "2026Q3": 9383000000,
         "2026Q4": 7770000000
       },
       "operatingCashFlow": {
@@ -17622,26 +17610,26 @@ window.FINANCIAL_SOURCE_DATA = {
         "2021Q1": 3581000000,
         "2021Q2": 4064000000,
         "2021Q3": 4315000000,
-        "2021Q4": 4924000000,
-        "2022Q1": 4862000000,
-        "2022Q2": 4865000000,
-        "2022Q3": 5090000000,
-        "2022Q4": 5431000000,
+        "2021Q4": 4776000000,
+        "2022Q1": 4802000000,
+        "2022Q2": 4148000000,
+        "2022Q3": 5087000000,
+        "2022Q4": 5090000000,
         "2023Q1": 5336000000,
-        "2023Q2": 5481000000,
-        "2023Q3": 5679000000,
-        "2023Q4": 5963000000,
-        "2024Q1": 5841000000,
-        "2024Q2": 5833000000,
-        "2024Q3": 6359000000,
-        "2024Q4": 6530000000,
-        "2025Q1": 6435000000,
-        "2025Q2": 6792000000,
-        "2025Q3": 7051000000,
-        "2025Q4": 7445000000,
-        "2026Q1": 7563000000,
-        "2026Q2": 7693000000,
-        "2026Q3": 7736000000
+        "2023Q2": 5024000000,
+        "2023Q3": 5550000000,
+        "2023Q4": 5954000000,
+        "2024Q1": 5354000000,
+        "2024Q2": 5938000000,
+        "2024Q3": 6349000000,
+        "2024Q4": 6234000000,
+        "2025Q1": 5435000000,
+        "2025Q2": 6177000000,
+        "2025Q3": 6148000000,
+        "2025Q4": 6737000000,
+        "2026Q1": 7234000000,
+        "2026Q2": 6877000000,
+        "2026Q3": 7262000000
       },
       "operatingCashFlow": {
         "2004Q2": null,
@@ -19968,18 +19956,18 @@ window.FINANCIAL_SOURCE_DATA = {
         "2021Q1": 663000000,
         "2021Q2": 1799000000,
         "2021Q3": 2955000000,
-        "2021Q4": 2674000000,
-        "2022Q1": 2551000000,
-        "2022Q2": 2999000000,
-        "2022Q3": 1501000000,
-        "2022Q4": -196000000,
-        "2023Q1": -2217000000,
-        "2023Q2": -1649000000,
-        "2023Q3": 456000000,
+        "2021Q4": 2631000000,
+        "2022Q1": 2546000000,
+        "2022Q2": 3004000000,
+        "2022Q3": 1521000000,
+        "2022Q4": -209000000,
+        "2023Q1": -2303000000,
+        "2023Q2": -1761000000,
+        "2023Q3": -1472000000,
         "2023Q4": -1128000000,
         "2024Q1": 191000000,
         "2024Q2": 719000000,
-        "2024Q3": 1523000000,
+        "2024Q3": 1522000000,
         "2024Q4": 2174000000,
         "2025Q1": 1773000000,
         "2025Q2": 2169000000,
@@ -22338,24 +22326,24 @@ window.FINANCIAL_SOURCE_DATA = {
         "2021Q2": 4541000000,
         "2021Q3": 3427000000,
         "2021Q4": -824000000,
-        "2022Q1": 3848000000,
-        "2022Q2": 4609000000,
-        "2022Q3": 2789000000,
-        "2022Q4": 3232000000,
-        "2023Q1": 3355000000,
-        "2023Q2": 4296000000,
-        "2023Q3": 3441000000,
-        "2023Q4": 3723000000,
-        "2024Q1": 3849000000,
-        "2024Q2": 4752000000,
-        "2024Q3": 4061000000,
-        "2024Q4": 4304000000,
-        "2025Q1": 4422000000,
-        "2025Q2": 5189000000,
-        "2025Q3": 4679000000,
-        "2025Q4": 5138000000,
-        "2026Q1": 5617000000,
-        "2026Q2": 6945000000,
+        "2022Q1": 3822000000,
+        "2022Q2": 4502000000,
+        "2022Q3": 2623000000,
+        "2022Q4": 3071000000,
+        "2023Q1": 3260000000,
+        "2023Q2": 4140000000,
+        "2023Q3": 3296000000,
+        "2023Q4": 3622000000,
+        "2024Q1": 3750000000,
+        "2024Q2": 4686000000,
+        "2024Q3": 3991000000,
+        "2024Q4": 4220000000,
+        "2025Q1": 4358000000,
+        "2025Q2": 5109000000,
+        "2025Q3": 4277000000,
+        "2025Q4": 4731000000,
+        "2026Q1": 5464000000,
+        "2026Q2": 6133000000,
         "2026Q3": 6728000000
       },
       "operatingCashFlow": {
@@ -23528,7 +23516,7 @@ window.FINANCIAL_SOURCE_DATA = {
         "2021Q1": 662000000,
         "2021Q2": 831000000,
         "2021Q3": 948000000,
-        "2021Q4": 1174000000,
+        "2021Q4": 1207000000,
         "2022Q1": 951000000,
         "2022Q2": 526000000,
         "2022Q3": -64000000,
@@ -23540,7 +23528,7 @@ window.FINANCIAL_SOURCE_DATA = {
         "2024Q1": 36000000,
         "2024Q2": 269000000,
         "2024Q3": 724000000,
-        "2024Q4": 1057000000,
+        "2024Q4": 871000000,
         "2025Q1": 806000000,
         "2025Q2": -134000000,
         "2025Q3": 1270000000,
@@ -25826,13 +25814,13 @@ window.FINANCIAL_SOURCE_DATA = {
         "2021Q1": 1340000000,
         "2021Q2": 1663000000,
         "2021Q3": 2275000000,
-        "2021Q4": 1811000000,
+        "2021Q4": 1693000000,
         "2022Q1": 1812000000,
         "2022Q2": 1791000000,
-        "2022Q3": 2615000000,
+        "2022Q3": 2497000000,
         "2022Q4": 1751000000,
         "2023Q1": 1903000000,
-        "2023Q2": 1977000000,
+        "2023Q2": 1679000000,
         "2023Q3": 2781000000,
         "2023Q4": 1984000000,
         "2024Q1": 2062000000,
@@ -25845,7 +25833,7 @@ window.FINANCIAL_SOURCE_DATA = {
         "2025Q4": 2463000000,
         "2026Q1": 2606000000,
         "2026Q2": 2815000000,
-        "2026Q3": 3627000000
+        "2026Q3": 3801000000
       },
       "operatingCashFlow": {
         "2004Q2": 345970000,
@@ -29009,8 +28997,8 @@ window.FINANCIAL_SOURCE_DATA = {
         "2024Q2": 39.18,
         "2024Q3": 37.5,
         "2024Q4": 36.35,
-        "2025Q1": 31.265351954523123,
-        "2025Q2": 29.82074959261271,
+        "2025Q1": 37.083304091515195,
+        "2025Q2": 34.77578610658458,
         "2025Q3": 33.82,
         "2025Q4": 30.45,
         "2026Q1": 35.078955,
@@ -29359,26 +29347,26 @@ window.FINANCIAL_SOURCE_DATA = {
         "2021Q1": 1814000000,
         "2021Q2": 1789000000,
         "2021Q3": 1664000000,
-        "2021Q4": 2526000000,
-        "2022Q1": 1943000000,
-        "2022Q2": 2019000000,
-        "2022Q3": 2501000000,
-        "2022Q4": 3293000000,
-        "2023Q1": 3297000000,
-        "2023Q2": 3634000000,
-        "2023Q3": 3437000000,
-        "2023Q4": 3300000000,
-        "2024Q1": 3501000000,
-        "2024Q2": 3745000000,
-        "2024Q3": 3206000000,
-        "2024Q4": 3111000000,
-        "2025Q1": 2625000000,
-        "2025Q2": 2925000000,
-        "2025Q3": 3130000000,
-        "2025Q4": 3066000000,
-        "2026Q1": 3166000000,
-        "2026Q2": 4557000000,
-        "2026Q3": 4176000000
+        "2021Q4": 1611000000,
+        "2022Q1": 1855000000,
+        "2022Q2": 1944000000,
+        "2022Q3": 2425000000,
+        "2022Q4": 1680000000,
+        "2023Q1": 2731000000,
+        "2023Q2": 3652000000,
+        "2023Q3": 3449000000,
+        "2023Q4": 3134000000,
+        "2024Q1": 3519000000,
+        "2024Q2": 3482000000,
+        "2024Q3": 3147000000,
+        "2024Q4": 2924000000,
+        "2025Q1": 2579000000,
+        "2025Q2": 2860000000,
+        "2025Q3": 3052000000,
+        "2025Q4": 2660000000,
+        "2026Q1": 3085000000,
+        "2026Q2": 4295000000,
+        "2026Q3": 4214000000
       },
       "operatingCashFlow": {
         "2004Q2": -2390000000,
@@ -30823,7 +30811,7 @@ window.FINANCIAL_SOURCE_DATA = {
         "2022Q2": 473010000,
         "2022Q3": 477880000,
         "2022Q4": 508624000,
-        "2023Q1": 525186000.00000006,
+        "2023Q1": 525186000,
         "2023Q2": 533317000,
         "2023Q3": 558159000,
         "2023Q4": 608350000,
@@ -31075,11 +31063,11 @@ window.FINANCIAL_SOURCE_DATA = {
         "2022Q2": 25.920424233711888,
         "2022Q3": 21.862775598884088,
         "2022Q4": 17.501218619113953,
-        "2023Q1": 17.66052733574248,
+        "2023Q1": 17.660527335742465,
         "2023Q2": 12.749624743662924,
         "2023Q3": 16.798987193437682,
         "2023Q4": 19.607018150932713,
-        "2024Q1": 20.783493847893876,
+        "2024Q1": 20.78349384789389,
         "2024Q2": 27.154019091834687,
         "2024Q3": 29.983750150046852,
         "2024Q4": 36.02679378647161,
@@ -32032,7 +32020,7 @@ window.FINANCIAL_SOURCE_DATA = {
         "2024Q4": 65.89841774438263,
         "2025Q1": 65.12043456507755,
         "2025Q2": 65.57353876599052,
-        "2025Q3": 63.115927213248824,
+        "2025Q3": 63.24541675185715,
         "2025Q4": 65.4773903110932,
         "2026Q1": 64.96840185028341,
         "2026Q2": 63.63234644277508,
@@ -32383,26 +32371,26 @@ window.FINANCIAL_SOURCE_DATA = {
         "2021Q2": 3465000000,
         "2021Q3": 3575000000,
         "2021Q4": 3438000000,
-        "2022Q1": 3490000000,
+        "2022Q1": 3487000000,
         "2022Q2": 3610000000,
-        "2022Q3": 3438000000,
+        "2022Q3": 3434000000,
         "2022Q4": 3540000000,
-        "2023Q1": 3535000000,
-        "2023Q2": 4033000000,
-        "2023Q3": 4474000000,
-        "2023Q4": 4430000000,
-        "2024Q1": 3108000000,
-        "2024Q2": 2782000000,
-        "2024Q3": 2648000000,
-        "2024Q4": 3032000000,
-        "2025Q1": 3123000000,
-        "2025Q2": 3236000000,
-        "2025Q3": 3103000000,
-        "2025Q4": 3513000000,
-        "2026Q1": 3817000000,
-        "2026Q2": 3959000000,
-        "2026Q3": 4782000000,
-        "2026Q4": 5628000000
+        "2023Q1": 3292000000,
+        "2023Q2": 3946000000,
+        "2023Q3": 4253000000,
+        "2023Q4": 4276000000,
+        "2024Q1": 3096000000,
+        "2024Q2": 2191000000,
+        "2024Q3": 2618000000,
+        "2024Q4": 2358000000,
+        "2025Q1": 3113000000,
+        "2025Q2": 3202000000,
+        "2025Q3": 3087000000,
+        "2025Q4": 3363000000,
+        "2026Q1": 3781000000,
+        "2026Q2": 3960000000,
+        "2026Q3": 4264000000,
+        "2026Q4": 5598000000
       },
       "operatingCashFlow": {
         "2004Q2": 2410000000,
@@ -38732,22 +38720,22 @@ window.FINANCIAL_SOURCE_DATA = {
         "2022Q2": 20000000,
         "2022Q3": 193000000,
         "2022Q4": 460000000,
-        "2023Q1": 1185000000,
-        "2023Q2": 1123000000,
-        "2023Q3": 1525000000,
-        "2023Q4": 1556000000,
-        "2024Q1": 1795000000,
-        "2024Q2": 1717000000,
-        "2024Q3": 1882000000,
-        "2024Q4": 1949000000,
-        "2025Q1": 2118000000,
-        "2025Q2": 1978000000,
-        "2025Q3": 2336000000,
-        "2025Q4": 2448000000,
-        "2026Q1": 2155000000,
-        "2026Q2": 2427000000,
-        "2026Q3": 2425000000,
-        "2026Q4": 2728000000
+        "2023Q1": 357000000,
+        "2023Q2": 412000000,
+        "2023Q3": 1476000000,
+        "2023Q4": 1501000000,
+        "2024Q1": 1622000000,
+        "2024Q2": 1709000000,
+        "2024Q3": 1783000000,
+        "2024Q4": 1893000000,
+        "2025Q1": 1820000000,
+        "2025Q2": 1942000000,
+        "2025Q3": 2332000000,
+        "2025Q4": 2188000000,
+        "2026Q1": 1869000000,
+        "2026Q2": 2347000000,
+        "2026Q3": 2331000000,
+        "2026Q4": 2657000000
       },
       "operatingCashFlow": {
         "2004Q2": 6660000,
@@ -42778,7 +42766,7 @@ window.FINANCIAL_SOURCE_DATA = {
         "2026Q1": 11.970598529926496,
         "2026Q2": 12.68516941937681,
         "2026Q3": 12.89245156980628,
-        "2026Q4": 10.849208911850173
+        "2026Q4": 10.849208911850178
       },
       "periodEndDates": {
         "2004Q2": "2004-05-31",
@@ -43041,16 +43029,16 @@ window.FINANCIAL_SOURCE_DATA = {
         "2023Q2": 1624000000,
         "2023Q3": 1697000000,
         "2023Q4": 1743000000,
-        "2024Q1": 1907000000,
+        "2024Q1": 907000000,
         "2024Q2": 1885000000,
         "2024Q3": 1992000000,
-        "2024Q4": 2035000000,
+        "2024Q4": 1957000000,
         "2025Q1": 2163000000,
         "2025Q2": 2109000000,
         "2025Q3": 2173000000,
         "2025Q4": 2261000000,
-        "2026Q1": 2480000000,
-        "2026Q2": 2338000000,
+        "2026Q1": 2418000000,
+        "2026Q2": 2238000000,
         "2026Q3": 2354000000,
         "2026Q4": 2418000000
       },
@@ -44067,9 +44055,9 @@ window.FINANCIAL_SOURCE_DATA = {
         "2024Q2": 395371000,
         "2024Q3": 583941000,
         "2024Q4": 747004000,
-        "2025Q1": 982000000,
-        "2025Q2": 1212000000,
-        "2025Q3": 1365000000,
+        "2025Q1": 981632000,
+        "2025Q2": 1212788000,
+        "2025Q3": 1364676000,
         "2025Q4": 1571904000,
         "2026Q1": 2078000000,
         "2026Q2": 2575000000,
@@ -44078,13 +44066,13 @@ window.FINANCIAL_SOURCE_DATA = {
       "earnings": {
         "2023Q4": -170574000,
         "2024Q1": -129248000,
-        "2024Q2": -338617000,
-        "2024Q3": -389167000,
-        "2024Q4": -79968000,
-        "2025Q1": -343000000,
-        "2025Q2": -290000000,
-        "2025Q3": -110000000,
-        "2025Q4": -452004000,
+        "2024Q2": -323021000,
+        "2024Q3": -359807000,
+        "2024Q4": -50924000,
+        "2025Q1": -314641000,
+        "2025Q2": -290509000,
+        "2025Q3": -110124000,
+        "2025Q4": -451726000,
         "2026Q1": -740000000,
         "2026Q2": -626000000,
         "2026Q3": -709000000
@@ -44118,13 +44106,13 @@ window.FINANCIAL_SOURCE_DATA = {
       "roe": {
         "2023Q4": 28.59144707177949,
         "2024Q1": 18.062622719427576,
-        "2024Q2": 32.43644270743529,
-        "2024Q3": 113.12106317236727,
-        "2024Q4": 19.334716318744288,
-        "2025Q1": -17.994641479065095,
-        "2025Q2": -10.911908165380881,
-        "2025Q3": -2.8365034267540037,
-        "2025Q4": -13.553343328335831,
+        "2024Q2": 30.942487116117785,
+        "2024Q3": 104.58684928799194,
+        "2024Q4": 12.31243864815594,
+        "2025Q1": -16.50685711257878,
+        "2025Q2": -10.9310604455746,
+        "2025Q3": -2.839700939707799,
+        "2025Q4": -13.545007496251873,
         "2026Q1": -15.549485185963437,
         "2026Q2": -12.460191082802547,
         "2026Q3": -17.614906832298136
@@ -44135,9 +44123,9 @@ window.FINANCIAL_SOURCE_DATA = {
         "2024Q2": 72.47193142643239,
         "2024Q3": 75.48827706908746,
         "2024Q4": 75.66170997745661,
-        "2025Q1": 73.31975560081466,
-        "2025Q2": 74.17491749174917,
-        "2025Q3": 72.96703296703296,
+        "2025Q1": 73.26961631242665,
+        "2025Q2": 74.21915454308585,
+        "2025Q3": 72.97351166137604,
         "2025Q4": 67.61157169903505,
         "2026Q1": 65.54379210779597,
         "2026Q2": 65.86407766990291,
@@ -44227,13 +44215,13 @@ window.FINANCIAL_SOURCE_DATA = {
         "2024Q2": null,
         "2024Q3": null,
         "2024Q4": 543.9856203177668,
-        "2025Q1": 420.4468847385046,
-        "2025Q2": 206.54752118895922,
-        "2025Q3": 133.756492522361,
+        "2025Q1": 420.2518496533887,
+        "2025Q2": 206.7468276631316,
+        "2025Q3": 133.70100746479525,
         "2025Q4": 110.42778887395517,
-        "2026Q1": 111.60896130346232,
-        "2026Q2": 112.45874587458746,
-        "2026Q3": 168.2051282051282,
+        "2026Q1": 111.68829052027644,
+        "2026Q2": 112.32070238161987,
+        "2026Q3": 168.26880519625172,
         "2026Q4": null
       },
       "periodEndDates": {
@@ -44284,9 +44272,9 @@ window.FINANCIAL_SOURCE_DATA = {
         "2024Q2": 77721000,
         "2024Q3": 117116000,
         "2024Q4": 112316000,
-        "2025Q1": -27000000,
-        "2025Q2": 19000000,
-        "2025Q3": 52000000,
+        "2025Q1": -27470000,
+        "2025Q2": 19209000,
+        "2025Q3": 51850000,
         "2025Q4": -89589000,
         "2026Q1": -144000000,
         "2026Q2": -49000000,
