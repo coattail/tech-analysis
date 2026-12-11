@@ -32,7 +32,9 @@ function normalizeYahooChartPayload(payload) {
 }
 
 const DAY_MS = 86_400_000;
-const CLOSE_PUBLICATION_WINDOW_MS = 150 * 60_000;
+// Nasdaq occasionally finishes publication after the overnight retry.
+// The daily full refresh still requires the completed session to be verified.
+const CLOSE_PUBLICATION_WINDOW_MS = 6 * 60 * 60_000;
 const marketClock = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/New_York",
   year: "numeric",

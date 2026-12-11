@@ -58,10 +58,11 @@ test("blocks a same-date intraday quote and pins a verified endpoint to the offi
 test("the close publication window follows the actual New York session, including half days", () => {
   const cases = {
     "2026-11-23T22:04:09Z": "2026-11-20",
-    "2026-11-23T23:30:00Z": null,
+    "2026-11-24T02:59:59Z": "2026-11-20",
+    "2026-11-24T03:00:00Z": null,
     "2026-08-24T22:25:00Z": "2026-08-21",
-    "2026-11-27T20:29:59Z": "2026-11-25",
-    "2026-11-27T20:30:00Z": null,
+    "2026-11-28T00:00:00Z": null,
+    "2026-11-27T23:59:59Z": "2026-11-25",
   };
   for (const [time, previous] of Object.entries(cases)) {
     const now = new Date(time);
@@ -98,7 +99,8 @@ test("an entirely pending close retains verified prices only during the publicat
   const output = path.join(directory, "step-output");
   const cases = [
     ["2026-11-23T22:04:09Z", "pending", "2026-11-20", 0, true],
-    ["2026-11-24T01:15:00Z", "pending", "2026-11-20", 1, false],
+    ["2026-11-24T01:15:00Z", "pending", "2026-11-20", 0, true],
+    ["2026-11-24T03:00:00Z", "pending", "2026-11-20", 1, false],
     ["2026-11-23T22:04:09Z", "malformed", "2026-11-20", 1, false],
     ["2026-11-23T22:04:09Z", "pending", "2026-11-19", 1, false],
   ];

@@ -14,10 +14,10 @@ UNITS = {"thousands": 1e-6, "millions": 1e-3, "billions": 1}
 UNIT_HEADER = r"\b(?:in|USD)\s+(thousands|millions|billions)\b"
 EQUITY = r"(?:total )?(?:shareholders|stockholders)'? equity|total equity"
 OPERATING_CASH = r"net cash (?:provided by|used in|from)(?: \(?used in\)?)? operating activities"
-CAPEX = (r"(?:(?:purchases?|payments?)(?: related to| to acquire| of| for) (?:property,? plant,? and equipment|"
+CAPEX = (r"(?:(?:(?:purchases?|payments?)(?: related to| to acquire| of| for)|additions to) (?:property,? plant,? and equipment|"
          r"property and equipment|property,? plant and equipment)(?: and intangible assets)?|capital expenditures)")
 NUMBER = r"\(?-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\)?"
-QUARTER = r"(?:three months|quarter|13 weeks|thirteen weeks) ended"
+QUARTER = r"(?:three months|quarter|1[23] weeks|twelve weeks|thirteen weeks) ended"
 MONTH_DAY = r"[A-Za-z]{3,9}\.? \d{1,2},?"
 OTHER_DURATION = r"(?:six|nine|twelve) months ended|(?:fiscal )?year ended"
 GROUPED_PERIOD_DATE = rf"({QUARTER}|{OTHER_DURATION})\s+({MONTH_DAY})"

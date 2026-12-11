@@ -36,6 +36,19 @@ CASH = """
 
 
 class SupplementTest(unittest.TestCase):
+    def test_twelve_week_cash_flows_accept_additions_to_property_and_equipment(self):
+        release = """
+<h2>Condensed Consolidated Statements of Cash Flows</h2><p>(Amounts in millions)</p>
+<table>
+ <tr><td colspan="2">12 Weeks Ended</td></tr>
+ <tr><td></td><td>November 22, 2026</td><td>November 23, 2025</td></tr>
+ <tr><td>Net cash provided by operating activities</td><td>5,426</td><td>4,688</td></tr>
+ <tr><td>Additions to property and equipment</td><td>(2,180)</td><td>(1,526)</td></tr>
+</table>
+"""
+        self.assertEqual(supplement.parse_supplement(release, "2026-11-22"),
+                         {"operatingCashFlowBn": 5.426, "capexBn": 2.18})
+
     def test_cash_flow_matches_grouped_quarter_heading_and_ignores_ytd_columns(self):
         zoom_cash = """
 <h2>Condensed Consolidated Statements of Cash Flows</h2><p>(Unaudited, in thousands)</p>
