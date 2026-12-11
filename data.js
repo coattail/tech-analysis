@@ -1,7 +1,7 @@
 window.FINANCIAL_SOURCE_DATA = {
   "meta": {
     "source": "SEC Company Facts + StockAnalysis + Macrotrends historical Operating Income/TTM reconstruction + SK hynix official earnings / archived statements / FRED DEXKOUS",
-    "generatedAt": "2026-12-11T05:04:10.676Z",
+    "generatedAt": "2026-12-11T05:11:55.062Z",
     "periodicity": "quarterly",
     "periodRange": "2004Q2-2026Q4",
     "note": "Sources: SEC CompanyFacts, CompaniesMarketCap, StockAnalysis, and audited historical SEC backfills. Revenue and net income are quarterly reported values in USD; P/E reflects period valuation metrics; ROE is calculated as net income divided by net assets; revenue growth is year-over-year. Views support quarterly, annual, and rolling annual (TTM). Rolling annual values are emitted only when all four source quarters are auditable and present; 2004Q2-Q4 are included as calculation context so early 2005 TTM values can be real where source coverage exists, while incomplete windows remain null. Points without auditable values remain null; forecast values are shown only when explicit company guidance exists. Microsoft net income corrected for 2005Q1-2006Q4 using SEC primary filings (10-Q/10-K, USD millions) with fiscal-year bridge for CY Q2 (FY[Jul-Jun] minus adjacent quarters); Microsoft ROE recalculated accordingly. Added Broadcom (AVGO) and Tesla (TSLA) with SEC CompanyFacts quarterly fundamentals plus CompaniesMarketCap quarterly P/E; missing fiscal-Q4 flows are bridged from annual filings minus Q1-Q3. Gross margin is added as quarterly gross profit divided by revenue (SEC primary tags, with annual bridge for missing fiscal Q4 where possible; TSMC uses IFRS annual gross margin fallback when quarterly SEC points are unavailable). Gross margin gaps backfilled from SEC CompanyFacts quarterly facts with fiscal/calendar year-end Q4 bridge where auditable annual values exist; unresolved earliest-start quarters without sufficient filing granularity remain null. TSMC quarterly gross margin corrected from SEC 6-K press release exhibits (actual quarterly margins), replacing prior annual-flat fallback where available.",
@@ -374,9 +374,9 @@ window.FINANCIAL_SOURCE_DATA = {
       }
     },
     "earningsWatch": {
-      "updatedAt": "2026-12-11T05:04:10.676Z",
+      "updatedAt": "2026-12-11T05:11:55.062Z",
       "companies": [
-        "avgo"
+        "costco"
       ]
     }
   },
@@ -25016,7 +25016,8 @@ window.FINANCIAL_SOURCE_DATA = {
         "2025Q4": 67307000000,
         "2026Q1": 69597000000,
         "2026Q2": 70527000000,
-        "2026Q3": 95723000000
+        "2026Q3": 95723000000,
+        "2026Q4": 75767000000
       },
       "earnings": {
         "2004Q2": 198658000,
@@ -25108,7 +25109,8 @@ window.FINANCIAL_SOURCE_DATA = {
         "2025Q4": 2001000000,
         "2026Q1": 2035000000,
         "2026Q2": 2192000000,
-        "2026Q3": 2998000000
+        "2026Q3": 2998000000,
+        "2026Q4": 2514000000
       },
       "pe": {
         "2004Q2": 15.891278900715134,
@@ -25292,7 +25294,8 @@ window.FINANCIAL_SOURCE_DATA = {
         "2025Q4": 30303000000,
         "2026Q1": 32087000000,
         "2026Q2": 33509000000,
-        "2026Q3": 35803000000
+        "2026Q3": 35803000000,
+        "2026Q4": 23866000000
       },
       "roe": {
         "2004Q2": 2.731061302811567,
@@ -25384,7 +25387,8 @@ window.FINANCIAL_SOURCE_DATA = {
         "2025Q4": 6.603306603306604,
         "2026Q1": 6.342132327733974,
         "2026Q2": 6.54152615715181,
-        "2026Q3": 8.373599977655504
+        "2026Q3": 8.373599977655504,
+        "2026Q4": 10.533813793681388
       },
       "grossMargin": {
         "2004Q2": 12.452025692012445,
@@ -25460,7 +25464,8 @@ window.FINANCIAL_SOURCE_DATA = {
         "2025Q4": 13.07,
         "2026Q1": 12.76,
         "2026Q2": 12.772413,
-        "2026Q3": 12.737
+        "2026Q3": 12.736750833133105,
+        "2026Q4": 12.888196708329486
       },
       "revenueGrowth": {
         "2004Q2": null,
@@ -25552,8 +25557,8 @@ window.FINANCIAL_SOURCE_DATA = {
         "2025Q4": 8.2959244420846,
         "2026Q1": 9.2180217503884,
         "2026Q2": 11.584526540621788,
-        "2026Q3": 11.104275964529458,
-        "2026Q4": null
+        "2026Q3": 11.104275964529453,
+        "2026Q4": 12.569272141084875
       },
       "forecastFlags": {
         "revenue": [],
@@ -25657,7 +25662,8 @@ window.FINANCIAL_SOURCE_DATA = {
         "2025Q4": "2025-11-23",
         "2026Q1": "2026-02-15",
         "2026Q2": "2026-05-10",
-        "2026Q3": "2026-08-30"
+        "2026Q3": "2026-08-30",
+        "2026Q4": "2026-11-22"
       },
       "reportDates": {
         "2007Q3": "2010-10-18",
@@ -25733,7 +25739,8 @@ window.FINANCIAL_SOURCE_DATA = {
         "2025Q4": "2025-12-17",
         "2026Q1": "2026-03-11",
         "2026Q2": "2026-06-03",
-        "2026Q3": "2026-10-07"
+        "2026Q3": "2026-10-07",
+        "2026Q4": "2026-12-10"
       },
       "operatingIncome": {
         "2005Q1": 388000000,
@@ -25822,7 +25829,8 @@ window.FINANCIAL_SOURCE_DATA = {
         "2025Q4": 2463000000,
         "2026Q1": 2606000000,
         "2026Q2": 2815000000,
-        "2026Q3": 3801000000
+        "2026Q3": 3801000000,
+        "2026Q4": 2920000000
       },
       "operatingCashFlow": {
         "2004Q2": 345970000,
@@ -25915,7 +25923,7 @@ window.FINANCIAL_SOURCE_DATA = {
         "2026Q1": 2996000000,
         "2026Q2": 3449000000,
         "2026Q3": 4684000000,
-        "2026Q4": null
+        "2026Q4": 5426000000
       },
       "capex": {
         "2004Q2": 114230000,
@@ -26008,7 +26016,7 @@ window.FINANCIAL_SOURCE_DATA = {
         "2026Q1": 1289000000,
         "2026Q2": 1413000000,
         "2026Q3": 2207000000,
-        "2026Q4": null
+        "2026Q4": 2180000000
       },
       "freeCashFlow": {
         "2004Q2": 231740000,
@@ -26101,7 +26109,7 @@ window.FINANCIAL_SOURCE_DATA = {
         "2026Q1": 1707000000,
         "2026Q2": 2036000000,
         "2026Q3": 2477000000,
-        "2026Q4": null
+        "2026Q4": 3246000000
       }
     },
     "netflix": {
