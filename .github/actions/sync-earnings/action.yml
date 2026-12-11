@@ -21,8 +21,8 @@ runs:
     - uses: actions/cache/restore@v4
       with:
         path: source-earnings/output/earnings-watch-state.json
-        key: tech-earnings-state-${{ github.run_id }}-${{ github.run_attempt }}
-        restore-keys: tech-earnings-state-
+        key: tech-earnings-state-v2-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: tech-earnings-state-v2-
     - name: Check official early releases for every company
       id: collect
       continue-on-error: true
@@ -37,7 +37,7 @@ runs:
       if: always()
       with:
         path: source-earnings/output/earnings-watch-state.json
-        key: tech-earnings-state-${{ github.run_id }}-${{ github.run_attempt }}
+        key: tech-earnings-state-v2-${{ github.run_id }}-${{ github.run_attempt }}
     - name: Read supplemental financial statements from official releases
       id: supplement
       continue-on-error: true
