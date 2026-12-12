@@ -344,15 +344,16 @@
     visibleLabels,
     allLabels,
     dailyPrices,
+    priceDates = Object.keys(dailyPrices ?? {}),
     frequency,
     allowExtension = true,
   }) {
     if (!Array.isArray(visibleLabels) || visibleLabels.length === 0) return [];
     if (!Array.isArray(allLabels) || allLabels.length === 0) return [...visibleLabels];
-    if (!dailyPrices || typeof dailyPrices !== "object") return [...visibleLabels];
+    if (!priceDates.length) return [...visibleLabels];
     if (!allowExtension) return [...visibleLabels];
 
-    const latestPriceDate = Object.keys(dailyPrices)
+    const latestPriceDate = priceDates
       .filter((date) => dateToUtcMs(date) != null)
       .sort()
       .at(-1);

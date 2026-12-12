@@ -125,7 +125,7 @@ test("checks both the public page's price version and the content fetched at its
   const base = "https://example.test/tech-analysis/";
   const expected = Buffer.from("expected price file");
   const version = createHash("sha256").update(expected).digest("hex").slice(0, 16);
-  const page = key => `<script defer src="price-data.js?v=${key}"></script>`;
+  const page = key => `<script defer src="price-start.js?v=abc" data-src="price-data.js?v=${key}"></script>`;
   const fetchAsset = (key, body) => async url => {
     if (url.pathname === "/tech-analysis/") return new Response(page(key));
     assert.equal(url.href, `${base}price-data.js?v=${version}`);

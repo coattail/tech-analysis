@@ -94,8 +94,11 @@ test("renders a company logo instead of a color dot for every company option", (
   const stylesheet = fs.readFileSync(path.join(__dirname, "../style.css"), "utf8");
 
   assert.match(createToggleBody, /logo\.className = "company-option-logo"/);
-  assert.match(createToggleBody, /image\.src = optionLogoPath/);
-  assert.match(createToggleBody, /--company-logo-mask/);
+  const showLogo = script.match(/function showOptionLogo\(logo\) \{[\s\S]*?\n\}/)?.[0] ?? "";
+  assert.match(createToggleBody, /logo\.dataset\.src = optionLogoPath/);
+  assert.match(createToggleBody, /optionLogoObserver\.observe\(logo\)/);
+  assert.match(showLogo, /image\.src = path/);
+  assert.match(showLogo, /--company-logo-mask/);
   assert.match(createToggleBody, /--company-logo-color/);
   assert.match(createToggleBody, /--company-logo-color-deep/);
   assert.match(createToggleBody, /company\.optionLogoPath \|\| company\.logoPath/);

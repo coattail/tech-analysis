@@ -86,7 +86,8 @@ SpaceX 使用合并口径，包含 Space、Connectivity 和 AI/SI 业务，官�
 - `script.js`：数据聚合、交互逻辑、图表渲染
 - `financial-metrics.js`：同比增速等可复用财务指标计算
 - `data.js`：浏览器直接加载的数据源
-- `price-data.js`：浏览器直接加载的每日复权股价数据源
+- `price-data.js` 保存完整复权股价历史。单家公司数据请求失败时，浏览器会加载这个文件
+- `price-start.js` 由 `node scripts/version-pages-data.mjs .` 生成，包含默认公司的日线和所有公司每季最后一个交易日。手动更新股价后请运行该命令，并一同提交生成文件和 `index.html`
 - `assets/logos/`：单公司视图使用的透明底公司 Logo
 - `assets/vendor/chartjs-4.4.1/`：随站点部署的 Chart.js 4.4.1 图表引擎（含 MIT 许可证），避免手机 App 内置浏览器无法访问外部 CDN 时图表加载失败
 
@@ -207,6 +208,7 @@ node scripts/auto-refresh-data.mjs --company msft,tsm
 
 ```bash
 node scripts/auto-refresh-price-data.mjs
+node scripts/version-pages-data.mjs .
 ```
 
 脚本会从 Yahoo Finance chart 端点拉取每日复权收盘价并写入 `price-data.js`，供单公司营收/营业利润/净利润/经营现金流/自由现金流柱状图的“股价对比”功能使用。刷新时会以行情响应中的最近常规交易时段为基准检查末日期，并自动重试；任一公司仍滞后时默认拒绝写入，避免自动任务把“请求成功但少一个交易日”的数据静默发布。仅在人工确认需要部分刷新时可使用 `--allow-partial`。
@@ -229,7 +231,8 @@ node scripts/auto-refresh-price-data.mjs
 - `main` 分支有新提交时自动触发
 - 将静态文件发布到 GitHub Pages
 - 默认发布文件：`index.html`、`style.css`、`script.js`、`data.js`
-- 新增股价对比功能后，Pages 还会发布 `price-data.js` 与 `price-comparison.js`
+- Pages 运行 `node scripts/version-pages-data.mjs _site --split-prices`，在发布目录生成 `prices/<公司 ID>.json`。切换公司并启用股价对比时按需读取，当前页面内复用。直接从源代码目录启动时，首次对比其他公司会加载完整股价文件
+- 英文和数字字体随站点发布，中文使用系统字体。字体许可证位于 `assets/vendor/` 的对应目录
 
 如果你 fork 本项目，请同步调整 README 中的徽章链接与 Pages 地址。
 

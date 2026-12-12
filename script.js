@@ -91,7 +91,8 @@ const UI_TRANSLATIONS = {
     exporting: "正在导出高清图片（{scale}x）...",
     exportRenderFailed: "导出失败：高清重绘未完成。",
     downloaded: "已下载：{filename}",
-    priceDataNotLoaded: "股价数据文件尚未载入，请刷新页面后重试。",
+    loadingPrices: "正在载入股价，财务图表可正常使用。",
+    priceDataNotLoaded: "股价载入失败，请重新开启股价对比以重试。",
     selectSingleCompany: "请选择单一公司后再开启股价对比。",
     noDailyPrice: "暂无 {company} 的股价日线数据。",
     noPriceInRange: "当前区间暂无可用股价数据，已保留财务柱状图。",
@@ -192,7 +193,8 @@ const UI_TRANSLATIONS = {
     exporting: "Exporting a high-resolution image ({scale}x)...",
     exportRenderFailed: "Export failed: high-resolution rendering did not complete.",
     downloaded: "Downloaded: {filename}",
-    priceDataNotLoaded: "The stock-price data file is not loaded. Refresh the page and try again.",
+    loadingPrices: "Loading stock prices. The financial chart is available.",
+    priceDataNotLoaded: "Stock prices failed to load. Turn the price overlay back on to retry.",
     selectSingleCompany: "Select one company before enabling the price overlay.",
     noDailyPrice: "No daily stock-price data is available for {company}.",
     noPriceInRange: "No stock-price data is available in the current range; the financial bars remain visible.",
@@ -420,7 +422,7 @@ const BAR_CHART_BADGE_VERTICAL_OFFSET = 32;
 const LOGO_MEASURE_MAX_DIMENSION = 512;
 const LOGO_ALPHA_THRESHOLD = 8;
 const companyLogoCache = new Map();
-const companyLogoLoadState = new Map();
+const companyLogoLoadState = new Set();
 const companyLogoBoundsCache = new WeakMap();
 
 function getCompanyLogo(companyId) {
@@ -432,28 +434,15 @@ function loadCompanyLogo(company) {
   if (companyLogoCache.has(company.id) || companyLogoLoadState.has(company.id)) return;
 
   const img = new Image();
-  const loadPromise = new Promise((resolve) => {
-    img.onload = () => {
-      companyLogoCache.set(company.id, img);
-      companyLogoLoadState.delete(company.id);
-      if (state.chart) state.chart.update("none");
-      resolve(img);
-    };
-    img.onerror = () => {
-      companyLogoLoadState.delete(company.id);
-      resolve(null);
-    };
-  });
-
-  companyLogoLoadState.set(company.id, loadPromise);
+  img.onload = () => {
+    companyLogoCache.set(company.id, img);
+    companyLogoLoadState.delete(company.id);
+    if (getSingleVisibleCompanyId() === company.id) state.chart?.draw();
+  };
+  img.onerror = () => companyLogoLoadState.delete(company.id);
+  companyLogoLoadState.add(company.id);
   img.decoding = "async";
   img.src = company.logoPath;
-}
-
-function preloadCompanyLogos() {
-  COMPANIES.forEach((company) => {
-    loadCompanyLogo(company);
-  });
 }
 
 function measureOpaqueLogoBounds(image) {
@@ -2003,7 +1992,7 @@ function getVisibleDataBounds(frequency = state.frequency, metric = state.metric
     && canEnablePriceComparisonForCurrentView();
   const pricePeriods = new Set();
   if (includePriceData) {
-    Object.keys(getSingleCompanyDailyPrices() || {}).forEach((date) => {
+    getPriceCoverageDates().forEach((date) => {
       const year = date.slice(0, 4);
       const month = Number(date.slice(5, 7));
       const label = frequency === "annual"
@@ -2101,7 +2090,7 @@ function syncChartModeControl() {
 function syncPriceComparisonControl() {
   const effectiveChartMode = getEffectiveChartMode();
   const visibleCompanyCount = state.visibleCompanies.size;
-  const hasDailyPrices = Boolean(getSingleCompanyDailyPrices());
+  const hasDailyPrices = hasPriceCoverage();
   const canShow = PriceComparisonUtils.canShowPriceComparison({
     visibleCompanyCount,
     chartMode: effectiveChartMode,
@@ -2115,6 +2104,8 @@ function syncPriceComparisonControl() {
     metric: state.metric,
     hasDailyPrices,
   });
+
+  ensurePriceOverlay();
 
   if (priceComparisonControlEl) {
     priceComparisonControlEl.hidden = !canShow;
@@ -2165,7 +2156,7 @@ function canEnablePriceComparisonForCurrentView() {
     visibleCompanyCount: state.visibleCompanies.size,
     chartMode: getEffectiveChartMode(),
     metric: state.metric,
-  }) && Boolean(getSingleCompanyDailyPrices());
+  }) && hasPriceCoverage();
 }
 
 function shouldReservePriceComparisonLayout(hasPriceOverlay = false) {
@@ -2497,6 +2488,10 @@ async function downloadCurrentChartImage() {
     return;
   }
 
+  if (state.priceComparisonEnabled && pendingPrices.has(getSingleVisibleCompanyId())) {
+    setStatus(t("loadingPrices"));
+    return;
+  }
   const chart = state.chart;
   const sourceCanvas = chart.canvas;
   if (!sourceCanvas) {
@@ -2639,6 +2634,74 @@ function alignRangeWithChartAxis() {
 
   rangeSlidersEl.style.setProperty("--axis-left-pad", `${leftPad}px`);
   rangeSlidersEl.style.setProperty("--axis-right-pad", `${rightPad}px`);
+}
+
+const priceSource = document.getElementById("priceSource");
+const pendingPrices = new Set();
+let fullPriceRequest;
+
+function getPriceCoverageDates() {
+  const id = getSingleVisibleCompanyId();
+  return window.STOCK_PRICE_SOURCE_DATA?.quarterEnds?.[id] ?? Object.keys(getSingleCompanyDailyPrices() ?? {});
+}
+
+function hasPriceCoverage() {
+  // If the startup script failed, keep the toggle available to recover from the full file.
+  return !window.STOCK_PRICE_SOURCE_DATA || getPriceCoverageDates().length > 0;
+}
+
+function loadFullPrices() {
+  if (!fullPriceRequest) {
+    fullPriceRequest = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = priceSource.dataset.src;
+      script.onload = () => { script.remove(); resolve(); };
+      script.onerror = () => { script.remove(); reject(new Error("Price history unavailable")); };
+      document.head.append(script);
+    }).finally(() => { fullPriceRequest = null; });
+  }
+  return fullPriceRequest;
+}
+
+async function loadDailyPrices(id) {
+  if (priceSource.hasAttribute("data-split") && window.STOCK_PRICE_SOURCE_DATA) {
+    try {
+      const version = new URL(priceSource.dataset.src, document.baseURI).search;
+      const response = await fetch(`prices/${id}.json${version}`);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const company = await response.json();
+      if (!company.daily) throw new Error("Missing daily prices");
+      window.STOCK_PRICE_SOURCE_DATA.companies[id] = company;
+      return;
+    } catch (error) {
+      console.warn("Using full price history", error);
+    }
+  }
+  await loadFullPrices();
+  if (!window.STOCK_PRICE_SOURCE_DATA?.companies?.[id]?.daily) throw new Error("Missing daily prices");
+}
+
+async function ensurePriceOverlay() {
+  const id = getSingleVisibleCompanyId();
+  if (!id || !state.priceComparisonEnabled || getSingleCompanyDailyPrices() || pendingPrices.has(id)) return;
+  pendingPrices.add(id);
+  try {
+    await loadDailyPrices(id);
+  } catch (error) {
+    console.error(error);
+  } finally {
+    pendingPrices.delete(id);
+  }
+
+  // A late response may populate the cache, but must never change a different view.
+  if (id !== getSingleVisibleCompanyId() || !state.priceComparisonEnabled) return;
+  if (!getSingleCompanyDailyPrices()) {
+    state.priceComparisonEnabled = false;
+    refreshChart("none");
+    setStatus(t("priceDataNotLoaded"), true);
+    return;
+  }
+  refreshChart("none");
 }
 
 function getSingleCompanyDailyPrices() {
@@ -2837,12 +2900,13 @@ function buildDatasetsForView() {
   const groupedCompanyBars = useBarForFocusedCompanies && visibleCompanyCount > 1;
   const visibleSeriesEncodings = getVisibleSeriesEncodings();
 
-  const datasets = COMPANIES.map((company) => {
+  const companies = COMPANIES.filter(company => state.visibleCompanies.has(company.id));
+  const datasets = companies.map((company) => {
     const series = state.dataByFrequency[state.frequency][metricKey].get(company.id) ?? emptySeries(fullLabels);
     const forecasted = state.forecastFlagsByFrequency[state.frequency][metricKey].get(company.id) ?? new Set();
 
     const fullData = fullLabels.map((label) => series.get(label) ?? null);
-    const useBarDataset = useBarForFocusedCompanies && state.visibleCompanies.has(company.id);
+    const useBarDataset = useBarForFocusedCompanies;
     const seriesEncoding = visibleSeriesEncodings.get(company.id) || {
       color: getBrandSeriesColor(company),
     };
@@ -2877,7 +2941,7 @@ function buildDatasetsForView() {
       pointHitRadius: 10,
       spanGaps: spanGapThreshold,
       tension: useBarDataset ? 0 : 0.18,
-      hidden: !state.visibleCompanies.has(company.id),
+      hidden: false,
     };
   });
 
@@ -2904,7 +2968,7 @@ function buildDatasetsForView() {
     ? PriceComparisonUtils.extendVisibleLabelsThroughLatestPrice({
       visibleLabels: financialVisibleLabels,
       allLabels: fullLabels,
-      dailyPrices: getSingleCompanyDailyPrices(),
+      priceDates: getPriceCoverageDates(),
       frequency: state.frequency,
       allowExtension: PriceComparisonUtils.shouldExtendPriceComparisonLabels({
         rangeEnd: state.rangeEnd,
@@ -3520,6 +3584,8 @@ function updateChartStatus(hasPriceOverlay = false, _hasGrowthOverlay = false) {
     setStatus(hasData ? `${state.loadedStatusText} ${t("sumStatus")}` : t("sumNoData"), !hasData);
   } else if (state.priceComparisonEnabled && hasPriceOverlay && state.loadedStatusText) {
     setStatus(`${state.loadedStatusText} ${t("priceOverlayEnabled", { count: state.lastPriceOverlayPointCount })}`, state.loadedStatusIsError);
+  } else if (state.priceComparisonEnabled && pendingPrices.has(getSingleVisibleCompanyId())) {
+    setStatus(t("loadingPrices"));
   } else if (state.priceComparisonEnabled && !hasPriceOverlay) {
     setStatus(getPriceComparisonUnavailableReason(), true);
   } else if (state.loadedStatusText) {
@@ -3552,6 +3618,22 @@ function rebuildChartForCurrentView() {
   );
 }
 
+function showOptionLogo(logo) {
+  const path = logo.dataset.src;
+  logo.style.setProperty("--company-logo-mask", `url("${path}")`);
+  const image = logo.querySelector("img");
+  if (image) image.src = path;
+}
+
+const optionLogoObserver = typeof IntersectionObserver === "undefined" ? null
+  : new IntersectionObserver((entries, observer) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      showOptionLogo(target);
+      observer.unobserve(target);
+    }
+  }, { root: togglesEl, rootMargin: "120px" });
+
 function createToggle(company) {
   const label = document.createElement("label");
   label.className = "toggle-item";
@@ -3577,7 +3659,7 @@ function createToggle(company) {
 
   const mark = document.createElement("span");
   mark.className = "company-option-logo-mark";
-  mark.style.setProperty("--company-logo-mask", `url("${optionLogoPath}")`);
+  logo.dataset.src = optionLogoPath;
   mark.style.setProperty("--company-logo-color", optionLogoColor);
   mark.style.setProperty(
     "--company-logo-color-deep",
@@ -3590,12 +3672,14 @@ function createToggle(company) {
     logo.classList.toggle("preserve-logo-colors", preserveOptionLogoColors);
     logo.classList.toggle("preserve-light-logo-colors", !preserveOptionLogoColors);
     const image = document.createElement("img");
-    image.src = optionLogoPath;
     image.alt = "";
     image.loading = "lazy";
     image.decoding = "async";
     logo.append(image);
   }
+
+  if (optionLogoObserver) optionLogoObserver.observe(logo);
+  else showOptionLogo(logo);
 
   const text = document.createElement("span");
   text.className = "company-option-name";
@@ -3620,6 +3704,7 @@ function createToggle(company) {
 }
 
 function setupTogglePanel(query = "") {
+  optionLogoObserver?.disconnect();
   togglesEl.innerHTML = "";
   const normalizedQuery = query.trim().toLocaleLowerCase(currentLanguage === "en" ? "en-US" : "zh-CN");
 
@@ -3689,6 +3774,7 @@ function generateSelectedCompanies() {
   });
 
   state.visibleCompanies = applyPendingCompanies(state.pendingCompanies);
+  prepareVisibleFinancials();
   if (!FinancialMetricsUtils.canSumCompanies(state.metric, state.visibleCompanies.size)) state.companySumEnabled = false;
 
   if (shouldResetRange) {
@@ -3700,6 +3786,7 @@ function generateSelectedCompanies() {
 }
 
 function buildChart() {
+  loadCompanyLogo(COMPANY_META.get(getSingleVisibleCompanyId()));
   const themeTokens = getChartThemeTokens();
 
   const { labels, datasets } = buildDatasetsForView();
@@ -3722,6 +3809,7 @@ function buildChart() {
     type: "line",
     data: { labels, datasets },
     options: {
+      animation: false,
       responsive: true,
       maintainAspectRatio: false,
       layout: {
@@ -4031,34 +4119,11 @@ function formatGeneratedAt(isoString) {
   }).format(date);
 }
 
-function loadFromLocalData() {
-  if (!sourceData || !sourceData.companies) {
-    throw new Error(t("localDataMissing"));
-  }
-
-  const warnings = [];
-  let loadedCount = 0;
-  let forecastCount = 0;
-
+// Compute the three frequencies once per company, on first selection.
+function prepareVisibleFinancials() {
   COMPANIES.forEach((company) => {
+    if (!state.visibleCompanies.has(company.id) || state.dataByFrequency.quarterly.revenue.has(company.id)) return;
     const rawCompany = sourceData.companies[company.id];
-    if (!rawCompany) {
-      warnings.push(t("companyDataMissing", { company: getCompanyName(company) }));
-      Object.keys(METRICS).forEach((metricKey) => {
-        state.dataByFrequency.quarterly[metricKey].set(company.id, emptySeries(QUARTER_LABELS));
-        state.dataByFrequency.annual[metricKey].set(company.id, emptySeries(ANNUAL_LABELS));
-        state.dataByFrequency.rollingAnnual[metricKey].set(company.id, emptySeries(QUARTER_LABELS));
-        state.forecastFlagsByFrequency.quarterly[metricKey].set(company.id, new Set());
-        state.forecastFlagsByFrequency.annual[metricKey].set(company.id, new Set());
-        state.forecastFlagsByFrequency.rollingAnnual[metricKey].set(company.id, new Set());
-      });
-      return;
-    }
-
-    loadedCount += 1;
-    state.periodEndDatesByCompany.set(company.id, rawCompany.periodEndDates ?? {});
-    state.reportDatesByCompany.set(company.id, rawCompany.reportDates ?? {});
-
     for (const metricKey of ["operatingCashFlow", "capex", "freeCashFlow"]) {
       const quarterly = objectToSeries(QUARTER_LABELS, rawCompany[metricKey]);
       state.dataByFrequency.quarterly[metricKey].set(company.id, quarterly);
@@ -4119,6 +4184,36 @@ function loadFromLocalData() {
     state.dataByFrequency.rollingAnnual.roe.set(company.id, rollingRoe);
     state.dataByFrequency.rollingAnnual.revenueGrowth.set(company.id, rollingGrowth);
     state.dataByFrequency.rollingAnnual.profitGrowth.set(company.id, rollingProfitGrowth);
+  });
+}
+
+function loadFromLocalData() {
+  if (!sourceData || !sourceData.companies) {
+    throw new Error(t("localDataMissing"));
+  }
+
+  const warnings = [];
+  let loadedCount = 0;
+  let forecastCount = 0;
+
+  COMPANIES.forEach((company) => {
+    const rawCompany = sourceData.companies[company.id];
+    if (!rawCompany) {
+      warnings.push(t("companyDataMissing", { company: getCompanyName(company) }));
+      Object.keys(METRICS).forEach((metricKey) => {
+        state.dataByFrequency.quarterly[metricKey].set(company.id, emptySeries(QUARTER_LABELS));
+        state.dataByFrequency.annual[metricKey].set(company.id, emptySeries(ANNUAL_LABELS));
+        state.dataByFrequency.rollingAnnual[metricKey].set(company.id, emptySeries(QUARTER_LABELS));
+        state.forecastFlagsByFrequency.quarterly[metricKey].set(company.id, new Set());
+        state.forecastFlagsByFrequency.annual[metricKey].set(company.id, new Set());
+        state.forecastFlagsByFrequency.rollingAnnual[metricKey].set(company.id, new Set());
+      });
+      return;
+    }
+
+    loadedCount += 1;
+    state.periodEndDatesByCompany.set(company.id, rawCompany.periodEndDates ?? {});
+    state.reportDatesByCompany.set(company.id, rawCompany.reportDates ?? {});
 
     Object.keys(METRICS).forEach((metricKey) => {
       const qFlags = metricKey === "profitGrowth"
@@ -4151,7 +4246,6 @@ function init() {
   setupTogglePanel();
   initTheme();
   bindEvents();
-  preloadCompanyLogos();
 
   try {
     const { warnings, loadedCount, forecastCount, generatedAt } = loadFromLocalData();
@@ -4160,6 +4254,7 @@ function init() {
       throw new Error(t("localDataEmpty"));
     }
 
+    prepareVisibleFinancials();
     state.generatedAtIso = generatedAt;
     state.loadSummary = {
       loadedCount,
@@ -4174,7 +4269,8 @@ function init() {
     updateRangeVisual();
     updateViewSummary();
 
-    setStatus(state.loadedStatusText, state.loadedStatusIsError);
+    if (pendingPrices.size) updateChartStatus();
+    else setStatus(state.loadedStatusText, state.loadedStatusIsError);
   } catch (error) {
     console.error(error);
     setStatus(t("loadFailed", { message: error.message }), true);

@@ -3,10 +3,10 @@ const fs = require("node:fs");
 const path = require("node:path");
 const assert = require("node:assert/strict");
 
-test("cache-busts the stylesheet after making the metric toolbar single-row", () => {
+test("cache-busts the stylesheet after switching to local fonts", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
 
-  assert.match(html, /style\.css\?v=20261119-metric-single-row/);
+  assert.match(html, /style\.css\?v=20261213-faster-startup/);
 });
 
 test("cache-busts the latest-any-company range behavior", () => {
@@ -38,16 +38,16 @@ test("cache-busts the latest-any-company range behavior", () => {
   assert.doesNotMatch(html, /v=20260605-tooltip-smart-bar-anchor/);
 });
 
-test("cache-busts generated datasets after completing historical coverage", () => {
+test("cache-busts generated datasets including the startup history", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
 
-  for (const asset of ["data.js", "price-data.js"]) {
+  for (const asset of ["data.js", "price-data.js", "price-start.js"]) {
     const expectedVersion = require("node:crypto").createHash("sha256")
       .update(fs.readFileSync(path.join(__dirname, "..", asset))).digest("hex").slice(0, 16);
     assert.match(
       html,
       new RegExp(`${asset.replace(".", "\\.")}\\?v=${expectedVersion}`),
-      `${asset} should use the full-history cache version`,
+      `${asset} should use its content hash`,
     );
   }
 });
@@ -56,11 +56,11 @@ test("cache-busts chart scripts after their latest behavior changes", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
 
   for (const [asset, expectedVersion] of [
-    ["price-comparison.js", "20261101-cash-flow-price-overlay"],
+    ["price-comparison.js", "20261213-faster-startup"],
     ["logo-layout.js", "20260629-visible-area"],
     ["financial-metrics.js", "20261102-verified-history-adaptive-axis"],
     ["series-colors.js", "20260830-hybrid-comparison-palette"],
-    ["script.js", "20261121-nvidia-series-color"],
+    ["script.js", "20261213-faster-startup"],
   ]) {
     assert.match(
       html,
@@ -73,7 +73,7 @@ test("cache-busts chart scripts after their latest behavior changes", () => {
 test("publishes every local script referenced by the page", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
   const workflow = fs.readFileSync(path.join(__dirname, "..", ".github/workflows/pages.yml"), "utf8");
-  const localScripts = [...html.matchAll(/<script defer src="([^":]+?\.js)\?v=/g)]
+  const localScripts = [...html.matchAll(/<script defer[^>]*?\ssrc="([^":]+?\.js)\?v=/g)]
     .map((match) => match[1].replace(/^\.\//, ""))
     .filter((asset) => !asset.startsWith("http"));
 

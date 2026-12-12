@@ -11,7 +11,7 @@ async function fetchPublic(url, fetcher) {
 async function verifyAsset(base, html, file, expected, fetcher) {
   const version = createHash("sha256").update(expected).digest("hex").slice(0, 16);
   const escaped = file.replace(".", "\\.");
-  const asset = html.match(new RegExp(`<script\\b[^>]*\\bsrc="(${escaped}\\?v=[^"]+)"`))?.[1];
+  const asset = html.match(new RegExp(`<script\\b[^>]*\\s(?:data-)?src="(${escaped}\\?v=[^"]+)"`))?.[1];
   if (asset !== `${file}?v=${version}`) {
     throw new Error(`Public HTML references the wrong ${file} version: ${asset ?? "missing"}`);
   }
@@ -36,11 +36,11 @@ export function verifyPublicEarningsAsset(base, expected, fetcher = fetch) {
 
 async function main(url) {
   const base = `${url.replace(/\/$/, "")}/`;
-  const [earnings, prices] = await Promise.all([readFile("data.js"), readFile("price-data.js")]);
+  const [earnings, prices, startup] = await Promise.all([readFile("data.js"), readFile("price-data.js"), readFile("price-start.js")]);
   for (let attempt = 1; attempt <= 6; attempt++) {
     try {
-      await verifyPublicAssets(base, { "data.js": earnings, "price-data.js": prices }, fetch);
-      console.log("Verified public page references and contents for both data assets");
+      await verifyPublicAssets(base, { "data.js": earnings, "price-data.js": prices, "price-start.js": startup }, fetch);
+      console.log("Verified public page references and contents for all data assets");
       return;
     } catch (error) {
       if (attempt === 6) throw error;

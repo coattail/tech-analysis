@@ -82,7 +82,8 @@ This backfill adds 2,518 quarterly metric values (876 operating cash flow, 743 C
 - `script.js`: data aggregation, interactions, and chart rendering
 - `financial-metrics.js`: reusable financial-metric calculations such as year-over-year growth
 - `data.js`: browser-loaded data source
-- `price-data.js`: browser-loaded daily adjusted-close stock-price data source
+- `price-data.js` stores the complete adjusted-close history and serves as a fallback if a company request fails.
+- `price-start.js` contains daily prices for the default selection and the last trading date of each available quarter for every company. After manual price updates, run `node scripts/version-pages-data.mjs .` and commit the generated file and `index.html` together.
 - `assets/logos/`: transparent company logos used in single-company views
 - `assets/vendor/chartjs-4.4.1/`: self-hosted Chart.js 4.4.1 charting engine (with its MIT license), avoiding chart failures when mobile in-app browsers cannot reach an external CDN
 
@@ -193,6 +194,7 @@ Stock-price data uses a standalone refresh script:
 
 ```bash
 node scripts/auto-refresh-price-data.mjs
+node scripts/version-pages-data.mjs .
 ```
 
 The script pulls daily adjusted-close values from the Yahoo Finance chart endpoint and writes them into `price-data.js` for the single-company stock-price comparison view. Each refresh checks the last price date against the provider's latest regular-market session and retries transient failures. By default, any company that remains stale aborts the write instead of silently publishing a successful-but-one-session-behind dataset; `--allow-partial` is available only for deliberate manual partial refreshes.
@@ -214,7 +216,8 @@ Workflow: `.github/workflows/pages.yml`
 
 - runs on pushes to `main`
 - publishes the static site to GitHub Pages
-- deploys `index.html`, `style.css`, `script.js`, `data.js`, `price-data.js`, and `price-comparison.js`
+- runs `node scripts/version-pages-data.mjs _site --split-prices` to generate `prices/<company ID>.json`. The overlay loads each additional company on demand and caches it for the page session. Serving the repository root directly uses the full history for the first additional company.
+- serves Latin fonts locally and uses system fonts for Chinese. Each font directory in `assets/vendor/` includes its license.
 
 If you fork this repository, update the badge links and demo URL in the README files accordingly.
 
