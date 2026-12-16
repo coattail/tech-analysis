@@ -1,13 +1,13 @@
 window.FINANCIAL_SOURCE_DATA = {
   "meta": {
     "source": "SEC Company Facts + StockAnalysis + Macrotrends historical Operating Income/TTM reconstruction + SK hynix official earnings / archived statements / FRED DEXKOUS",
-    "generatedAt": "2026-12-16T04:53:00.870Z",
+    "generatedAt": "2026-12-16T19:56:06.768Z",
     "periodicity": "quarterly",
     "periodRange": "2004Q2-2026Q4",
     "note": "Sources: SEC CompanyFacts, CompaniesMarketCap, StockAnalysis, and audited historical SEC backfills. Revenue and net income are quarterly reported values in USD; P/E reflects period valuation metrics; ROE is calculated as net income divided by net assets; revenue growth is year-over-year. Views support quarterly, annual, and rolling annual (TTM). Rolling annual values are emitted only when all four source quarters are auditable and present; 2004Q2-Q4 are included as calculation context so early 2005 TTM values can be real where source coverage exists, while incomplete windows remain null. Points without auditable values remain null; forecast values are shown only when explicit company guidance exists. Microsoft net income corrected for 2005Q1-2006Q4 using SEC primary filings (10-Q/10-K, USD millions) with fiscal-year bridge for CY Q2 (FY[Jul-Jun] minus adjacent quarters); Microsoft ROE recalculated accordingly. Added Broadcom (AVGO) and Tesla (TSLA) with SEC CompanyFacts quarterly fundamentals plus CompaniesMarketCap quarterly P/E; missing fiscal-Q4 flows are bridged from annual filings minus Q1-Q3. Gross margin is added as quarterly gross profit divided by revenue (SEC primary tags, with annual bridge for missing fiscal Q4 where possible; TSMC uses IFRS annual gross margin fallback when quarterly SEC points are unavailable). Gross margin gaps backfilled from SEC CompanyFacts quarterly facts with fiscal/calendar year-end Q4 bridge where auditable annual values exist; unresolved earliest-start quarters without sufficient filing granularity remain null. TSMC quarterly gross margin corrected from SEC 6-K press release exhibits (actual quarterly margins), replacing prior annual-flat fallback where available.",
     "autoRefresh": {
       "source": "StockAnalysis quarterly financials / ratios / balance sheet + CompaniesMarketCap quarterly P/E",
-      "refreshedAt": "2026-12-16T04:45:39.694Z",
+      "refreshedAt": "2026-12-16T19:56:06.768Z",
       "updatedCompanies": [
         "iren",
         "nvidia",
@@ -87,286 +87,286 @@ window.FINANCIAL_SOURCE_DATA = {
     },
     "marketCaps": {
       "alphabet": {
-        "value": 3228035580000,
+        "value": 3268236960000,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/googl/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.001Z"
+        "retrievedAt": "2026-12-16T19:56:07.064Z"
       },
       "nvidia": {
-        "value": 2868790860000,
+        "value": 2952770730000,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/nvda/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.001Z"
+        "retrievedAt": "2026-12-16T19:56:07.063Z"
       },
       "spacex": {
-        "value": 2026973758568,
+        "value": 2001577169432,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/spcx/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.001Z"
+        "retrievedAt": "2026-12-16T19:56:07.038Z"
       },
       "apple": {
-        "value": 4761905397760,
+        "value": 4752604801280,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/aapl/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.130Z"
+        "retrievedAt": "2026-12-16T19:56:07.243Z"
       },
       "avgo": {
-        "value": 1670531771257,
+        "value": 1728579110415,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/avgo/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.131Z"
+        "retrievedAt": "2026-12-16T19:56:07.236Z"
       },
       "amazon": {
-        "value": 2712692006826,
+        "value": 2698418664262,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/amzn/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.125Z"
+        "retrievedAt": "2026-12-16T19:56:07.222Z"
       },
       "microsoft": {
-        "value": 3135933435419,
+        "value": 3154870231526,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/msft/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.138Z"
+        "retrievedAt": "2026-12-16T19:56:07.197Z"
       },
       "meta": {
-        "value": 1681290996923,
+        "value": 1729629519017,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/meta/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.262Z"
+        "retrievedAt": "2026-12-16T19:56:07.393Z"
       },
       "berkshire": {
-        "value": 1176710187675,
+        "value": 1180722785338,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/brk.b/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.411Z"
+        "retrievedAt": "2026-12-16T19:56:07.566Z"
       },
       "tsmc": {
-        "value": 1565869535428,
+        "value": 1656665894121,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/tsm/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.285Z"
+        "retrievedAt": "2026-12-16T19:56:07.410Z"
       },
       "walmart": {
-        "value": 953067036923,
+        "value": 948315954984,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/wmt/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.264Z"
+        "retrievedAt": "2026-12-16T19:56:07.399Z"
       },
       "tsla": {
-        "value": 1447420904666,
+        "value": 1448883425106,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/tsla/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.263Z"
+        "retrievedAt": "2026-12-16T19:56:07.430Z"
       },
       "exxon": {
-        "value": 598136386964,
+        "value": 597850841393,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/xom/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.415Z"
+        "retrievedAt": "2026-12-16T19:56:07.595Z"
       },
       "visa": {
-        "value": 786075568831,
+        "value": 790354069625,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/v/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.541Z"
+        "retrievedAt": "2026-12-16T19:56:07.796Z"
       },
       "jpmorgan": {
-        "value": 771215557509,
+        "value": 773472825591,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/jpm/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.418Z"
+        "retrievedAt": "2026-12-16T19:56:07.615Z"
       },
       "lilly": {
-        "value": 1200269325915,
+        "value": 1187567214873,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/lly/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.423Z"
+        "retrievedAt": "2026-12-16T19:56:07.653Z"
       },
       "jnj": {
-        "value": 615477015708,
+        "value": 612756755108,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/jnj/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.717Z"
+        "retrievedAt": "2026-12-16T19:56:08.050Z"
       },
       "micron": {
-        "value": 843551277480,
+        "value": 909388816978,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/mu/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.570Z"
+        "retrievedAt": "2026-12-16T19:56:07.854Z"
       },
       "skhynix": {
-        "value": 612468884013,
+        "value": 670202956842,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/skhy/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.579Z"
+        "retrievedAt": "2026-12-16T19:56:07.810Z"
       },
       "asml": {
-        "value": 490368886526,
+        "value": 512080987792,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/asml/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.557Z"
+        "retrievedAt": "2026-12-16T19:56:07.875Z"
       },
       "mastercard": {
-        "value": 557448171826,
+        "value": 560218511869,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/ma/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.705Z"
+        "retrievedAt": "2026-12-16T19:56:08.060Z"
       },
       "amd": {
-        "value": 688680257067,
+        "value": 747661723563,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/amd/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.727Z"
+        "retrievedAt": "2026-12-16T19:56:08.024Z"
       },
       "costco": {
-        "value": 449042289810,
+        "value": 450018652010,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/cost/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.846Z"
+        "retrievedAt": "2026-12-16T19:56:08.246Z"
       },
       "oracle": {
-        "value": 337710135543,
+        "value": 344756155727,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/orcl/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.698Z"
+        "retrievedAt": "2026-12-16T19:56:08.031Z"
       },
       "netflix": {
-        "value": 240507508139,
+        "value": 244983403373,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/nflx/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.850Z"
+        "retrievedAt": "2026-12-16T19:56:08.225Z"
       },
       "caterpillar": {
-        "value": 241627120959,
+        "value": 247406055318,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/cat/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.842Z"
+        "retrievedAt": "2026-12-16T19:56:08.230Z"
       },
       "bankofamerica": {
-        "value": 305058240155,
+        "value": 309060361379,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/bac/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.855Z"
+        "retrievedAt": "2026-12-16T19:56:08.219Z"
       },
       "chevron": {
-        "value": 373508980574,
+        "value": 374689489054,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/cvx/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.986Z"
+        "retrievedAt": "2026-12-16T19:56:08.393Z"
       },
       "abbvie": {
-        "value": 495869402322,
+        "value": 506209957712,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/abbv/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.993Z"
+        "retrievedAt": "2026-12-16T19:56:08.406Z"
       },
       "homedepot": {
-        "value": 329630511274,
+        "value": 328762379819,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/hd/statistics/",
-        "retrievedAt": "2026-12-16T04:45:41.120Z"
+        "retrievedAt": "2026-12-16T19:56:08.577Z"
       },
       "cisco": {
-        "value": 466943562913,
+        "value": 474513063426,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/csco/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.980Z"
+        "retrievedAt": "2026-12-16T19:56:08.405Z"
       },
       "palantir": {
-        "value": 428794170473,
+        "value": 440118808601,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/pltr/statistics/",
-        "retrievedAt": "2026-12-16T04:45:40.980Z"
+        "retrievedAt": "2026-12-16T19:56:08.423Z"
       },
       "sap": {
-        "value": 227812101854,
+        "value": 225012854238,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/sap/statistics/",
-        "retrievedAt": "2026-12-16T04:45:41.121Z"
+        "retrievedAt": "2026-12-16T19:56:08.822Z"
       },
       "ibm": {
-        "value": 251061890640,
+        "value": 254606093659,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/ibm/statistics/",
-        "retrievedAt": "2026-12-16T04:45:41.115Z"
+        "retrievedAt": "2026-12-16T19:56:08.572Z"
       },
       "salesforce": {
-        "value": 128235600000,
+        "value": 125370000000,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/crm/statistics/",
-        "retrievedAt": "2026-12-16T04:45:41.247Z"
+        "retrievedAt": "2026-12-16T19:56:08.979Z"
       },
       "crowdstrike": {
-        "value": 238840743742,
+        "value": 243416592295,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/crwd/statistics/",
-        "retrievedAt": "2026-12-16T04:45:41.127Z"
+        "retrievedAt": "2026-12-16T19:56:08.796Z"
       },
       "servicenow": {
-        "value": 80199846590,
+        "value": 78476904370,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/now/statistics/",
-        "retrievedAt": "2026-12-16T04:45:41.243Z"
+        "retrievedAt": "2026-12-16T19:56:08.976Z"
       },
       "datadog": {
-        "value": 67525787191,
+        "value": 66865079334,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/ddog/statistics/",
-        "retrievedAt": "2026-12-16T04:45:41.261Z"
+        "retrievedAt": "2026-12-16T19:56:08.965Z"
       },
       "snowflake": {
-        "value": 100334376120,
+        "value": 99227576880,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/snow/statistics/",
-        "retrievedAt": "2026-12-16T04:45:41.254Z"
+        "retrievedAt": "2026-12-16T19:56:09.016Z"
       },
       "cloudflare": {
-        "value": 123122075283,
+        "value": 123924873934,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/net/statistics/",
-        "retrievedAt": "2026-12-16T04:45:41.380Z"
+        "retrievedAt": "2026-12-16T19:56:09.187Z"
       },
       "adobe": {
-        "value": 77108304000,
+        "value": 78447152000,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/adbe/statistics/",
-        "retrievedAt": "2026-12-16T04:45:41.390Z"
+        "retrievedAt": "2026-12-16T19:56:09.342Z"
       },
       "zoom": {
-        "value": 25692193241,
+        "value": 25738527223,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/zm/statistics/",
-        "retrievedAt": "2026-12-16T04:45:41.394Z"
+        "retrievedAt": "2026-12-16T19:56:09.159Z"
       },
       "coreweave": {
-        "value": 22934624858,
+        "value": 25659640905,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/crwv/statistics/",
-        "retrievedAt": "2026-12-16T04:45:41.388Z"
+        "retrievedAt": "2026-12-16T19:56:09.200Z"
       },
       "nebius": {
-        "value": 25063658796,
+        "value": 26932376140,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/nbis/statistics/",
-        "retrievedAt": "2026-12-16T04:45:41.512Z"
+        "retrievedAt": "2026-12-16T19:56:09.495Z"
       },
       "sharonai": {
-        "value": 923864655,
+        "value": 996588695,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/shaz/statistics/",
-        "retrievedAt": "2026-12-16T04:45:41.523Z"
+        "retrievedAt": "2026-12-16T19:56:09.516Z"
       },
       "chronoscale": {
-        "value": 1239374717,
+        "value": 1182576110,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/chrn/statistics/",
-        "retrievedAt": "2026-12-16T04:45:41.518Z"
+        "retrievedAt": "2026-12-16T19:56:09.511Z"
       },
       "iren": {
-        "value": 5024391391,
+        "value": 5151698605,
         "currency": "USD",
         "source": "https://stockanalysis.com/stocks/iren/statistics/",
-        "retrievedAt": "2026-12-16T04:45:39.996Z"
+        "retrievedAt": "2026-12-16T19:56:07.058Z"
       }
     },
     "earningsWatch": {
@@ -9350,7 +9350,7 @@ window.FINANCIAL_SOURCE_DATA = {
         "2026Q1": 68.13,
         "2026Q2": 69.478,
         "2026Q3": 69.12912709945591,
-        "2026Q4": 67.67394616556628
+        "2026Q4": 67.674
       },
       "periodEndDates": {
         "2008Q4": "2008-10-31",
@@ -21972,7 +21972,7 @@ window.FINANCIAL_SOURCE_DATA = {
         "2026Q1": 64.56,
         "2026Q2": 65.22623019182652,
         "2026Q3": 60.02584647195658,
-        "2026Q4": 58.71248132554665
+        "2026Q4": 58.712
       },
       "revenueGrowth": {
         "2004Q2": null,
