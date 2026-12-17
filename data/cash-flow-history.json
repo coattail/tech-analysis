@@ -43432,8 +43432,8 @@
             "method": "reported-quarter",
             "concept": "NetCashProvidedByUsedInOperatingActivities",
             "startDate": "2025-09-01",
-            "filed": "2025-12-17",
-            "accession": "0000909832-25-000169",
+            "filed": "2026-12-16",
+            "accession": "0000909832-26-000185",
             "nativeCurrency": "USD",
             "nativeValue": 4688000000,
             "basis": "reported-cash-flow"
@@ -43444,8 +43444,8 @@
             "method": "reported-quarter",
             "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
             "startDate": "2025-09-01",
-            "filed": "2025-12-17",
-            "accession": "0000909832-25-000169",
+            "filed": "2026-12-16",
+            "accession": "0000909832-26-000185",
             "nativeCurrency": "USD",
             "nativeValue": 1526000000,
             "basis": "reported-cash-flow"
@@ -45489,18 +45489,28 @@
         },
         "2026Q4": {
           "operatingCashFlow": {
-            "source": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000181/costex9918-k121026.htm",
+            "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000909832.json",
             "periodEnd": "2026-11-22",
-            "method": "earnings-release",
-            "basis": "reported-quarter",
-            "filed": "2026-12-10"
+            "method": "reported-quarter",
+            "concept": "NetCashProvidedByUsedInOperatingActivities",
+            "startDate": "2026-08-31",
+            "filed": "2026-12-16",
+            "accession": "0000909832-26-000185",
+            "nativeCurrency": "USD",
+            "nativeValue": 5426000000,
+            "basis": "reported-cash-flow"
           },
           "capex": {
-            "source": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000181/costex9918-k121026.htm",
+            "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000909832.json",
             "periodEnd": "2026-11-22",
-            "method": "earnings-release",
-            "basis": "reported-quarter",
-            "filed": "2026-12-10"
+            "method": "reported-quarter",
+            "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+            "startDate": "2026-08-31",
+            "filed": "2026-12-16",
+            "accession": "0000909832-26-000185",
+            "nativeCurrency": "USD",
+            "nativeValue": 2180000000,
+            "basis": "reported-cash-flow"
           }
         }
       },
