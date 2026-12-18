@@ -1079,6 +1079,17 @@ const COMPANY_OFFICIAL_QUARTERLY_OVERRIDES = {
   // "Selected/Supplementary/Quarterly Financial Data" tables. Values are reported
   // in millions unless Costco reports in thousands; all values here are USD.
   micron: {
+    // Micron FY2027 Q1, USD, quarter ended December 3 (calendar 2026Q4).
+    // https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/a2027q1ex991-pressrelease.htm
+    "2026Q4": {
+      revenue: 63_613_000_000,
+      earnings: 47_211_000_000,
+      operatingIncome: 52_763_000_000,
+      grossMargin: (55_165 / 63_613) * 100,
+      netAssets: 184_197_000_000,
+      periodEndDate: "2026-12-03",
+      reportDate: "2026-12-17",
+    },
     // FY2026 Q4 official earnings release, published 2026-09-30; calendar 2026Q3.
     // https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results/default.aspx
     // GAAP amounts in USD; gross margin uses reported gross profit, not rounded 86.8%.
