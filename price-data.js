@@ -1,6 +1,6 @@
 window.STOCK_PRICE_SOURCE_DATA = {
   "meta": {
-    "generatedAt": "2026-12-23T02:43:58.511Z",
+    "generatedAt": "2026-12-23T17:24:18.218Z",
     "source": "Yahoo Finance chart API; StockAnalysis adjusted-close fallback",
     "closeVerificationSource": "https://api.nasdaq.com/api/quote",
     "priceType": "adjusted-close",
