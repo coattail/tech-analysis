@@ -1,65 +1,19 @@
 window.STOCK_PRICE_SOURCE_DATA = {
   "meta": {
-    "generatedAt": "2026-12-24T02:49:24.027Z",
+    "generatedAt": "2026-12-24T07:28:26.035Z",
     "source": "Yahoo Finance chart API; StockAnalysis adjusted-close fallback",
     "closeVerificationSource": "https://api.nasdaq.com/api/quote",
     "priceType": "adjusted-close",
     "latestCompletedSession": "2026-12-23",
     "latestDateRange": {
-      "earliest": "2026-12-21",
+      "earliest": "2026-12-23",
       "latest": "2026-12-23"
     },
     "updatedCompanies": [
-      "iren",
-      "nvidia",
-      "alphabet",
-      "apple",
-      "microsoft",
-      "amazon",
-      "avgo",
-      "meta",
-      "tsmc",
-      "tsla",
-      "walmart",
-      "berkshire",
-      "jpmorgan",
-      "lilly",
-      "exxon",
-      "visa",
-      "asml",
-      "micron",
-      "jnj",
-      "oracle",
-      "amd",
-      "mastercard",
-      "costco",
-      "netflix",
-      "bankofamerica",
-      "caterpillar",
-      "chevron",
-      "palantir",
-      "cisco",
-      "abbvie",
-      "homedepot",
-      "ibm",
-      "sap",
-      "crowdstrike",
-      "salesforce",
-      "servicenow",
-      "datadog",
-      "snowflake",
-      "cloudflare",
-      "adobe",
-      "zoom",
-      "coreweave",
-      "nebius",
-      "chronoscale",
-      "sharonai"
-    ],
-    "failedCompanies": [
       "spacex",
       "skhynix"
-    ]
+    ],
+    "failedCompanies": []
   },
   "companies": {
     "nvidia": {
@@ -194114,10 +194068,12 @@ window.STOCK_PRICE_SOURCE_DATA = {
         "2026-12-16": 128.35000610351562,
         "2026-12-17": 136.82000732421875,
         "2026-12-18": 132.25999450683594,
-        "2026-12-21": 131.37
+        "2026-12-21": 131.3699951171875,
+        "2026-12-22": 125.33999633789062,
+        "2026-12-23": 127.49
       },
-      "verifiedCloseDate": "2026-12-21",
-      "closeVerificationSource": "https://api.nasdaq.com/api/quote/SKHY/historical?assetclass=stocks&fromdate=2026-12-14&todate=2026-12-21"
+      "verifiedCloseDate": "2026-12-23",
+      "closeVerificationSource": "https://api.nasdaq.com/api/quote/SKHY/historical?assetclass=stocks&fromdate=2026-12-16&todate=2026-12-23"
     },
     "spacex": {
       "ticker": "SPCX",
@@ -194255,11 +194211,13 @@ window.STOCK_PRICE_SOURCE_DATA = {
         "2026-12-16": 147.2100067138672,
         "2026-12-17": 152.41000366210938,
         "2026-12-18": 154,
-        "2026-12-21": 151.77
+        "2026-12-21": 151.77000427246094,
+        "2026-12-22": 150.35000610351562,
+        "2026-12-23": 154.91
       },
       "source": "Yahoo Finance chart API",
-      "verifiedCloseDate": "2026-12-21",
-      "closeVerificationSource": "https://api.nasdaq.com/api/quote/SPCX/historical?assetclass=stocks&fromdate=2026-12-14&todate=2026-12-21"
+      "verifiedCloseDate": "2026-12-23",
+      "closeVerificationSource": "https://api.nasdaq.com/api/quote/SPCX/historical?assetclass=stocks&fromdate=2026-12-16&todate=2026-12-23"
     },
     "iren": {
       "daily": {
