@@ -44,11 +44,7 @@
       return growthReading(series?.get(previousYear(label)), series?.get(label), en);
     }
     const notes = [], keys = windowKeys(label, frequency, metric, quarters);
-    let caution = false, reconstructed = false, aboveGross = false;
-    if (metric === "operatingIncome" && keys.some(key => raw.operatingIncomeReconstructed?.includes(key))) {
-      reconstructed = true;
-      notes.push(en ? "Includes a quarter reconstructed from TTM" : "含由连续四季合计反推的季度");
-    }
+    let caution = false, aboveGross = false;
     if (metric === "operatingIncome") {
       for (const key of keys) {
         const op = raw.operatingIncome?.[key], revenue = raw.revenue?.[key], gross = raw.grossMargin?.[key];
@@ -77,7 +73,7 @@
         notes.push(key + " " + amount(income) + " / " + amount(equity));
       }
     }
-    return { note: notes.join(" · "), caution, reconstructed, aboveGross };
+    return { note: notes.join(" · "), caution, aboveGross };
   }
 
   function exportScale(width, height, hd, mobile) {
@@ -186,7 +182,6 @@ function refreshReadings() {
         exceptions.push(ticker + " " + label + " " + issue.note.split(" · ")[0]);
       }
       if (reading.caution && real) warnings.push(ticker + " " + label);
-      if (reading.reconstructed && real) warnings.push(ticker + " " + label);
       if (reading.aboveGross && real) reviews.push(ticker + " " + label);
       if (!showTable) continue;
       const dates = financialPointMetadata(id, label);
@@ -196,6 +191,7 @@ function refreshReadings() {
         metric === "capex" && real && value < 0 && (en ? "Net disposals" : "净处置，非购置支出"),
         overlay && forecasts[overlay].get(id)?.has(label) && (en ? "Forecast growth" : "预测增速"),
         !real && !reading.note && (en ? "Unavailable or incomplete" : "未披露或窗口不完整")].filter(Boolean);
+      if (dates.releaseDate) notes.push((en ? "Issuer release " : "公司公告日 ") + dates.releaseDate);
       rows.push([ticker, label, shown, date, dates.reportDate, notes.join(" · "), companyStamp]);
     }
   }
@@ -205,8 +201,8 @@ function refreshReadings() {
   if (points.length) tips.push(en ? points.length + " forecasts in view" : "当前可见预测 " + points.length + " 个");
   if (exceptions.length) tips.push(exceptions.slice(0, 2).join(" / ") +
     (en ? " · Unplotted changes in table: " : " · 未绘制增速共 ") + omissions.length + (en ? "" : " 个，详见逐期数据"));
-  if (warnings.length) tips.push((metric === "roe" ? (en ? "Check negative or small equity" : "负权益或分母过小，谨慎比较")
-    : (en ? "Includes TTM reconstructions" : "含反推营业利润")) + " · " + warnings[0] + " (" + warnings.length + ")");
+  if (warnings.length) tips.push((en ? "Check negative or small equity" : "负权益或分母过小，谨慎比较") +
+    " · " + warnings[0] + " (" + warnings.length + ")");
   if (reviews.length) tips.push((en ? "Review operating vs gross margin" : "营业利润率高于毛利率，请核对口径") +
     " · " + reviews[0] + " (" + reviews.length + ")");
   if (held.length) tips.push((en ? "Previous snapshot retained · " : "部分数据沿用上次核验值 · ") + held.slice(0, 3).join(", ") +

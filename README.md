@@ -58,7 +58,7 @@ SK 海力士归入半导体，财务历史覆盖 2018Q1–2026Q3；韩元流量�
 
 ROE 使用单季净利润除以期末净资产。净资产为负或小于净利润绝对值的 10% 时，逐期数据会标注风险。同比使用本期与上年同期之差除以上年同期绝对值。基数为零、盈亏跨零或绝对增幅超过 1,000% 时不连线，表格列出原因与原值。聚焦画布后用左右键切换点位，上下键切换序列，Esc 退出。
 
-[历史修正表](data/historical-corrections.json) 保存原始金额、币种、来源和说明。每家公司 `operatingIncomeReconstructed` 列出由 TTM 反推的季度。分年度和滚动查看时也会提示包含反推值的窗口。
+[历史修正表](data/historical-corrections.json)和[逐季财报来源](data/verified-history.json)记录财报原文、币种、金额、汇率和申报依据。[独立财报核验](docs/earnings-automation.md)覆盖全部 47 家公司，逐家核对最新报告期、营收和净利润。
 
 | 指标 | 数据键 | 季度口径 | 年度口径 | 滚动年度（TTM）口径 |
 | --- | --- | --- | --- | --- |
@@ -74,8 +74,9 @@ ROE 使用单季净利润除以期末净资产。净资产为负或小于净利�
 | 营收同比增速 | `revenueGrowth` | 前端用当季与上年同期营收重算 | 基于年度营收同比计算 | 基于完整 TTM 营收同比计算，不足四季度则为空 |
 | 利润同比增速 | 前端基于 `earnings` 派生 | 与上年同季度净利润比较 | 基于年度净利润同比计算 | 基于完整 TTM 净利润同比计算，不足四季度则为空 |
 
-营业利润自公司上市季度开始连续覆盖，最早追溯至 2005Q1。2012 年前后缺少直接单季值的区间，使用相邻 TTM 营业利润与已知单季值按
-`Q[t-4] = Q[t] - (TTM[t] - TTM[t-1])` 反推；由于历史 TTM 来源以十亿美元、两位小数发布，反推值受源数据舍入影响。银行采用数据源统一展示的营业利润口径，以保证 JPMorgan Chase 与 Bank of America 也能连续比较。
+原有 802 个营业利润估算值已逐项核查。477 季取财报单季值，100 季按同一财年全年减前三季累计，80 季按原表经营科目加减。伯克希尔、摩根大通、美国银行、雪佛龙和埃克森美孚的[其余 145 季](data/operating-income-review.json)缺少可比的合并营业利润，保留空值。年度与滚动合计须四季完整。
+
+原缺失的 601 个申报日期中，544 个来自 SEC，32 个来自韩国 DART，其余 25 个留空。公司公告日单独记录，后续财报中的比较列不能作为原季度申报日。详见[历史核验口径](docs/financial-history.md)。
 
 现金流历史优先采用 SEC CompanyFacts 与公司财报，年内累计值按同一财年相邻累计期差分为单季，StockAnalysis 季度表与经重叠季度校验的 WallStreetNumbers 历史表补充缺口。主要来源的非美元金额按季度平均汇率换算；补充历史保留数据商的美元换算与公布精度。CapEx 包含现金购建固定资产及单独披露的资本化软件、无形资产支出，不包含企业收购和非现金融资租赁；来源分类仍可能存在差异。
 
@@ -190,10 +191,10 @@ node scripts/auto-refresh-data.mjs --dry-run
 # 仅补齐营业利润，不改动其他财务指标
 node scripts/auto-refresh-data.mjs --operating-income-only
 
-# 从本地历史快照重建上市后、且不早于 2005Q1 的连续营业利润序列
+# 导入核实过的财务历史，重算派生指标并检查营业利润覆盖范围
 node scripts/backfill-operating-income-history.mjs
 
-# 检查营业利润连续性，但不写回
+# 只检查历史数据和营业利润覆盖范围
 node scripts/backfill-operating-income-history.mjs --dry-run
 
 # 只更新指定公司
@@ -205,7 +206,7 @@ node scripts/auto-refresh-data.mjs --company msft,tsm
 
 - 财务数据抓取
 - SEC Company Facts、StockAnalysis 与本地官方季度报表的营业利润补齐；本地回填仅采用通过一致性校验的官方季度值
-- Macrotrends 单季与 TTM 历史快照的长期营业利润重建；写入 `data/operating-income-history.json` 逐公司记录直接值、反推值与缺口
+- 按原始财报和单季快照核对营业利润，在 `data/operating-income-history.json` 保存各公司覆盖范围
 - StockAnalysis 与 CompaniesMarketCap 季度 P/E 抓取，缺失点可按历史市值 / TTM 净利润推导
 - SEC 时点型净资产与 CompaniesMarketCap 历史净资产回填，并自动重算 ROE
 - SEC 毛利润直接值或“营收－营业成本”毛利率推导
@@ -263,6 +264,9 @@ node scripts/version-pages-data.mjs .
 │   └── pages.yml
 ├── assets/logos/
 ├── data/
+│   ├── independent-disclosures.json
+│   ├── verified-history.json
+│   ├── operating-income-review.json
 │   ├── operating-income-history.json
 │   └── operating-income-source.json
 ├── data.js
@@ -272,6 +276,9 @@ node scripts/version-pages-data.mjs .
 ├── style.css
 ├── scripts/
 │   ├── auto-refresh-data.mjs
+│   ├── independent-disclosures.mjs
+│   ├── independent-facts.mjs
+│   ├── verified-history.mjs
 │   ├── backfill-operating-income-history.mjs
 │   └── auto-refresh-price-data.mjs
 ├── README.md

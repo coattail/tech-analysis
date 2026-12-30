@@ -33,7 +33,7 @@ function isolated(t) {
   const dir = path.join(tmp, "repo");
   fs.mkdirSync(path.join(dir, "data"), { recursive: true });
   fs.cpSync(path.join(root, "scripts"), path.join(dir, "scripts"), {recursive: true});
-  for (const file of ["company-registry.js", "data/historical-corrections.json"]) {
+  for (const file of ["company-registry.js", "data/historical-corrections.json", "data/verified-history.json"]) {
     fs.copyFileSync(path.join(root, file), path.join(dir, file));
   }
   const write = (file, content) => fs.writeFileSync(path.join(dir, file), content);

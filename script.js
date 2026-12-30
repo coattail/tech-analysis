@@ -11,7 +11,7 @@ const UI_TRANSLATIONS = {
     modeLabel: "模式",
     modeValue: "季度 / 年度 / 滚动年化",
     sourceSummary: "查看数据口径与来源",
-    sourceNote: "数据来源：SEC CompanyFacts、CompaniesMarketCap、StockAnalysis、Macrotrends。营业利润自公司上市后（不早于 2005Q1）逐季覆盖；较早季度由已发布的单季值与相邻 TTM 值反推。营收、营业利润与净利润统一为美元；毛利率按毛利润/营收计算；市盈率为报告期估值指标；ROE 按净利润/净资产计算。经营现金流、CapEx 与自由现金流统一为美元单季值；CapEx 以正数表示现金支出，自由现金流＝经营现金流－CapEx。年度按自然季度标签归组。流量合计需要四季完整。年度 ROE 和 P/E 取 Q4，滚动取四季算术平均。跨零和绝对值超过 1,000% 的增速可在逐期数据查看。支持季度、年度与滚动年化浏览。",
+    sourceNote: "数据来源：SEC CompanyFacts、CompaniesMarketCap、StockAnalysis、Macrotrends。早期营业利润依据原始财报的单季金额、累计差额或经营科目小计。无法核实的季度留空。营收、营业利润与净利润统一为美元；毛利率按毛利润/营收计算；市盈率为报告期估值指标；ROE 按净利润/净资产计算。经营现金流、CapEx 与自由现金流统一为美元单季值；CapEx 以正数表示现金支出，自由现金流＝经营现金流－CapEx。年度按自然季度标签归组。流量合计需要四季完整。年度 ROE 和 P/E 取 Q4，滚动取四季算术平均。跨零和绝对值超过 1,000% 的增速可在逐期数据查看。支持季度、年度与滚动年化浏览。",
     viewSettings: "视图设置",
     timeGranularity: "时间粒度",
     frequencySwitch: "时间粒度切换",
@@ -113,7 +113,7 @@ const UI_TRANSLATIONS = {
     modeLabel: "Mode",
     modeValue: "Quarterly / Annual / Rolling Annual",
     sourceSummary: "View methodology and sources",
-    sourceNote: "Sources: SEC CompanyFacts, CompaniesMarketCap, StockAnalysis, and Macrotrends. Operating income is covered quarter by quarter from listing, no earlier than 2005Q1; older quarters are reconstructed from published quarterly values and adjacent TTM values. Revenue, operating income, and net income are normalized to USD; gross margin is gross profit divided by revenue; P/E is the reporting-period valuation metric; and ROE is net income divided by net assets. Cash flows are quarterly USD values; CapEx is positive cash spending and free cash flow equals operating cash flow minus CapEx. Annual flows group four calendar quarters. Annual ROE and P/E use Q4, rolling ratios average four quarters. The table explains excluded growth values. Quarterly, annual, and rolling-annual views are supported.",
+    sourceNote: "Sources: SEC CompanyFacts, CompaniesMarketCap, StockAnalysis, and Macrotrends. Early operating income uses quarterly statements, differences between cumulative amounts or operating subtotals. Unsupported quarters remain blank. Revenue, operating income, and net income are normalized to USD; gross margin is gross profit divided by revenue; P/E is the reporting-period valuation metric; and ROE is net income divided by net assets. Cash flows are quarterly USD values; CapEx is positive cash spending and free cash flow equals operating cash flow minus CapEx. Annual flows group four calendar quarters. Annual ROE and P/E use Q4, rolling ratios average four quarters. The table explains excluded growth values. Quarterly, annual, and rolling-annual views are supported.",
     viewSettings: "View Settings",
     timeGranularity: "Time Granularity",
     frequencySwitch: "Time granularity switch",
@@ -2702,6 +2702,7 @@ function financialDateOptions(companyId) {
   return {
     frequency: state.frequency, metric: state.metric,
     reportDates: state.reportDatesByCompany.get(companyId),
+    releaseDates: sourceData?.companies?.[companyId]?.releaseDates,
     periodEndDates: state.periodEndDatesByCompany.get(companyId),
     observationDates: sourceData?.companies?.[companyId]?.peObservationDates,
     asOf: sourceData?.meta?.generatedAt?.slice(0, 10),
@@ -3674,7 +3675,7 @@ function chartTooltipTitle(context) {
     titles.push(`${prefix}${separator}${label}`);
     if (!isCompanySumEnabled()) {
       const companyId = point.dataset.companyId ?? getSingleVisibleCompanyId();
-      const { periodStartDate, periodEndDate, reportDate, observationDate } = financialPointMetadata(companyId, label);
+      const { periodStartDate, periodEndDate, reportDate, releaseDate, observationDate } = financialPointMetadata(companyId, label);
       if (state.metric === "pe") {
         const asOf = observationDate || (en ? "Unavailable" : "来源未提供");
         titles.push(`${en ? "P/E observation" : "估值观察日"}${separator}${asOf}`);
@@ -3685,6 +3686,7 @@ function chartTooltipTitle(context) {
           titles.push(`${en ? "Period end" : "报告期末"}${separator}${periodEndDate}`);
         }
         if (reportDate) titles.push(`${en ? "Reported" : "披露日"}${separator}${reportDate}`);
+        if (releaseDate) titles.push(`${en ? "Issuer release" : "公司公告日"}${separator}${releaseDate}`);
       }
     }
   }

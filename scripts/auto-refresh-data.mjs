@@ -727,7 +727,7 @@ function parseNumberArray(raw) {
     });
 }
 
-function extractFinancialSeries(html) {
+export function extractFinancialSeries(html) {
   const block = extractFinancialBlock(html);
   const dateKeys = parseStringArray(extractArrayRaw(block, "datekey"));
   const fiscalQuarter = parseStringArray(extractArrayRaw(block, "fiscalQuarter"));
@@ -762,6 +762,26 @@ function extractFinancialSeries(html) {
   }
 
   return rows;
+}
+
+// S&P standardizes some line items. Use reported revenue (before provisions
+// for banks and including other income for Chevron) and issuer-attributable
+// earnings where the standardized value is known to use a different basis.
+export function preferIssuerAmounts(company, rows, primaryRows) {
+  const keys = company.preferSecFundamentals ? ["revenue", "netIncome", "operatingIncome", "grossMarginPct"] :
+    ["jpmorgan", "bankofamerica", "chevron"].includes(company.id) ? ["revenue"] :
+    company.id === "caterpillar" ? ["netIncome"] : [];
+  if (!keys.length) return rows;
+  const byPeriod = new Map(primaryRows.map(row => [row.period, row]));
+  return rows.map(row => {
+    const primary = byPeriod.get(row.period);
+    if (!primary) return row;
+    const combined = { ...row };
+    for (const key of keys) {
+      if (Number.isFinite(primary[key])) combined[key] = primary[key];
+    }
+    return combined;
+  });
 }
 
 function extractRatioSeries(html) {
@@ -1416,7 +1436,9 @@ function sleep(ms) {
 }
 
 async function fetchCompanyRows(slug) {
-  const url = `${STOCK_ANALYSIS_BASE}/${slug}/financials/${slug === "skhy" ? "income-statement/" : ""}?p=quarterly`;
+  // The overview now mixes unrelated chart series. Read the quarterly
+  // income statement's reported amounts, never adjusted EPS or EBITDA.
+  const url = `${STOCK_ANALYSIS_BASE}/${slug}/financials/income-statement/?p=quarterly`;
   const args = [
     "-L",
     "-sS",
@@ -2711,20 +2733,7 @@ async function run() {
       continue;
     }
 
-    if (companySource.preferSecFundamentals) {
-      // Preserve GAAP operating losses (including impairments), rather than
-      // the provider's standardized operating-income subtotal.
-      const primaryByPeriod = new Map(secHistoryRows.map(row => [row.period, row]));
-      rows = rows.map(row => {
-        const primary = primaryByPeriod.get(row.period);
-        if (!primary) return row;
-        const combined = { ...row };
-        for (const key of ["revenue", "netIncome", "operatingIncome", "grossMarginPct"]) {
-          if (Number.isFinite(primary[key])) combined[key] = primary[key];
-        }
-        return combined;
-      });
-    }
+    rows = preferIssuerAmounts(companySource, rows, secHistoryRows);
 
     if (companySource.id === "tsmc") {
       const overridden = applyTsmcOfficialOverrides(rows);

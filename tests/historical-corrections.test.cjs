@@ -53,14 +53,14 @@ test("reported EUR values use one rate for all income statement amounts", () => 
     assert.equal(c.revenue[period], Math.round(row.usdPerUnit * revenue));
     assert.equal(c.operatingIncome[period], Math.round(row.usdPerUnit * op));
     assert.equal(c.grossMargin[period], gross / revenue * 100);
-    assert.ok(!c.operatingIncomeReconstructed.includes(period));
+    assert.ok(!("operatingIncomeReconstructed" in c));
   }
 });
 
-test("calendar labels, reconstructed quarters, cash dates and derived flags agree", async () => {
+test("calendar labels, statement coverage, cash dates and derived flags agree", async () => {
   const { derivedIssues } = await import("../scripts/refresh-validation.mjs");
   for (const [id, c] of Object.entries(companies)) {
-    assert.deepEqual(c.operatingIncomeReconstructed, operating.companies[id]?.reconstructedPeriods ?? [], id);
+    assert.ok(!("operatingIncomeReconstructed" in c), id);
     for (const p of data.periods) {
       assert.deepEqual(derivedIssues(c, p), [], id + " " + p);
       const end = c.periodEndDates?.[p];
@@ -70,8 +70,8 @@ test("calendar labels, reconstructed quarters, cash dates and derived flags agre
         if (!date || !end || !Number.isFinite(c[key][p])) continue;
         assert.ok(Math.abs(Date.parse(date) - Date.parse(end)) <= 45 * 86400000, id + " " + p);
       }
-      if (c.operatingIncomeReconstructed.includes(p) && c.revenue[p] > 0) {
-        assert.ok(c.operatingIncome[p] <= c.revenue[p], id + " " + p);
+      if (operating.companies[id].missingPeriods.includes(p)) {
+        assert.equal(c.operatingIncome[p], null, id + " " + p);
       }
     }
   }

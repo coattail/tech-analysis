@@ -111,6 +111,7 @@ jobs:
             data.js
             price-data.js
             data/cash-flow-history.json
+            output/independent-disclosures.json
             output/refresh-reports/*.json
 
   promote:

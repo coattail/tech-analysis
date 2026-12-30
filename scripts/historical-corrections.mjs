@@ -1,3 +1,4 @@
+import { historicalValues, applyVerifiedHistory, restoreNativeStatement } from "./verified-history.mjs";
 import { readFileSync } from "node:fs";
 
 // Apply primary statements after provider imports. Raw backfills keep their
@@ -38,7 +39,7 @@ export function applyHistoricalCorrections(data, companyIds = Object.keys(data.c
       for (const [key, value] of entries(reportedQuarter(id, period))) set(key, period, value);
       // A later comparative filing is not evidence of the original filing date.
       const filed = company.reportDates?.[period];
-      if (!row.filed && filed && (filed < row.end || Date.parse(filed) - Date.parse(row.end) > 180 * 86400000)) {
+      if (!row.filed && filed && !historicalValues(id, period).reportDates && (filed < row.end || Date.parse(filed) - Date.parse(row.end) > 180 * 86400000)) {
         delete company.reportDates[period];
         changed = true;
       }
@@ -50,6 +51,7 @@ export function applyHistoricalCorrections(data, companyIds = Object.keys(data.c
         set("pe", period, income > 0 ? row.marketCapUsd / income : null);
       }
     }
+    if (applyVerifiedHistory(id, company)) changed = true;
   }
   return changed;
 }
@@ -68,4 +70,5 @@ export function correctNativeBackfill(id, backfill) {
     if (finite(source.grossProfit)) row.grossProfit = source.grossProfit;
     if (row.revenue > 0 && finite(source.grossProfit)) row.grossMarginPct = row.grossProfit / row.revenue * 100;
   }
+  restoreNativeStatement(id, backfill);
 }

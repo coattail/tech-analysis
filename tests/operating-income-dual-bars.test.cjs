@@ -52,7 +52,7 @@ test("stores an operating-income series for every company", () => {
   });
 });
 
-test("ships continuous operating-income history from listing or 2005Q1", () => {
+test("audits every available and missing operating-income quarter from listing or 2005Q1", () => {
   const sourceData = loadFinancialSourceData();
   const audit = JSON.parse(
     fs.readFileSync(path.join(root, "data", "operating-income-history.json"), "utf8"),
@@ -63,7 +63,7 @@ test("ships continuous operating-income history from listing or 2005Q1", () => {
   companyIds.forEach((companyId) => {
     const companyAudit = audit.companies[companyId];
     assert.ok(companyAudit, `${companyId} should have a coverage audit`);
-    assert.deepEqual(companyAudit.missingPeriods, [], `${companyId} should have no audited gaps`);
+    const missing = [];
 
     const startOrdinal = Number(companyAudit.listingPeriod.slice(0, 4)) * 4
       + Number(companyAudit.listingPeriod.at(-1)) - 1;
@@ -71,26 +71,23 @@ test("ships continuous operating-income history from listing or 2005Q1", () => {
       + Number(companyAudit.latestFinancialPeriod.at(-1)) - 1;
     for (let ordinal = startOrdinal; ordinal <= endOrdinal; ordinal += 1) {
       const period = `${Math.floor(ordinal / 4)}Q${(ordinal % 4) + 1}`;
-      assert.ok(
-        Number.isFinite(sourceData.companies[companyId].operatingIncome[period]),
-        `${companyId} should include operating income for ${period}`,
-      );
+      const value = sourceData.companies[companyId].operatingIncome[period];
+      const covered = companyAudit.directPeriods.includes(period) || companyAudit.preservedPeriods.includes(period);
+      assert.equal(covered, Number.isFinite(value), companyId + " " + period);
+      if (!covered) {
+        assert.equal(value, null);
+        missing.push(period);
+      }
     }
+    assert.deepEqual(companyAudit.missingPeriods, missing);
+    assert.ok(!("reconstructedPeriods" in companyAudit));
   });
 });
 
-test("keeps the reproducible source snapshot and TTM reconstruction formula", () => {
-  const sourceSnapshot = JSON.parse(
-    fs.readFileSync(path.join(root, "data", "operating-income-source.json"), "utf8"),
-  );
-
-  assert.equal(Object.keys(sourceSnapshot.companies).length, 45);
+test("history import reads direct quarterly observations only", () => {
   assert.match(historyBackfiller, /const EARLIEST_PERIOD = "2005Q1"/);
-  assert.match(
-    historyBackfiller,
-    /knownQuarterValue - \(ttm\.get\(period\) - ttm\.get\(previousQuarter\)\)/,
-  );
-  assert.match(historyBackfiller, /Math\.abs\(knownQuarterValue\)/);
+  assert.match(historyBackfiller, /parseCachedQuarterly/);
+  assert.doesNotMatch(historyBackfiller, /deriveEarlierQuarters|ttm\.get\(/);
 });
 
 test("allows one to three companies and sizes grouped bars from responsive category slots", () => {

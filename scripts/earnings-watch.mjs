@@ -6,9 +6,11 @@ import registry from "../company-registry.js";
 import { COMPANY_OFFICIAL_QUARTERLY_OVERRIDES, parseDataJs, formatDataJs, fetchJsonWithCurl, validateCompanyUpdates, toQuarterLabel } from "./auto-refresh-data.mjs";
 import { derivedIssues, recomputeDerivedMetrics, releaseScale, validDate, writeRefreshReport } from "./refresh-validation.mjs";
 import { enrichAmdRelease } from "./amd-earnings.mjs";
+import { independentIssues, independentPeriods, readIndependent, refreshIndependent } from "./independent-disclosures.mjs";
 
 const DATA = new URL("../data.js", import.meta.url);
 const OUT = new URL("../output/", import.meta.url);
+const EVIDENCE = new URL("independent-disclosures.json", OUT);
 const { COMPANY_SOURCES } = registry;
 export const { tickerKey } = registry;
 const finite = Number.isFinite;
@@ -195,9 +197,8 @@ export function applyQuarter(data, companyId, quarter, entry, official = {}) {
   return true;
 }
 
-export function synchronize(data, shared, releases, now = new Date(), overrides = {}) {
+export function synchronize(data, shared, releases, now = new Date(), overrides = {}, expected = expectedDisclosures(shared, now)) {
   const sharedMap = new Map(shared.companies.map(c => [tickerKey(c.ticker), c]));
-  const expected = expectedDisclosures(shared, now);
   const updates = new Set();
   const failures = [];
   const fallbacks = new Set();
@@ -294,35 +295,60 @@ export function releaseCoverageIssues(...args) {
   return coverageReport(...args).map(issue => issue.message);
 }
 
+async function collectEvidence(shared) {
+  const snapshot = await refreshIndependent(shared);
+  await writeFile(EVIDENCE, JSON.stringify(snapshot, null, 2) + "\n");
+  const warnings = snapshot.warnings;
+  const prefix = process.env.GITHUB_ACTIONS ? "::warning::" : "Warning: ";
+  for (const [source, reason] of Object.entries(snapshot.unavailable)) {
+    if (reason) console.warn(prefix + source + " queries suspended after " + reason);
+  }
+  if (warnings.length) console.warn(prefix + warnings.map(item => item.message).join(" / "));
+  return snapshot;
+}
+
+async function loadPublished() {
+  const index = process.argv.indexOf("--disclosures");
+  if (index >= 0) return JSON.parse(await readFile(process.argv[index + 1], "utf8"));
+  try { return await publishedDataset(); }
+  catch {
+    console.warn("Published snapshot unavailable. Checking SEC and independent quarterly statements.");
+    return { companies: [] };
+  }
+}
+
 async function run() {
   await mkdir(OUT, { recursive: true });
   const data = parseDataJs(await readFile(DATA, "utf8"));
   if (process.argv.includes("--verify-coverage")) {
-    const index = process.argv.indexOf("--disclosures");
-    const shared = index >= 0 ? JSON.parse(await readFile(process.argv[index + 1], "utf8")) : await publishedDataset();
-    const expected = expectedDisclosures(shared);
-    if (!expected.size) throw Error("No independently published disclosures available");
-    const issues = releaseCoverageIssues(data, { report: [] }, [], new Date(), {}, expected);
-    if (issues.length) throw Error(issues.join("\n"));
-    console.log(`Checked local fields and ${expected.size} independently published quarterly disclosures`);
+    const index = process.argv.indexOf("--independent");
+    if (index >= 0 && !process.argv[index + 1]) throw Error("--independent requires an evidence file");
+    const evidence = index >= 0 ? await readIndependent(process.argv[index + 1]) : await collectEvidence(await loadPublished());
+    const now = index >= 0 ? new Date(evidence.checkedAt) : new Date();
+    const issues = [...independentIssues(data, evidence, { now }),
+      ...coverageReport(data, { report: [] }, [], now, {}, independentPeriods(evidence))];
+    if (issues.length) throw Error(issues.map(issue => issue.message).join("\n"));
+    const current = Object.values(evidence.companies).filter(record => record.confirmations?.length).length;
+    console.log(`Checked ${COMPANY_SOURCES.length} independent quarterly disclosures as of ${evidence.checkedAt}` +
+      (index >= 0 ? " (offline replay)" : ` (${current} with current observations, ${COMPANY_SOURCES.length - current} dated fallbacks)`));
     return;
   }
   if (process.argv.includes("--prepare")) {
-    const shared = await publishedDataset();
+    const shared = await loadPublished();
+    await collectEvidence(shared);
     await writeFile(new URL("published-earnings.json", OUT), JSON.stringify(shared));
     await writeFile(new URL("earnings-universe.json", OUT), JSON.stringify(manifest(data, shared)));
     console.log(`Prepared all ${COMPANY_SOURCES.length} tracked companies`);
     return;
   }
   const shared = JSON.parse(await readFile(new URL("published-earnings.json", OUT), "utf8"));
+  const evidence = await readIndependent(EVIDENCE);
   const releases = JSON.parse(await readFile(new URL("earnings-release-report.json", OUT), "utf8"));
   if (process.argv.includes("--verify")) {
     const sync = JSON.parse(await readFile(new URL("earnings-sync-report.json", OUT), "utf8"));
-    const missing = coverageReport(data, releases, sync.companies, new Date(),
-      COMPANY_OFFICIAL_QUARTERLY_OVERRIDES, expectedDisclosures(shared));
-    const checkedCompanies = releases.report.filter(check => check.reason !== "outside-company-earnings-window")
-      .map(check => check.companyId);
-    await writeRefreshReport("earnings-verify", missing, { checkedCompanies: [...new Set([...checkedCompanies, ...sync.companies])] });
+    const missing = [...independentIssues(data, evidence), ...coverageReport(data, releases, sync.companies, new Date(),
+      COMPANY_OFFICIAL_QUARTERLY_OVERRIDES, independentPeriods(evidence))];
+    await writeRefreshReport("earnings-verify", missing, { checkedCompanies: COMPANY_SOURCES.map(c => c.id) });
     if (missing.length) throw Error(missing.map(issue => issue.message).join("\n"));
     console.log(`Verified all ${releases.checked} companies against detected releases`);
     return;
@@ -334,7 +360,7 @@ async function run() {
       await writeFile(new URL("earnings-release-report.json", OUT), JSON.stringify(releases, null, 2));
     }
   } catch (error) { console.error(`AMD official HTML fallback: ${error.message}`); }
-  const result = synchronize(data, shared, releases, new Date(), COMPANY_OFFICIAL_QUARTERLY_OVERRIDES);
+  const result = synchronize(data, shared, releases, new Date(), COMPANY_OFFICIAL_QUARTERLY_OVERRIDES, independentPeriods(evidence));
   const checks = new Map(releases.report.map(check => [check.companyId, check]));
   const issues = [];
   for (const { id } of COMPANY_SOURCES) {

@@ -242,6 +242,15 @@ async function checkRecovery(page, url) {
   await page.locator("#readingTable tbody tr").first().waitFor();
   assert.match(await text("#chartNote"), /未绘制增速/);
   assert.match(await text("#readingTable"), /超出绘图范围/);
+  await single("skhynix");
+  await choose("metric","operatingIncome");
+  const filing = await text("#readingTable");
+  assert.match(filing, /2018-05-15/);
+  assert.match(filing, /公司公告日 2018-04-24/);
+  assert.doesNotMatch(filing, /反推/);
+  await single("berkshire");
+  const years = await page.evaluate(() => Chart.getChart("financeChart").data.labels);
+  assert.ok(years[0] >= "2012Q2");
   await single("tsla");
   await choose("metric","roe");
   await choose("frequency","annual");

@@ -52,7 +52,7 @@ IREN is included in Cloud. Its financial metrics use consolidated company result
 
 Calendar labels can differ from issuer fiscal years. Periods ending in the first seven days of January, April, July or October roll back one quarter. Missing reporting and valuation dates stay blank. ROE divides quarterly income by ending equity. Negative or very small equity is flagged. Growth uses the absolute year-ago value as denominator. Zero bases, sign changes and moves beyond ±1,000% are explained in the table. Use arrow keys to change points and series, Esc to clear.
 
-SK hynix 2026Q3 includes gross margin, net assets and ROE. See [historical corrections](data/historical-corrections.json) for prior-period sources and units. Each company's `operatingIncomeReconstructed` list identifies quarters derived from TTM.
+SK hynix 2026Q3 includes gross margin, net assets and ROE. See [historical corrections](data/historical-corrections.json) and [evidence by quarter](data/verified-history.json) for document links, units and currency conversions. The [independent disclosure check](docs/earnings-automation.md) covers the latest reported quarter, revenue and net income for all 47 issuers.
 
 | Metric | Data Key | Quarterly | Annual | Rolling Annual (TTM) |
 | --- | --- | --- | --- | --- |
@@ -68,8 +68,9 @@ SK hynix 2026Q3 includes gross margin, net assets and ROE. See [historical corre
 | Revenue YoY Growth | `revenueGrowth` | Recomputed from quarterly revenue in the browser | Calculated from annual revenue | Calculated from complete TTM revenue; null until four quarters are present |
 | Profit YoY Growth | Derived in the browser from `earnings` | Compared with the same quarter one year earlier | Calculated from annual net income | Calculated from complete TTM net income; null until four quarters are present |
 
-Operating income is continuously covered from each company's listing quarter, with a floor of 2005Q1. Where direct quarterly values are unavailable around the pre-2012 period, quarters are reconstructed from adjacent TTM operating income and a known quarter using
-`Q[t-4] = Q[t] - (TTM[t] - TTM[t-1])`. Because the historical TTM source is published in USD billions to two decimal places, reconstructed early values have USD-million precision. Banks use the source's standardized operating-income presentation so JPMorgan Chase and Bank of America remain continuously comparable.
+For the 802 quarters previously estimated from rounded totals, the review recovered 477 quarterly figures, 100 fiscal-year amounts less year-to-date results, and 80 subtotals from operating line items. The [145 remaining quarters](data/operating-income-review.json) for Berkshire Hathaway, JPMorgan Chase, Bank of America, Chevron and ExxonMobil have no comparable consolidated subtotal. These quarters and incomplete four-quarter sums are blank.
+
+Of 601 previously missing filing dates, 544 were verified against SEC reports and 32 against original Korean DART filings. The remaining 25 stay blank. The project keeps issuer announcements separate from regulatory filings and excludes comparative disclosures released in later years. See [the review notes](docs/financial-history.md) for reporting bases and limits.
 
 ## Cash-flow metrics and SpaceX
 
@@ -174,10 +175,10 @@ node scripts/auto-refresh-data.mjs --dry-run
 # Backfill operating income only, without changing other financial metrics
 node scripts/auto-refresh-data.mjs --operating-income-only
 
-# Rebuild continuous operating-income history from listing, no earlier than 2005Q1
+# Apply reviewed history, recompute derived metrics and audit operating income
 node scripts/backfill-operating-income-history.mjs
 
-# Audit continuity without writing files
+# Audit coverage without writing files
 node scripts/backfill-operating-income-history.mjs --dry-run
 
 # Refresh selected companies only
@@ -189,7 +190,7 @@ The script currently handles:
 
 - financial data fetching
 - operating-income backfills from SEC Company Facts, StockAnalysis, and locally curated official quarterly filings; local values must pass consistency checks
-- long-range operating-income reconstruction from the local Macrotrends quarterly/TTM snapshot, with direct, reconstructed, and missing periods recorded per company in `data/operating-income-history.json`
+- Issuer statements and archived direct quarterly observations, with coverage in `data/operating-income-history.json`
 - quarterly P/E from StockAnalysis and CompaniesMarketCap, with auditable gaps derived from historical market cap / TTM earnings
 - SEC instant net-assets facts plus CompaniesMarketCap historical net-assets backfills and automatic ROE recalculation
 - gross margin from direct SEC gross-profit facts or revenue minus cost of revenue
@@ -244,6 +245,9 @@ If you fork this repository, update the badge links and demo URL in the README f
 │   └── pages.yml
 ├── assets/logos/
 ├── data/
+│   ├── independent-disclosures.json
+│   ├── verified-history.json
+│   ├── operating-income-review.json
 │   ├── operating-income-history.json
 │   └── operating-income-source.json
 ├── data.js
@@ -253,6 +257,9 @@ If you fork this repository, update the badge links and demo URL in the README f
 ├── style.css
 ├── scripts/
 │   ├── auto-refresh-data.mjs
+│   ├── independent-disclosures.mjs
+│   ├── independent-facts.mjs
+│   ├── verified-history.mjs
 │   ├── backfill-operating-income-history.mjs
 │   └── auto-refresh-price-data.mjs
 ├── README.md

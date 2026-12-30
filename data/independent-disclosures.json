@@ -1,0 +1,1088 @@
+{
+  "checkedAt": "2026-12-30T09:33:51Z",
+  "companies": {
+    "iren": {
+      "ticker": "IREN",
+      "cik": 1878848,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "source": "https://files.quartr.com/reports/1f49941451b816b67d8d4361d1815042-2026-11-05-21-05-52.pdf?ref=U0E=",
+      "filed": "2026-11-05",
+      "pages": [
+        1,
+        7
+      ],
+      "pdfSha256": "9a8e3cda947f623b9dc0c07fb83da9a107f4bc09f028dac2c84711ac34290bc7",
+      "statement": "https://stockanalysis.com/stocks/iren/financials/income-statement/?p=quarterly",
+      "revenue": 228000000,
+      "earnings": -263000000
+    },
+    "spacex": {
+      "ticker": "SPCX",
+      "cik": 1181412,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm",
+      "filed": "2026-10-20",
+      "release": "https://files.quartr.com/reports/4e59a2dd38628d6442c07ed2a27204f5-2026-10-20-20-01-54.pdf?ref=U0E=",
+      "releaseDate": "2026-10-20",
+      "pages": [
+        9
+      ],
+      "pdfSha256": "7cb8a67a45309f387ba0cb636c380ff8c1aa13486c4711c7407450e37870816f",
+      "statement": "https://stockanalysis.com/stocks/spcx/financials/income-statement/?p=quarterly",
+      "revenue": 14575000000,
+      "earnings": 4404000000,
+      "xbrl": {
+        "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/0001628280-26-066880-index.htm",
+        "filed": "2026-10-22",
+        "start": "2026-07-01",
+        "accession": "0001628280-26-066880",
+        "revenue": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "earnings": "us-gaap:NetIncomeLoss"
+      }
+    },
+    "nvidia": {
+      "ticker": "NVDA",
+      "cik": 1045810,
+      "quarter": "2026Q4",
+      "periodEnd": "2026-10-25",
+      "currency": "USD",
+      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "filed": "2026-12-09",
+      "release": "https://files.quartr.com/reports/3af7b7e6f4769a04e29d34968dfb6e75-2026-11-17-21-23-28.pdf?ref=U0E=",
+      "releaseDate": "2026-11-17",
+      "pages": [
+        4
+      ],
+      "pdfSha256": "5dd6dbb06dd4994cd51e726b90426faf779829629eba079c2d3d58cf8515fd10",
+      "statement": "https://stockanalysis.com/stocks/nvda/financials/income-statement/?p=quarterly",
+      "revenue": 115844000000,
+      "earnings": 65287000000
+    },
+    "alphabet": {
+      "ticker": "GOOGL",
+      "cik": 1652044,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm",
+      "filed": "2026-10-28",
+      "release": "https://files.quartr.com/reports/ce0be24aba9a5be433800dc7e9ce3f84-2026-10-28-20-02-30.pdf?ref=U0E=",
+      "releaseDate": "2026-10-28",
+      "pages": [
+        5
+      ],
+      "pdfSha256": "782b7b8d1a1c578f3978c53780e47a30c5b0224009bcb35a908e368d34654c5d",
+      "statement": "https://stockanalysis.com/stocks/googl/financials/income-statement/?p=quarterly",
+      "revenue": 127577000000,
+      "earnings": 26468000000,
+      "xbrl": {
+        "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/0001652044-26-000084-index.htm",
+        "filed": "2026-10-29",
+        "start": "2026-07-01",
+        "accession": "0001652044-26-000084",
+        "revenue": "us-gaap:Revenues",
+        "earnings": "us-gaap:NetIncomeLoss"
+      }
+    },
+    "apple": {
+      "ticker": "AAPL",
+      "cik": 320193,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-26",
+      "currency": "USD",
+      "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+      "filed": "2026-11-03",
+      "release": "https://files.quartr.com/reports/4801854393aaf20558456442adf5c84b-2026-11-02-21-31-49.pdf?ref=U0E=",
+      "releaseDate": "2026-11-02",
+      "pages": [
+        3
+      ],
+      "pdfSha256": "973e7c233cc5a47a6e4a4a3bea3defece3e0fd52958d7e19ee7cb0042b4e4bdd",
+      "statement": "https://stockanalysis.com/stocks/aapl/financials/income-statement/?p=quarterly",
+      "revenue": 114477000000,
+      "earnings": 30711000000
+    },
+    "microsoft": {
+      "ticker": "MSFT",
+      "cik": 789019,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "source": "https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast",
+      "filed": "2026-10-28",
+      "release": "https://files.quartr.com/reports/25b9d2a93ba33b2947c58dde94fc9ce1-2026-10-28-20-05-44.pdf?ref=U0E=",
+      "releaseDate": "2026-10-28",
+      "pages": [
+        3,
+        6
+      ],
+      "pdfSha256": "3fdf0b9c6e17b735a9ee4e2ccc06aebc3569d112fd9c36da793191bf78d72bbe",
+      "statement": "https://stockanalysis.com/stocks/msft/financials/income-statement/?p=quarterly",
+      "revenue": 92279000000,
+      "earnings": 36629000000,
+      "xbrl": {
+        "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.htm",
+        "filed": "2026-10-28",
+        "start": "2026-07-01",
+        "accession": "0001193125-26-436133",
+        "revenue": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "earnings": "us-gaap:NetIncomeLoss"
+      }
+    },
+    "amazon": {
+      "ticker": "AMZN",
+      "cik": 1018724,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "source": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx",
+      "filed": "2026-10-29",
+      "release": "https://files.quartr.com/reports/67dfe12325b021941f0f4bde5d1d6033-2026-10-29-20-05-08.pdf?ref=U3RvY2tBbmFseXNpcw==",
+      "releaseDate": "2026-10-29",
+      "pages": [
+        7,
+        9
+      ],
+      "pdfSha256": "4a038b395f07bef27476acb27fdf0029ff8fcd1a42d5d021bb0e0a3e29f8cc06",
+      "statement": "https://stockanalysis.com/stocks/amzn/financials/income-statement/?p=quarterly",
+      "revenue": 201944000000,
+      "earnings": 20685000000,
+      "xbrl": {
+        "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/0001018724-26-000040-index.htm",
+        "filed": "2026-10-30",
+        "start": "2026-07-01",
+        "accession": "0001018724-26-000040",
+        "revenue": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "earnings": "us-gaap:NetIncomeLoss"
+      }
+    },
+    "avgo": {
+      "ticker": "AVGO",
+      "cik": 1730168,
+      "quarter": "2026Q4",
+      "periodEnd": "2026-11-01",
+      "currency": "USD",
+      "source": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+      "filed": "2026-12-16",
+      "release": "https://files.quartr.com/reports/ca9d21c6ebcd259d6afb1e7fd64fb7fd-2026-12-09-21-22-16.pdf?ref=U0E=",
+      "releaseDate": "2026-12-09",
+      "pages": [
+        2,
+        6
+      ],
+      "pdfSha256": "8f1bc63041fada1c33d3c41870875f28f8a78c99c6fd088538637e384d96e024",
+      "statement": "https://stockanalysis.com/stocks/avgo/financials/income-statement/?p=quarterly",
+      "revenue": 35442000000,
+      "earnings": 15719000000
+    },
+    "meta": {
+      "ticker": "META",
+      "cik": 1326801,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "source": "https://www.prnewswire.com/news-releases/meta-reports-third-quarter-2026-results-302915964.html",
+      "filed": "2026-10-21",
+      "release": "https://files.quartr.com/reports/5d1b92f30c44884446be8819a6ce177c-2026-10-21-20-06-28.pdf?ref=U0E=",
+      "releaseDate": "2026-10-21",
+      "pages": [
+        1,
+        6
+      ],
+      "pdfSha256": "7670c85e10195b34026a304440683fe8a17af006009d57079fdb3f56dad412a0",
+      "statement": "https://stockanalysis.com/stocks/meta/financials/income-statement/?p=quarterly",
+      "revenue": 64601000000,
+      "earnings": 9860000000,
+      "xbrl": {
+        "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/0001628280-26-066773-index.htm",
+        "filed": "2026-10-22",
+        "start": "2026-07-01",
+        "accession": "0001628280-26-066773",
+        "revenue": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "earnings": "us-gaap:NetIncomeLoss"
+      }
+    },
+    "tsmc": {
+      "ticker": "TSM",
+      "cik": 1046179,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "TWD",
+      "source": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/qr/phase4_reports/2026-10/e18db1d00f041c8d37a90dedbcb150518d8277d9/FS.pdf",
+      "filed": "2026-10-15",
+      "statement": "https://stockanalysis.com/stocks/tsm/financials/income-statement/?p=quarterly",
+      "revenue": 1494243284000,
+      "earnings": 763064422000,
+      "fx": {
+        "source": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/qr/phase4_reports/2026-10/e18db1d00f041c8d37a90dedbcb150518d8277d9/FS.pdf",
+        "rate": 0.03126661038676797,
+        "basis": "USD per TWD, inverse of the issuer’s weighted average TWD 31.983 per USD in footnote (1) on page 2",
+        "precisionUSD": 1000000
+      },
+      "basis": "Parent-attributable profit. Reconcile in USD millions at the published quarterly display rate.",
+      "htmlTable": {
+        "source": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000801/a2026q3consolidatedreport-.htm",
+        "index": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000801/0001046179-26-000801-index.htm",
+        "filed": "2026-11-13",
+        "form": "6-K",
+        "accession": "0001046179-26-000801",
+        "exhibit": "99.1",
+        "table": "Consolidated Statements of Comprehensive Income",
+        "column": "For the Three Months Ended September 30, 2026",
+        "currency": "TWD",
+        "unit": 1000,
+        "revenueLabel": "Net revenue",
+        "earningsLabel": "Net income attributable to shareholders of the parent",
+        "revenue": 1494243284,
+        "earnings": 763064422
+      },
+      "pages": [
+        2
+      ],
+      "initialFiling": {
+        "form": "6-K",
+        "accession": "0001046179-26-000726",
+        "exhibit": "99.1",
+        "source": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26e_withguidancexfinal.htm",
+        "index": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/0001046179-26-000726-index.html",
+        "filed": "2026-10-15",
+        "currency": "TWD",
+        "unit": 1000000000,
+        "revenue": 1494.24,
+        "earnings": 763.06
+      },
+      "pdfTable": {
+        "source": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/qr/phase4_reports/2026-10/e18db1d00f041c8d37a90dedbcb150518d8277d9/FS.pdf",
+        "page": 2,
+        "table": "Consolidated Condensed Statements of Comprehensive Income (Unaudited)",
+        "column": "3Q 2026",
+        "currency": "USD",
+        "unit": 1000000,
+        "revenueLabel": "Net Revenue",
+        "earningsLabel": "Net Income (Losses) Attributable to Shareholders of the Parent",
+        "revenue": 46720,
+        "earnings": 23858,
+        "twdPerUsd": 31.983
+      }
+    },
+    "tsla": {
+      "ticker": "TSLA",
+      "cik": 1318605,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "source": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf",
+      "filed": "2026-10-21",
+      "release": "https://files.quartr.com/reports/78a246bf5eabe0c85c6116d100e6b975-2026-10-22-10-02-55.pdf?ref=U3RvY2tBbmFseXNpcw==",
+      "releaseDate": "2026-10-21",
+      "pages": [
+        5
+      ],
+      "pdfSha256": "ba6c7f3389d0b0fd688f2658a46e843c1ae3926f2321a5938a07fdd455d8dff6",
+      "statement": "https://stockanalysis.com/stocks/tsla/financials/income-statement/?p=quarterly",
+      "revenue": 28046000000,
+      "earnings": 787000000,
+      "xbrl": {
+        "source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/0001628280-26-066775-index.htm",
+        "filed": "2026-10-22",
+        "start": "2026-07-01",
+        "accession": "0001628280-26-066775",
+        "revenue": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "earnings": "us-gaap:NetIncomeLoss"
+      }
+    },
+    "walmart": {
+      "ticker": "WMT",
+      "cik": 104169,
+      "quarter": "2026Q4",
+      "periodEnd": "2026-10-31",
+      "currency": "USD",
+      "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/wmt-20261031.htm",
+      "filed": "2026-11-30",
+      "release": "https://files.quartr.com/reports/a0ca1b972d56c0c2e7d8921d71f6288a-2026-11-19-12-31-47.pdf?ref=U0E=",
+      "releaseDate": "2026-11-19",
+      "pages": [
+        8
+      ],
+      "pdfSha256": "ec4bf6217b16850d50e0574d6edb05d3d0103fa3ef3e8787b6340fc4006ca458",
+      "statement": "https://stockanalysis.com/stocks/wmt/financials/income-statement/?p=quarterly",
+      "revenue": 188835000000,
+      "earnings": 4945000000,
+      "xbrl": {
+        "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/0000104169-26-000174-index.htm",
+        "filed": "2026-11-30",
+        "start": "2026-08-01",
+        "accession": "0000104169-26-000174",
+        "revenue": "us-gaap:Revenues",
+        "earnings": "us-gaap:NetIncomeLoss"
+      }
+    },
+    "berkshire": {
+      "ticker": "BRK.B",
+      "cik": 1067983,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "source": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526452412/brka-20260930.htm",
+      "filed": "2026-11-09",
+      "statement": "https://stockanalysis.com/stocks/brk.b/financials/income-statement/?p=quarterly",
+      "revenue": 105647000000,
+      "earnings": 22112000000,
+      "xbrl": {
+        "source": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526452412/0001193125-26-452412-index.htm",
+        "filed": "2026-11-09",
+        "start": "2026-07-01",
+        "accession": "0001193125-26-452412",
+        "revenue": "us-gaap:Revenues",
+        "earnings": "us-gaap:NetIncomeLoss"
+      }
+    },
+    "jpmorgan": {
+      "ticker": "JPM",
+      "cik": 19617,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "source": "https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/jpm-20260930.htm",
+      "filed": "2026-11-03",
+      "release": "https://files.quartr.com/reports/3c33db588b95027823f77a0004538914-2026-10-13-10-31-36.pdf?ref=U3RvY2tBbmFseXNpcw==",
+      "releaseDate": "2026-10-13",
+      "pages": [
+        3
+      ],
+      "pdfSha256": "628714da7ee10a875343c60af197f655921a13803645928f414165f0cedc34c7",
+      "statement": "https://stockanalysis.com/stocks/jpm/financials/income-statement/?p=quarterly",
+      "revenue": 50172000000,
+      "earnings": 15305000000,
+      "basis": "Reported net revenue before the provision for credit losses.",
+      "xbrl": {
+        "source": "https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/0001628280-26-069523-index.htm",
+        "filed": "2026-11-03",
+        "start": "2026-07-01",
+        "accession": "0001628280-26-069523",
+        "revenue": "us-gaap:RevenuesNetOfInterestExpense",
+        "earnings": "us-gaap:NetIncomeLoss"
+      }
+    },
+    "lilly": {
+      "ticker": "LLY",
+      "cik": 59478,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "source": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000108/lly-20260930.htm",
+      "filed": "2026-10-29",
+      "release": "https://files.quartr.com/reports/8be862e80007590443dfcb40791a8852-2026-10-29-11-00-46.pdf?ref=U0E=",
+      "releaseDate": "2026-10-29",
+      "pages": [
+        2,
+        11
+      ],
+      "pdfSha256": "431d86ad7ff4a086c4b93b5e35e6e9118b7db204266bb90d1b761820e32e6f58",
+      "statement": "https://stockanalysis.com/stocks/lly/financials/income-statement/?p=quarterly",
+      "revenue": 24397000000,
+      "earnings": 6451000000,
+      "xbrl": {
+        "source": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000108/0000059478-26-000108-index.htm",
+        "filed": "2026-10-29",
+        "start": "2026-07-01",
+        "accession": "0000059478-26-000108",
+        "revenue": "us-gaap:Revenues",
+        "earnings": "us-gaap:NetIncomeLoss"
+      }
+    },
+    "exxon": {
+      "ticker": "XOM",
+      "cik": 2115436,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "source": "https://files.quartr.com/reports/93903d4f6e568cc0c06a9a03f75fbe7c-2026-10-30-10-35-01.pdf?ref=U0E=",
+      "filed": "2026-10-30",
+      "pdfSha256": "755985501e22180e590033ad40363d5ae36c92e6809dda20500ef977e701f7a0",
+      "statement": "https://stockanalysis.com/stocks/xom/financials/income-statement/?p=quarterly",
+      "revenue": 110503000000,
+      "earnings": 15413000000,
+      "release": "https://files.quartr.com/reports/b94855690db79933a4b39b4ad5ed8d63-2026-11-16-07-58-53.pdf?ref=U0E=",
+      "pages": [
+        3
+      ],
+      "basis": "Sales and other operating revenue. Net income attributable to ExxonMobil."
+    },
+    "visa": {
+      "ticker": "V",
+      "cik": 1403161,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "source": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000126/q42026earningsrelease.htm",
+      "filed": "2026-10-27",
+      "release": "https://files.quartr.com/reports/a062d1769569fbdf68dc3b059223566d-2026-10-27-20-06-09.pdf?ref=U0E=",
+      "releaseDate": "2026-10-27",
+      "pages": [
+        7,
+        11
+      ],
+      "pdfSha256": "f497bea13e707c50717faa36579fe42752b9d7fca300d5f4c22a007a910c701b",
+      "statement": "https://stockanalysis.com/stocks/v/financials/income-statement/?p=quarterly",
+      "revenue": 12139000000,
+      "earnings": 6002000000,
+      "xbrl": {
+        "source": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/0001403161-26-000134-index.htm",
+        "filed": "2026-11-05",
+        "start": "2026-07-01",
+        "accession": "0001403161-26-000134",
+        "revenue": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "earnings": "us-gaap:NetIncomeLoss"
+      }
+    },
+    "asml": {
+      "ticker": "ASML",
+      "cik": 937966,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-27",
+      "currency": "EUR",
+      "source": "https://investor.asml.com/static-files/d310262b-d037-485d-83b5-92c93cc462f0",
+      "filed": "2026-10-14",
+      "statement": "https://stockanalysis.com/stocks/asml/financials/income-statement/?p=quarterly",
+      "revenue": 11662000000,
+      "earnings": 4960400000,
+      "fx": {
+        "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU",
+        "rate": 1.1505734375,
+        "observations": 64,
+        "basis": "USD per EUR"
+      },
+      "basis": "US GAAP statement amounts. Rate based on the calendar-quarter average, with the Sunday fiscal end retained.",
+      "htmlTable": {
+        "source": "https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/financial_statementsxusx.htm",
+        "index": "https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/0001628280-26-065813-index.htm",
+        "filed": "2026-10-14",
+        "form": "6-K",
+        "accession": "0001628280-26-065813",
+        "exhibit": "99.3",
+        "table": "Summary US GAAP – Consolidated Statements of Operations (slide 3, printed page 2)",
+        "column": "Three months ended Sep 27, 2026",
+        "currency": "EUR",
+        "unit": 1000000,
+        "revenueLabel": "Total net sales",
+        "earningsLabel": "Net income",
+        "revenue": 11662.0,
+        "earnings": 4960.4
+      },
+      "pages": [
+        3
+      ]
+    },
+    "skhynix": {
+      "ticker": "SKHY",
+      "cik": 2120882,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "KRW",
+      "source": "https://irsvc.teletogether.com/hynix/pdf/hynix2026Q3_eng.pdf?1=",
+      "filed": "2026-10-28",
+      "pdfSha256": "30e7599aa45fef93cb65d9e928bb601938cc434e5dcd22845a1b4069682a21b6",
+      "statement": "https://stockanalysis.com/stocks/skhy/financials/income-statement/?p=quarterly",
+      "revenue": 104615483000000,
+      "earnings": 39775600000000,
+      "fx": {
+        "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXKOUS",
+        "rate": 1417.23859375,
+        "observations": 64,
+        "basis": "KRW per USD"
+      },
+      "pages": [
+        15,
+        20
+      ],
+      "basis": "Consolidated K-IFRS net profit as reported to 0.1 billion KRW in the earnings dataset, corroborated to whole KRW billions in the presentation. Revenue uses statement precision.",
+      "earningsPrecision": 100000000
+    },
+    "micron": {
+      "ticker": "MU",
+      "cik": 723125,
+      "quarter": "2026Q4",
+      "periodEnd": "2026-12-03",
+      "currency": "USD",
+      "source": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm",
+      "filed": "2026-12-18",
+      "release": "https://files.quartr.com/reports/e655a036bff5cfa1de7758bf9775e051-2026-12-17-21-06-28.pdf?ref=U0E=",
+      "releaseDate": "2026-12-17",
+      "pages": [
+        1,
+        4
+      ],
+      "pdfSha256": "02c11fcc4073b35cb33201252d8733a6a90f3e7a5730a4102d36a3c275efc966",
+      "statement": "https://stockanalysis.com/stocks/mu/financials/income-statement/?p=quarterly",
+      "revenue": 63613000000,
+      "earnings": 47211000000,
+      "xbrl": {
+        "source": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/0000723125-26-000044-index.htm",
+        "filed": "2026-12-18",
+        "start": "2026-09-04",
+        "accession": "0000723125-26-000044",
+        "revenue": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "earnings": "us-gaap:NetIncomeLoss"
+      }
+    },
+    "jnj": {
+      "ticker": "JNJ",
+      "cik": 200406,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-27",
+      "currency": "USD",
+      "source": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/jnj-20260927.htm",
+      "filed": "2026-10-21",
+      "release": "https://files.quartr.com/reports/1b22075feb689aac489731d9ad273695-2026-10-13-10-22-06.pdf?ref=U0E=",
+      "releaseDate": "2026-10-13",
+      "pages": [
+        2,
+        7
+      ],
+      "pdfSha256": "e847a6097441519330a6ecc94c0c2c35fc0525c273086fada27b23e9f7d78e57",
+      "statement": "https://stockanalysis.com/stocks/jnj/financials/income-statement/?p=quarterly",
+      "revenue": 25399000000,
+      "earnings": 210000000,
+      "xbrl": {
+        "source": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/0000200406-26-000197-index.htm",
+        "filed": "2026-10-21",
+        "start": "2026-06-29",
+        "accession": "0000200406-26-000197",
+        "revenue": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "earnings": "us-gaap:NetIncomeLoss"
+      }
+    },
+    "oracle": {
+      "ticker": "ORCL",
+      "cik": 1341439,
+      "quarter": "2026Q4",
+      "periodEnd": "2026-11-30",
+      "currency": "USD",
+      "source": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
+      "filed": "2026-12-15",
+      "release": "https://files.quartr.com/reports/dbad90aa6257b0e1bdd33f49b3e26a74-2026-12-14-21-16-01.pdf?ref=U0E=",
+      "releaseDate": "2026-12-14",
+      "pages": [
+        4
+      ],
+      "pdfSha256": "d10a938840eb034a7789618e15ea120c654888203d8e7b79519e1690daab3c8e",
+      "statement": "https://stockanalysis.com/stocks/orcl/financials/income-statement/?p=quarterly",
+      "revenue": 22089000000,
+      "earnings": 4958000000,
+      "xbrl": {
+        "source": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/0001193125-26-497485-index.htm",
+        "filed": "2026-12-15",
+        "start": "2026-09-01",
+        "accession": "0001193125-26-497485",
+        "revenue": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "earnings": "us-gaap:NetIncomeLoss"
+      }
+    },
+    "amd": {
+      "ticker": "AMD",
+      "cik": 2488,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-26",
+      "currency": "USD",
+      "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm",
+      "filed": "2026-11-03",
+      "release": "https://files.quartr.com/reports/cb2fecb36626310f54c30fcff35a913c-2026-11-03-21-16-41.pdf?ref=U0E=",
+      "releaseDate": "2026-11-03",
+      "pages": [
+        1,
+        7
+      ],
+      "pdfSha256": "c360dfe72a55dcd5879fcc00f3ca7fb8ae33fc948502b0104dd554474110d0ed",
+      "statement": "https://stockanalysis.com/stocks/amd/financials/income-statement/?p=quarterly",
+      "revenue": 13377000000,
+      "earnings": 2428000000
+    },
+    "mastercard": {
+      "ticker": "MA",
+      "cik": 1141391,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "source": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000124/ma-20260930.htm",
+      "filed": "2026-10-29",
+      "release": "https://files.quartr.com/reports/aaaffc35cb85a6aca87c70f3c7ad1195-2026-10-29-12-04-10.pdf?ref=U0E=",
+      "releaseDate": "2026-10-29",
+      "pages": [
+        7
+      ],
+      "pdfSha256": "c37fdbdb490cfd18fb957e9a3433888cd42626bde6b5bd30062fcb3bd6ca8b5c",
+      "statement": "https://stockanalysis.com/stocks/ma/financials/income-statement/?p=quarterly",
+      "revenue": 9807000000,
+      "earnings": 4628000000,
+      "xbrl": {
+        "source": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000124/0001141391-26-000124-index.htm",
+        "filed": "2026-10-29",
+        "start": "2026-07-01",
+        "accession": "0001141391-26-000124",
+        "revenue": "us-gaap:Revenues",
+        "earnings": "us-gaap:ProfitLoss"
+      }
+    },
+    "costco": {
+      "ticker": "COST",
+      "cik": 909832,
+      "quarter": "2026Q4",
+      "periodEnd": "2026-11-22",
+      "currency": "USD",
+      "source": "https://files.quartr.com/reports/81b0f82cbe6f22b28c35600401ec6b57-2026-12-10-21-17-01.pdf?ref=U0E=",
+      "filed": "2026-12-10",
+      "pages": [
+        3
+      ],
+      "pdfSha256": "68f9683e8b96dccad217fea88aefc20a70d4b0af2e173f756d603b4ce9971210",
+      "statement": "https://stockanalysis.com/stocks/cost/financials/income-statement/?p=quarterly",
+      "revenue": 75767000000,
+      "earnings": 2514000000,
+      "xbrl": {
+        "source": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/0000909832-26-000185-index.htm",
+        "filed": "2026-12-16",
+        "start": "2026-08-31",
+        "accession": "0000909832-26-000185",
+        "revenue": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "earnings": "us-gaap:NetIncomeLoss"
+      }
+    },
+    "netflix": {
+      "ticker": "NFLX",
+      "cik": 1065280,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "source": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000291/nflx-20260930.htm",
+      "filed": "2026-10-21",
+      "release": "https://files.quartr.com/reports/d6aa8a1e41bed0225ef5a5769c01ce61-2026-10-21-20-21-00.pdf?ref=U0E=",
+      "releaseDate": "2026-10-20",
+      "pages": [
+        4,
+        30
+      ],
+      "pdfSha256": "8a4b1a56a81749c9151d3c194ead70344a9de993ab5d313b63ba0799ae9e6faa",
+      "statement": "https://stockanalysis.com/stocks/nflx/financials/income-statement/?p=quarterly",
+      "revenue": 12874176000,
+      "earnings": 3663927000,
+      "xbrl": {
+        "source": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000291/0001065280-26-000291-index.htm",
+        "filed": "2026-10-21",
+        "start": "2026-07-01",
+        "accession": "0001065280-26-000291",
+        "revenue": "us-gaap:Revenues",
+        "earnings": "us-gaap:NetIncomeLoss"
+      }
+    },
+    "bankofamerica": {
+      "ticker": "BAC",
+      "cik": 70858,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "source": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000548/bac-20260930.htm",
+      "filed": "2026-10-30",
+      "release": "https://files.quartr.com/reports/3d4926768f78dfa6d94e26967c5fbdd5-2026-10-14-10-46-08.pdf?ref=U0E=",
+      "releaseDate": "2026-10-14",
+      "pages": [
+        14
+      ],
+      "pdfSha256": "14d0a94a6839b8b3e4fbc1496c0fdb9ebf8b9a160ad35848fbccb1535e0cfe9b",
+      "statement": "https://stockanalysis.com/stocks/bac/financials/income-statement/?p=quarterly",
+      "revenue": 29958000000,
+      "earnings": 6933000000,
+      "basis": "Reported total revenue net of interest expense before provisions."
+    },
+    "caterpillar": {
+      "ticker": "CAT",
+      "cik": 18230,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm",
+      "filed": "2026-11-04",
+      "release": "https://files.quartr.com/reports/540e8484df743d4009b1e90f7cac7f73-2026-10-29-10-34-30.pdf?ref=U3RvY2tBbmFseXNpcw==",
+      "releaseDate": "2026-10-29",
+      "pages": [
+        17,
+        21
+      ],
+      "pdfSha256": "555221198187d9e17c5234bdacc690d0465e03ef1ce809611dd44092ce2d391a",
+      "statement": "https://stockanalysis.com/stocks/cat/financials/income-statement/?p=quarterly",
+      "revenue": 20682000000,
+      "earnings": 3286000000
+    },
+    "chevron": {
+      "ticker": "CVX",
+      "cik": 93410,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "source": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000200/cvx-20260930.htm",
+      "filed": "2026-11-05",
+      "release": "https://files.quartr.com/reports/2ae9a298440db7d8568e212145715d8b-2026-10-30-10-16-41.pdf?ref=U0E=",
+      "releaseDate": "2026-10-30",
+      "pages": [
+        7
+      ],
+      "pdfSha256": "7b02d7b0790cf6ef72edd3ff311a6882682738273d48a5ab1189125826c29ab6",
+      "statement": "https://stockanalysis.com/stocks/cvx/financials/income-statement/?p=quarterly",
+      "revenue": 67798000000,
+      "earnings": 9924000000,
+      "basis": "Total revenue and other income."
+    },
+    "palantir": {
+      "ticker": "PLTR",
+      "cik": 1321655,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "source": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm",
+      "filed": "2026-11-02",
+      "release": "https://files.quartr.com/reports/e078346e6e6c14cdd2a1b2323f06da04-2026-11-02-21-08-38.pdf?ref=U0E=",
+      "releaseDate": "2026-11-02",
+      "pages": [
+        2,
+        5
+      ],
+      "pdfSha256": "31fef93c754b93df5f17278a5e22719e63db6794665549e7358f37c0f680a568",
+      "statement": "https://stockanalysis.com/stocks/pltr/financials/income-statement/?p=quarterly",
+      "revenue": 2313411000,
+      "earnings": 1128012000
+    },
+    "cisco": {
+      "ticker": "CSCO",
+      "cik": 858877,
+      "quarter": "2026Q4",
+      "periodEnd": "2026-10-24",
+      "currency": "USD",
+      "source": "https://files.quartr.com/reports/a36a33d800fc655c9da1037bf056fe5d-2026-11-12-21-08-51.pdf?ref=U3RvY2tBbmFseXNpcw==",
+      "filed": "2026-11-12",
+      "pages": [
+        5
+      ],
+      "pdfSha256": "eecd0d466e5c322ab6ebb78f804f5b8b537651678476f77d8f1201860329fbca",
+      "statement": "https://stockanalysis.com/stocks/csco/financials/income-statement/?p=quarterly",
+      "revenue": 18517000000,
+      "earnings": 4552000000
+    },
+    "abbvie": {
+      "ticker": "ABBV",
+      "cik": 1551152,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "source": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm",
+      "filed": "2026-11-03",
+      "release": "https://files.quartr.com/reports/977b1d7845bdec0352767f855b32e6a1-2026-10-30-11-51-56.pdf?ref=U0E=",
+      "releaseDate": "2026-10-30",
+      "pages": [
+        10
+      ],
+      "pdfSha256": "bd9eacb8b169568b18469ef18829e1765a59e5cd77416601afd5f9f0863afa98",
+      "statement": "https://stockanalysis.com/stocks/abbv/financials/income-statement/?p=quarterly",
+      "revenue": 17404000000,
+      "earnings": 4218000000
+    },
+    "homedepot": {
+      "ticker": "HD",
+      "cik": 354950,
+      "quarter": "2026Q4",
+      "periodEnd": "2026-11-01",
+      "currency": "USD",
+      "source": "https://www.sec.gov/Archives/edgar/data/354950/000162828026075287/hd-20261101.htm",
+      "filed": "2026-11-20",
+      "release": "https://files.quartr.com/reports/bc30ed71863aabf4df20b1b475723200-2026-11-17-11-07-48.pdf?ref=U3RvY2tBbmFseXNpcw==",
+      "releaseDate": "2026-11-17",
+      "pdfSha256": "8c5c3b60365832c5dd5a69e147678ea1dc9ebf86ae8f14f6eed0f09b64b3d67b",
+      "statement": "https://stockanalysis.com/stocks/hd/financials/income-statement/?p=quarterly",
+      "revenue": 43398000000,
+      "earnings": 3713000000,
+      "pages": [
+        4,
+        5
+      ]
+    },
+    "ibm": {
+      "ticker": "IBM",
+      "cik": 51143,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "source": "https://files.quartr.com/reports/c9a9bb55bbd0e684a1c23e06f1362b99-2026-10-21-20-25-46.pdf?ref=U3RvY2tBbmFseXNpcw==",
+      "filed": "2026-10-21",
+      "pages": [
+        4
+      ],
+      "pdfSha256": "e51ab2927e25219100448b636f13cbfc92305692a6b7f7e4d68323286bbfb188",
+      "statement": "https://stockanalysis.com/stocks/ibm/financials/income-statement/?p=quarterly",
+      "revenue": 17103000000,
+      "earnings": 2190000000,
+      "xbrl": {
+        "source": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000095/0000051143-26-000095-index.htm",
+        "filed": "2026-10-22",
+        "start": "2026-07-01",
+        "accession": "0000051143-26-000095",
+        "revenue": "us-gaap:Revenues",
+        "earnings": "us-gaap:NetIncomeLoss"
+      }
+    },
+    "sap": {
+      "ticker": "SAP",
+      "cik": 1000184,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "EUR",
+      "source": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926118617/tm2628113d1_ex99-1.htm",
+      "filed": "2026-10-26",
+      "statement": "https://stockanalysis.com/stocks/sap/financials/income-statement/?p=quarterly",
+      "revenue": 10270000000,
+      "earnings": 2249000000,
+      "fx": {
+        "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU",
+        "rate": 1.1505734375,
+        "observations": 64,
+        "basis": "USD per EUR"
+      },
+      "htmlTable": {
+        "source": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926118617/tm2628113d1_ex99-1.htm",
+        "index": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926118617/0001104659-26-118617-index.htm",
+        "filed": "2026-10-26",
+        "form": "6-K",
+        "accession": "0001104659-26-118617",
+        "exhibit": "99.1",
+        "table": "(A.1) Consolidated Income Statements – Quarter",
+        "column": "Q3 2026",
+        "currency": "EUR",
+        "unit": 1000000,
+        "revenueLabel": "Total revenue",
+        "earningsLabel": "Attributable to owners of parent",
+        "revenue": 10270,
+        "earnings": 2249
+      },
+      "pages": [
+        8
+      ],
+      "release": "https://www.sap.com/docs/download/investors/2026/sap-2026-q3-statement.pdf",
+      "releaseDate": "2026-10-21",
+      "pdfSha256": "072592cbf56e7f86567bb1255171d8f15cf25aa8b6a466919fcef421c50c40c8"
+    },
+    "crowdstrike": {
+      "ticker": "CRWD",
+      "cik": 1535527,
+      "quarter": "2026Q4",
+      "periodEnd": "2026-10-31",
+      "currency": "USD",
+      "source": "https://files.quartr.com/reports/408d3da29169eac03bbce80fc96cc6d1-2026-11-23-11-33-23.pdf?ref=U0E=",
+      "filed": "2026-11-23",
+      "pages": [
+        5
+      ],
+      "pdfSha256": "6fcfa17d9db94c8f0661d42e8c512e53a0f1251b5db30d445553f159e1418819",
+      "statement": "https://stockanalysis.com/stocks/crwd/financials/income-statement/?p=quarterly",
+      "revenue": 1583419000,
+      "earnings": 24856000
+    },
+    "salesforce": {
+      "ticker": "CRM",
+      "cik": 1108524,
+      "quarter": "2026Q4",
+      "periodEnd": "2026-10-31",
+      "currency": "USD",
+      "source": "https://files.quartr.com/reports/909cec2b7341165e27395ba0cf225423-2026-12-02-21-07-29.pdf?ref=U0E=",
+      "filed": "2026-12-02",
+      "pages": [
+        7,
+        15
+      ],
+      "pdfSha256": "8255579cad3030343a6574f6afa1fe439cc5b9b5dc3952d5ffce33da958f6040",
+      "statement": "https://stockanalysis.com/stocks/crm/financials/income-statement/?p=quarterly",
+      "revenue": 11630000000,
+      "earnings": 2034000000
+    },
+    "servicenow": {
+      "ticker": "NOW",
+      "cik": 1373715,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "source": "https://files.quartr.com/reports/c3936c9e6684d20d19b8475e42f0161e-2026-10-28-20-15-09.pdf?ref=U0E=",
+      "filed": "2026-10-28",
+      "pages": [
+        5,
+        11
+      ],
+      "pdfSha256": "bc90b2e69bff40a37ee8dfc1f6b2f058844fca677410b2a846f5ad70469e436f",
+      "statement": "https://stockanalysis.com/stocks/now/financials/income-statement/?p=quarterly",
+      "revenue": 4106000000,
+      "earnings": 277000000,
+      "xbrl": {
+        "source": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/0001373715-26-000096-index.htm",
+        "filed": "2026-10-28",
+        "start": "2026-07-01",
+        "accession": "0001373715-26-000096",
+        "revenue": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "earnings": "us-gaap:NetIncomeLoss"
+      }
+    },
+    "datadog": {
+      "ticker": "DDOG",
+      "cik": 1561550,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "source": "https://files.quartr.com/reports/eff0f504c7c1d76d5e5f35d048fea597-2026-11-04-12-06-37.pdf?ref=U0E=",
+      "filed": "2026-11-04",
+      "pdfSha256": "870b0156c9892133a71919a281100003b21e35a360f641a661783672abd18c31",
+      "statement": "https://stockanalysis.com/stocks/ddog/financials/income-statement/?p=quarterly",
+      "revenue": 1197090000,
+      "earnings": 118316000,
+      "pages": [
+        3,
+        4
+      ]
+    },
+    "snowflake": {
+      "ticker": "SNOW",
+      "cik": 1640147,
+      "quarter": "2026Q4",
+      "periodEnd": "2026-10-31",
+      "currency": "USD",
+      "source": "https://files.quartr.com/reports/3f03e706e25f998b1a667588811908a7-2026-12-02-21-07-28.pdf?ref=U0E=",
+      "filed": "2026-12-02",
+      "pages": [
+        9
+      ],
+      "pdfSha256": "1b09a5eb17927f82cdd9d0a0a6ec2c60bbbbf05405d5650c192491fb6354e383",
+      "statement": "https://stockanalysis.com/stocks/snow/financials/income-statement/?p=quarterly",
+      "revenue": 1735375000,
+      "earnings": -228789000
+    },
+    "cloudflare": {
+      "ticker": "NET",
+      "cik": 1477333,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "source": "https://files.quartr.com/reports/eee3611341c57c185707facf48ab5a3a-2026-11-05-21-19-13.pdf?ref=U0E=",
+      "filed": "2026-11-05",
+      "pages": [
+        4
+      ],
+      "pdfSha256": "2430213c902979c24bf2117de4c710a775d6db9dde176199fd45839731311d9c",
+      "statement": "https://stockanalysis.com/stocks/net/financials/income-statement/?p=quarterly",
+      "revenue": 782513000,
+      "earnings": -34065000
+    },
+    "adobe": {
+      "ticker": "ADBE",
+      "cik": 796343,
+      "quarter": "2026Q4",
+      "periodEnd": "2026-11-27",
+      "currency": "USD",
+      "source": "https://files.quartr.com/reports/2e2e44bc146b5dcaf58489be9fe3deed-2026-12-09-21-07-29.pdf?ref=U0E=",
+      "filed": "2026-12-09",
+      "pages": [
+        5
+      ],
+      "pdfSha256": "a4e6c9308f80435756a41d329e92835d9220a5174b514e199ba47f5eb4ed2fe4",
+      "statement": "https://stockanalysis.com/stocks/adbe/financials/income-statement/?p=quarterly",
+      "revenue": 6866000000,
+      "earnings": 1865000000
+    },
+    "zoom": {
+      "ticker": "ZM",
+      "cik": 1585521,
+      "quarter": "2026Q4",
+      "periodEnd": "2026-10-31",
+      "currency": "USD",
+      "source": "https://files.quartr.com/reports/1cd76199b5d20a5e344e2ee205994338-2026-11-23-21-11-36.pdf?ref=U0E=",
+      "filed": "2026-11-23",
+      "pages": [
+        6,
+        8
+      ],
+      "pdfSha256": "2ac2c033c24710fe31ae6162d5f7945e4833c49098abd3b7d2837bfd433c2c4e",
+      "statement": "https://stockanalysis.com/stocks/zm/financials/income-statement/?p=quarterly",
+      "revenue": 1290638000,
+      "earnings": 312405000
+    },
+    "coreweave": {
+      "ticker": "CRWV",
+      "cik": 1769628,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "source": "https://files.quartr.com/reports/89677c60827e703f350c66717605ac33-2026-11-10-21-07-44.pdf?ref=U0E=",
+      "filed": "2026-11-10",
+      "pages": [
+        1,
+        8
+      ],
+      "pdfSha256": "4906ac86c45282d09ae798946ae9bc8f255f998bd48dfae419f6d875d7515c04",
+      "statement": "https://stockanalysis.com/stocks/crwv/financials/income-statement/?p=quarterly",
+      "revenue": 3661000000,
+      "earnings": -709000000
+    },
+    "nebius": {
+      "ticker": "NBIS",
+      "cik": 1513845,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "source": "https://files.quartr.com/reports/ebfb96e308d96dcaae7168765dc73b69-2026-11-12-12-20-32.pdf?ref=U0E=",
+      "filed": "2026-11-12",
+      "pages": [
+        1,
+        7
+      ],
+      "pdfSha256": "b046024af42ebc2877fc34c044b938ac2beea256268236670d29726209d4d408",
+      "statement": "https://stockanalysis.com/stocks/nbis/financials/income-statement/?p=quarterly",
+      "revenue": 980800000,
+      "earnings": -37500000
+    },
+    "chronoscale": {
+      "ticker": "CHRN",
+      "cik": 1549084,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-08-31",
+      "currency": "USD",
+      "source": "https://www.sec.gov/Archives/edgar/data/1549084/000149315226047278/ex99-1.htm",
+      "filed": "2026-10-15",
+      "statement": "https://stockanalysis.com/stocks/chrn/financials/income-statement/?p=quarterly",
+      "revenue": 41482000,
+      "earnings": -42484000,
+      "xbrl": {
+        "source": "https://www.sec.gov/Archives/edgar/data/1549084/000162828026065876/0001628280-26-065876-index.htm",
+        "filed": "2026-10-14",
+        "start": "2026-06-01",
+        "accession": "0001628280-26-065876",
+        "revenue": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "earnings": "us-gaap:NetIncomeLoss"
+      }
+    },
+    "sharonai": {
+      "ticker": "SHAZ",
+      "cik": 2068385,
+      "quarter": "2026Q3",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "source": "https://files.quartr.com/reports/546aecd0d09462269f9fb9a9c12bb9da-2026-11-16-21-36-07.pdf?ref=U0E=",
+      "filed": "2026-11-16",
+      "pages": [
+        7
+      ],
+      "pdfSha256": "3d7a327113c68e3b1bd1e4ed07c6d5acc75c073312ed906865f554204aa7bd9d",
+      "statement": "https://stockanalysis.com/stocks/shaz/financials/income-statement/?p=quarterly",
+      "revenue": 9930669,
+      "earnings": -43772652
+    }
+  },
+  "method": "Quarterly revenue and GAAP net income in statement currency units. The period end is the actual reporting date. Sources include filed financial statements, issuer releases archived by Quartr and the published earnings dataset. The secondary statement link identifies the period and provides an additional cross-check. The filed field is the observation date of the linked filing or release and may differ from the earliest announcement. PDF page numbers and hashes refer to the release link, or source when no release is listed.",
+  "publishedDataset": "https://raw.githubusercontent.com/coattail/Earnings-Image-Studio/main/data/earnings-dataset.json"
+}

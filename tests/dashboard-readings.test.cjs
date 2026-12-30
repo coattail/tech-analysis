@@ -18,15 +18,15 @@ test("excluded growth values remain distinguishable and include the comparison a
   assert.match(readings.growthReading(1,null,true).note, /unavailable/);
 });
 
-test("Q4 ratios and rolling averages explain negative equity and reconstructed periods", () => {
+test("Q4 ratios and rolling averages explain negative equity and omit unsupported estimates", () => {
   const quarters = ["2025Q1","2025Q2","2025Q3","2025Q4"];
   const raw = { earnings: { "2025Q1": -1000, "2025Q4": 10 },
-    netAssets: { "2025Q1": -50, "2025Q4": 100 }, operatingIncomeReconstructed: ["2025Q2"] };
+    netAssets: { "2025Q1": -50, "2025Q4": 100 }, operatingIncome: { "2025Q2": null } };
   const args = { raw, quarters, label:"2025", frequency:"annual", metric:"roe" };
   assert.equal(readings.reading(args).caution, false);
   assert.match(readings.reading(args).note, /2025Q4/);
   assert.equal(readings.reading({...args,frequency:"rollingAnnual",label:"2025Q4"}).caution, true);
-  assert.match(readings.reading({...args,metric:"operatingIncome"}).note, /反推/);
+  assert.equal(readings.reading({...args,metric:"operatingIncome"}).note, "");
 });
 
 test("shards must match the expected company, dates, values, count and version", async () => {

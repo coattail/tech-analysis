@@ -1,3 +1,4 @@
+import { historyIssues } from "./verified-history.mjs";
 /** Merge only validated company snapshots. Candidate files are data, never imports. */
 import { readFile, writeFile, readdir, appendFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -121,7 +122,7 @@ export function mergeSnapshots(base, next, reports, outcomes) {
       status.incomplete = true;
     }
     if (!same(after, before) && !financial.has(id)) {
-      const issues = validateCompanyUpdates(after, before);
+      const issues = [...validateCompanyUpdates(after, before), ...historyIssues(id, after, before)];
       if (issues.length) {
         notes.push(id + ": " + issues.join(", "));
         financial.add(id);

@@ -1,0 +1,1014 @@
+{
+  "jpmorgan": {
+    "company": "JPMorgan Chase & Co.",
+    "start": "2005Q1",
+    "end": "2012Q1",
+    "reason": "合并损益表以净利息收入和非利息收入汇总净营收，扣除信贷损失准备及非利息费用后列示税前损益。利息收支本身属于银行经营业务，合并表未另列营业利润。把利息费用加回税前损益将改变银行业务口径。",
+    "notSubstitutes": [
+      "Net interest income 只计息差，遗漏非息业务和经营费用。",
+      "Income before income tax expense 是税前损益。",
+      "Operating earnings 可见于管理层业绩分析或分部资料，含调整项目。"
+    ],
+    "factsUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000019617.json",
+    "examples": [
+      {
+        "period": "2005Q4",
+        "detail": "管理层将经营业绩口径与 GAAP 口径调节，合并税前利润为 12,215 百万美元。",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000095012306002875/y17599e10vk.htm"
+      },
+      {
+        "period": "2011Q4",
+        "detail": "SEC 年报 XBRL 列示全年税前利润 26,749 百万美元。",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000001961712000163/corp10k2011.htm",
+        "statementUrl": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/JPMC-2011-annual-report-complete.pdf#page=180"
+      }
+    ],
+    "filings": [
+      {
+        "period": "2005Q1",
+        "end": "2005-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000095012305005702/y08556e10vq.htm"
+      },
+      {
+        "period": "2005Q2",
+        "end": "2005-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000095012305009556/y11464e10vq.htm"
+      },
+      {
+        "period": "2005Q3",
+        "end": "2005-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000095012305013293/y14221e10vq.htm"
+      },
+      {
+        "period": "2005Q4",
+        "end": "2005-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000095012306002875/y17599e10vk.htm"
+      },
+      {
+        "period": "2006Q1",
+        "end": "2006-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000095012306005892/y20814e10vq.htm"
+      },
+      {
+        "period": "2006Q2",
+        "end": "2006-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000095012306010232/y23982e10vq.htm"
+      },
+      {
+        "period": "2006Q3",
+        "end": "2006-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000095012306013738/y26732e10vq.htm"
+      },
+      {
+        "period": "2006Q4",
+        "end": "2006-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000095012307003015/y30834e10vk.htm"
+      },
+      {
+        "period": "2007Q1",
+        "end": "2007-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000095012307007195/y34487e10vq.htm"
+      },
+      {
+        "period": "2007Q2",
+        "end": "2007-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000095012307011115/y38001e10vq.htm"
+      },
+      {
+        "period": "2007Q3",
+        "end": "2007-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000095012307015226/y41905e10vq.htm"
+      },
+      {
+        "period": "2007Q4",
+        "end": "2007-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000119312508043536/d10k.htm"
+      },
+      {
+        "period": "2008Q1",
+        "end": "2008-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000095012308005523/y54617e10vq.htm"
+      },
+      {
+        "period": "2008Q2",
+        "end": "2008-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000095012308009300/y63389e10vq.htm"
+      },
+      {
+        "period": "2008Q3",
+        "end": "2008-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000095012308014621/y72204e10vq.htm"
+      },
+      {
+        "period": "2008Q4",
+        "end": "2008-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000095012309003840/y74757e10vk.htm"
+      },
+      {
+        "period": "2009Q1",
+        "end": "2009-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000095012309008271/y76962e10vq.htm"
+      },
+      {
+        "period": "2009Q2",
+        "end": "2009-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000095012309032832/y78644e10vq.htm"
+      },
+      {
+        "period": "2009Q3",
+        "end": "2009-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000095012309060099/y78939e10vq.htm"
+      },
+      {
+        "period": "2009Q4",
+        "end": "2009-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000095012310016029/e82150e10vk.htm"
+      },
+      {
+        "period": "2010Q1",
+        "end": "2010-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000095012310047138/y84097e10vq.htm"
+      },
+      {
+        "period": "2010Q2",
+        "end": "2010-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000095012310074254/y80915e10vq.htm"
+      },
+      {
+        "period": "2010Q3",
+        "end": "2010-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000095012310102689/y86142e10vq.htm"
+      },
+      {
+        "period": "2010Q4",
+        "end": "2010-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000095012311019773/y86143e10vk.htm"
+      },
+      {
+        "period": "2011Q1",
+        "end": "2011-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000095012311045948/y90414e10vq.htm"
+      },
+      {
+        "period": "2011Q2",
+        "end": "2011-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000119312511212045/d10q.htm"
+      },
+      {
+        "period": "2011Q3",
+        "end": "2011-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000001961711000264/corpq32011.htm"
+      },
+      {
+        "period": "2011Q4",
+        "end": "2011-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000001961712000163/corp10k2011.htm",
+        "verification": "Issuer consolidated statement and SEC CompanyFacts via 10-K accession",
+        "concept": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+        "statementUrl": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/JPMC-2011-annual-report-complete.pdf#page=180"
+      },
+      {
+        "period": "2012Q1",
+        "end": "2012-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000001961712000213/jpm-2012033110q.htm"
+      }
+    ]
+  },
+  "bankofamerica": {
+    "company": "Bank of America Corporation",
+    "start": "2005Q1",
+    "end": "2012Q1",
+    "reason": "合并表从扣除利息费用后的营收，经过信贷损失准备和非利息费用，得出税前损益，未单列可比的合并营业利润。调整后经营收益以税后净利润为起点，口径不同。",
+    "notSubstitutes": [
+      "Net interest income 只覆盖利差。",
+      "Total revenue, net of interest expense 尚未扣除信用成本及非利息费用。",
+      "Income before income taxes 是税前损益。",
+      "Operating earnings 是对净利润的调整。"
+    ],
+    "factsUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000070858.json",
+    "examples": [
+      {
+        "period": "2005Q1",
+        "detail": "经营收益调节表以净利润 4,695 百万美元为起点，加并购重组费用 112 百万美元并扣税务影响 37 百万美元，得到 4,770 百万美元。",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312505099437/d10q.htm"
+      },
+      {
+        "period": "2011Q4",
+        "detail": "SEC 年报 XBRL 列示全年税前亏损 230 百万美元。",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085812000155/bac-12312011x10k.htm",
+        "statementUrl": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings/content/0000070858-12-000155/0000070858-12-000155.pdf#page=162"
+      }
+    ],
+    "filings": [
+      {
+        "period": "2005Q1",
+        "end": "2005-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312505099437/d10q.htm"
+      },
+      {
+        "period": "2005Q2",
+        "end": "2005-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312505160844/d10q.htm"
+      },
+      {
+        "period": "2005Q3",
+        "end": "2005-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312505220080/d10q.htm"
+      },
+      {
+        "period": "2005Q4",
+        "end": "2005-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312506056053/d10k.htm"
+      },
+      {
+        "period": "2006Q1",
+        "end": "2006-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312506105418/d10q.htm"
+      },
+      {
+        "period": "2006Q2",
+        "end": "2006-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312506165337/d10q.htm"
+      },
+      {
+        "period": "2006Q3",
+        "end": "2006-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312506228580/d10q.htm"
+      },
+      {
+        "period": "2006Q4",
+        "end": "2006-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312507042036/d10k.htm"
+      },
+      {
+        "period": "2007Q1",
+        "end": "2007-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312507108222/d10q.htm"
+      },
+      {
+        "period": "2007Q2",
+        "end": "2007-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312507175583/d10q.htm"
+      },
+      {
+        "period": "2007Q3",
+        "end": "2007-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312507242080/d10q.htm"
+      },
+      {
+        "period": "2007Q4",
+        "end": "2007-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312508041665/d10k.htm"
+      },
+      {
+        "period": "2008Q1",
+        "end": "2008-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312508107941/d10q.htm"
+      },
+      {
+        "period": "2008Q2",
+        "end": "2008-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312508170071/d10q.htm"
+      },
+      {
+        "period": "2008Q3",
+        "end": "2008-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312508228086/d10q.htm"
+      },
+      {
+        "period": "2008Q4",
+        "end": "2008-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312509041126/d10k.htm"
+      },
+      {
+        "period": "2009Q1",
+        "end": "2009-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312509103338/d10q.htm"
+      },
+      {
+        "period": "2009Q2",
+        "end": "2009-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312509168935/d10q.htm"
+      },
+      {
+        "period": "2009Q3",
+        "end": "2009-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312509227720/d10q.htm"
+      },
+      {
+        "period": "2009Q4",
+        "end": "2009-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312510041666/d10k.htm"
+      },
+      {
+        "period": "2010Q1",
+        "end": "2010-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312510111878/d10q.htm"
+      },
+      {
+        "period": "2010Q2",
+        "end": "2010-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000095012310074181/g24023e10vq.htm"
+      },
+      {
+        "period": "2010Q3",
+        "end": "2010-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000095012310101545/g24513e10vq.htm"
+      },
+      {
+        "period": "2010Q4",
+        "end": "2010-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000095012311018743/g25571e10vk.htm"
+      },
+      {
+        "period": "2011Q1",
+        "end": "2011-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000095012311045620/g26405e10vq.htm"
+      },
+      {
+        "period": "2011Q2",
+        "end": "2011-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000095012311072937/g27236e10vq.htm"
+      },
+      {
+        "period": "2011Q3",
+        "end": "2011-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085811000140/bac-9302011x10q.htm"
+      },
+      {
+        "period": "2011Q4",
+        "end": "2011-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085812000155/bac-12312011x10k.htm",
+        "verification": "Issuer consolidated statement and SEC CompanyFacts via 10-K accession",
+        "concept": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+        "statementUrl": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings/content/0000070858-12-000155/0000070858-12-000155.pdf#page=162"
+      },
+      {
+        "period": "2012Q1",
+        "end": "2012-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085812000191/bac-3312012x10q.htm"
+      }
+    ]
+  },
+  "chevron": {
+    "company": "Chevron Corporation",
+    "start": "2005Q1",
+    "end": "2012Q1",
+    "reason": "合并损益表将销售及其他营业收入、权益法关联公司收益和其他收益汇总后扣减成本及其他扣除项目，直接列示所得税前利润。报表没有界定哪些权益法及其他收益应计入合并营业利润，重分类需要额外假设。",
+    "notSubstitutes": [
+      "Sales and other operating revenues 是收入。",
+      "Total costs and other deductions 包含融资成本等项目。",
+      "Income before income tax expense 是税前利润。",
+      "上游及下游分部收益采用分部口径。"
+    ],
+    "factsUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000093410.json",
+    "examples": [
+      {
+        "period": "2007Q1",
+        "detail": "合并表分别列出权益法关联公司收益 937 百万美元、其他收益 988 百万美元及利息和债务费用 74 百万美元，成本合计下方直接列示税前项目。",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095013407010195/f29711e10vq.htm"
+      },
+      {
+        "period": "2011Q4",
+        "detail": "SEC 年报 XBRL 列示全年税前利润 47,634 百万美元。",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095012312002976/f60351e10vk.htm"
+      }
+    ],
+    "filings": [
+      {
+        "period": "2005Q1",
+        "end": "2005-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095013405008933/f07987e10vq.htm"
+      },
+      {
+        "period": "2005Q2",
+        "end": "2005-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095014905000525/f11081e10vq.htm"
+      },
+      {
+        "period": "2005Q3",
+        "end": "2005-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095013405020352/f13984e10vq.htm"
+      },
+      {
+        "period": "2005Q4",
+        "end": "2005-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095014906000076/f16935e10vk.htm"
+      },
+      {
+        "period": "2006Q1",
+        "end": "2006-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095013406008713/f18554e10vq.htm"
+      },
+      {
+        "period": "2006Q2",
+        "end": "2006-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095013406014650/f21349e10vq.htm"
+      },
+      {
+        "period": "2006Q3",
+        "end": "2006-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095013406020382/f24501e10vq.htm"
+      },
+      {
+        "period": "2006Q4",
+        "end": "2006-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095014907000074/f27542e10vk.htm"
+      },
+      {
+        "period": "2007Q1",
+        "end": "2007-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095013407010195/f29711e10vq.htm"
+      },
+      {
+        "period": "2007Q2",
+        "end": "2007-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095013407016714/f32319e10vq.htm"
+      },
+      {
+        "period": "2007Q3",
+        "end": "2007-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095013407022949/f35025e10vq.htm"
+      },
+      {
+        "period": "2007Q4",
+        "end": "2007-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095013408003672/f37829e10vk.htm"
+      },
+      {
+        "period": "2008Q1",
+        "end": "2008-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095013408008862/f40423e10vq.htm"
+      },
+      {
+        "period": "2008Q2",
+        "end": "2008-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095013408014499/f42584e10vq.htm"
+      },
+      {
+        "period": "2008Q3",
+        "end": "2008-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095013408019596/f50197e10vq.htm"
+      },
+      {
+        "period": "2008Q4",
+        "end": "2008-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000089161809000054/f50714e10vk.htm"
+      },
+      {
+        "period": "2009Q1",
+        "end": "2009-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000089161809000166/f52062e10vq.htm"
+      },
+      {
+        "period": "2009Q2",
+        "end": "2009-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095012309030860/f53053e10vq.htm"
+      },
+      {
+        "period": "2009Q3",
+        "end": "2009-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095012309058120/f53312e10vq.htm"
+      },
+      {
+        "period": "2009Q4",
+        "end": "2009-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095012310016846/f54086e10vk.htm"
+      },
+      {
+        "period": "2010Q1",
+        "end": "2010-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095012310044204/f55136e10vq.htm"
+      },
+      {
+        "period": "2010Q2",
+        "end": "2010-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095012310073101/f55996e10vq.htm"
+      },
+      {
+        "period": "2010Q3",
+        "end": "2010-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095012310101589/f56750e10vq.htm"
+      },
+      {
+        "period": "2010Q4",
+        "end": "2010-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095012311017688/f56670e10vk.htm"
+      },
+      {
+        "period": "2011Q1",
+        "end": "2011-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095012311045356/f58560e10vq.htm"
+      },
+      {
+        "period": "2011Q2",
+        "end": "2011-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095012311072688/f59221e10vq.htm"
+      },
+      {
+        "period": "2011Q3",
+        "end": "2011-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000119312511294378/d241403d10q.htm"
+      },
+      {
+        "period": "2011Q4",
+        "end": "2011-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000095012312002976/f60351e10vk.htm"
+      },
+      {
+        "period": "2012Q1",
+        "end": "2012-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000119312512207154/d316080d10q.htm"
+      }
+    ]
+  },
+  "exxon": {
+    "company": "Exxon Mobil Corporation",
+    "start": "2005Q1",
+    "end": "2012Q1",
+    "reason": "合并表汇总销售、权益法关联公司收益以及其他收益，扣除包含利息等项目的成本和其他扣除项目后列示税前利润。合并表未给出营业利润小计。自行剔除或保留权益法与其他收益会形成不同口径。",
+    "notSubstitutes": [
+      "Sales and other operating revenue 是营业收入。",
+      "Income from equity affiliates 和 Other income 与主营销售分别列示。",
+      "Income before income taxes 是税前利润。",
+      "按业务列出的 earnings 不能代替合并营业利润。"
+    ],
+    "factsUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000034088.json",
+    "examples": [
+      {
+        "period": "2009Q3",
+        "detail": "该季权益法关联公司收益 1,675 百万美元，其他收益 495 百万美元，均计入收入和其他收益合计。",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000119312509225285/d10q.htm"
+      },
+      {
+        "period": "2011Q4",
+        "detail": "SEC 年报 XBRL 列示全年税前利润 73,257 百万美元。",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000119312512078102/d257530d10k.htm"
+      }
+    ],
+    "filings": [
+      {
+        "period": "2005Q1",
+        "end": "2005-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408805000084/r10q050505.htm"
+      },
+      {
+        "period": "2005Q2",
+        "end": "2005-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408805000119/r10q080405.htm"
+      },
+      {
+        "period": "2005Q3",
+        "end": "2005-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408805000158/r10q110405.htm"
+      },
+      {
+        "period": "2005Q4",
+        "end": "2005-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000119312506040951/d10k.htm"
+      },
+      {
+        "period": "2006Q1",
+        "end": "2006-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408806000075/r10q050406.htm"
+      },
+      {
+        "period": "2006Q2",
+        "end": "2006-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408806000116/r10q080406.htm"
+      },
+      {
+        "period": "2006Q3",
+        "end": "2006-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408806000157/r10q110806.htm"
+      },
+      {
+        "period": "2006Q4",
+        "end": "2006-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000119312507042435/d10k.htm"
+      },
+      {
+        "period": "2007Q1",
+        "end": "2007-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408807000070/r10q050807.htm"
+      },
+      {
+        "period": "2007Q2",
+        "end": "2007-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408807000114/r10q080707.htm"
+      },
+      {
+        "period": "2007Q3",
+        "end": "2007-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408807000152/r10q110707.htm"
+      },
+      {
+        "period": "2007Q4",
+        "end": "2007-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000119312508041781/d10k.htm"
+      },
+      {
+        "period": "2008Q1",
+        "end": "2008-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408808000057/r10q050608.htm"
+      },
+      {
+        "period": "2008Q2",
+        "end": "2008-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408808000104/r10q080508.htm"
+      },
+      {
+        "period": "2008Q3",
+        "end": "2008-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408808000127/r10q110408.htm"
+      },
+      {
+        "period": "2008Q4",
+        "end": "2008-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000119312509040966/d10k.htm"
+      },
+      {
+        "period": "2009Q1",
+        "end": "2009-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408809000039/r10q050509.htm"
+      },
+      {
+        "period": "2009Q2",
+        "end": "2009-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000119312509165196/d10q.htm"
+      },
+      {
+        "period": "2009Q3",
+        "end": "2009-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000119312509225285/d10q.htm"
+      },
+      {
+        "period": "2009Q4",
+        "end": "2009-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000119312510042929/d10k.htm"
+      },
+      {
+        "period": "2010Q1",
+        "end": "2010-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000119312510110539/d10q.htm"
+      },
+      {
+        "period": "2010Q2",
+        "end": "2010-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000119312510177038/d10q.htm"
+      },
+      {
+        "period": "2010Q3",
+        "end": "2010-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000119312510246050/d10q.htm"
+      },
+      {
+        "period": "2010Q4",
+        "end": "2010-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000119312511047394/d10k.htm"
+      },
+      {
+        "period": "2011Q1",
+        "end": "2011-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000119312511127973/d10q.htm"
+      },
+      {
+        "period": "2011Q2",
+        "end": "2011-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000119312511209772/d10q.htm"
+      },
+      {
+        "period": "2011Q3",
+        "end": "2011-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000119312511294424/d232655d10q.htm"
+      },
+      {
+        "period": "2011Q4",
+        "end": "2011-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000119312512078102/d257530d10k.htm"
+      },
+      {
+        "period": "2012Q1",
+        "end": "2012-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000119312512208076/d328062d10q.htm"
+      }
+    ]
+  },
+  "berkshire": {
+    "company": "Berkshire Hathaway Inc.",
+    "start": "2005Q1",
+    "end": "2012Q1",
+    "reason": "保险、投资、铁路、公用事业和金融等业务采用不同的收入与成本分类。合并表直接列示税前损益。部分 XBRL 营业利润标签对应分部税前合计，尚未调节投资及衍生品损益、未分摊利息和内部抵销，无法直接作为合并营业利润。",
+    "notSubstitutes": [
+      "us-gaap:OperatingIncomeLoss 在所查年报中对应分部合计。",
+      "Operating earnings 属于公司定义的经营收益。",
+      "Earnings before income taxes 是合并税前损益。",
+      "Net earnings attributable to Berkshire Hathaway shareholders 为归属股东的税后净利润。"
+    ],
+    "factsUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001067983.json",
+    "examples": [
+      {
+        "period": "2011Q1",
+        "detail": "分部税前合计为 2,536 百万美元，上年同期为 3,463 百万美元。合并调节后税前利润分别为 2,234 和 5,098 百万美元。",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000115752311002891/a6706198.htm"
+      },
+      {
+        "period": "2011Q4",
+        "detail": "全年分部合计 17,184 百万美元，减投资及衍生品损失 830、未分摊利息 221、抵销等 819 后，合并税前利润为 15,314 百万美元。",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312512079022/d280149d10k.htm"
+      }
+    ],
+    "filings": [
+      {
+        "period": "2005Q1",
+        "end": "2005-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000095012905004868/a08729e10vq.htm"
+      },
+      {
+        "period": "2005Q2",
+        "end": "2005-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000095012905007767/a11264e10vq.htm"
+      },
+      {
+        "period": "2005Q3",
+        "end": "2005-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000095012905010572/a14052e10vq.htm"
+      },
+      {
+        "period": "2005Q4",
+        "end": "2005-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000095012906002521/a18139e10vk.htm"
+      },
+      {
+        "period": "2006Q1",
+        "end": "2006-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000095012906005040/a20113e10vq.htm"
+      },
+      {
+        "period": "2006Q2",
+        "end": "2006-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000095013406014893/a22570e10vq.htm"
+      },
+      {
+        "period": "2006Q3",
+        "end": "2006-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000095013406020444/a24649e10vq.htm"
+      },
+      {
+        "period": "2006Q4",
+        "end": "2006-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000095013407004573/a27718e10vk.htm"
+      },
+      {
+        "period": "2007Q1",
+        "end": "2007-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000095015007000022/a29898e10vq.htm"
+      },
+      {
+        "period": "2007Q2",
+        "end": "2007-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000095013407016772/a32496e10vq.htm"
+      },
+      {
+        "period": "2007Q3",
+        "end": "2007-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000095013407022672/a35091e10vq.htm"
+      },
+      {
+        "period": "2007Q4",
+        "end": "2007-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000095013408003848/a38469e10vk.htm"
+      },
+      {
+        "period": "2008Q1",
+        "end": "2008-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000095014808000131/a40317e10vq.htm"
+      },
+      {
+        "period": "2008Q2",
+        "end": "2008-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000095015008000015/v42777e10vq.htm"
+      },
+      {
+        "period": "2008Q3",
+        "end": "2008-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000095015008000030/v50391e10vq.htm"
+      },
+      {
+        "period": "2008Q4",
+        "end": "2008-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312509042055/d10k.htm"
+      },
+      {
+        "period": "2009Q1",
+        "end": "2009-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312509105560/d10q.htm"
+      },
+      {
+        "period": "2009Q2",
+        "end": "2009-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000115752309005813/a6021509.htm"
+      },
+      {
+        "period": "2009Q3",
+        "end": "2009-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000115752309007839/a6089935.htm"
+      },
+      {
+        "period": "2009Q4",
+        "end": "2009-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312510043450/d10k.htm"
+      },
+      {
+        "period": "2010Q1",
+        "end": "2010-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000115752310002982/a6277868.htm"
+      },
+      {
+        "period": "2010Q2",
+        "end": "2010-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000115752310004882/a6381775.htm"
+      },
+      {
+        "period": "2010Q3",
+        "end": "2010-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000115752310006675/a6492698.htm"
+      },
+      {
+        "period": "2010Q4",
+        "end": "2010-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312511048914/d10k.htm"
+      },
+      {
+        "period": "2011Q1",
+        "end": "2011-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000115752311002891/a6706198.htm"
+      },
+      {
+        "period": "2011Q2",
+        "end": "2011-06-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000115752311004793/a6813983.htm"
+      },
+      {
+        "period": "2011Q3",
+        "end": "2011-09-30",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000115752311006500/a50050868.htm"
+      },
+      {
+        "period": "2011Q4",
+        "end": "2011-12-31",
+        "form": "10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312512079022/d280149d10k.htm"
+      },
+      {
+        "period": "2012Q1",
+        "end": "2012-03-31",
+        "form": "10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000115752312002551/a50258446.htm"
+      }
+    ]
+  }
+}

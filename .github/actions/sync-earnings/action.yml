@@ -79,6 +79,7 @@ runs:
         path: |
           output/earnings-release-report.json
           output/earnings-sync-report.json
+          output/independent-disclosures.json
         retention-days: 14
     - name: Surface incomplete updates
       if: always()

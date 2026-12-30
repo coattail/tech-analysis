@@ -31,7 +31,7 @@ cp.execFile[promisify.custom] = async (program, args) => {
   if (scenario === "balance" && url.endsWith("/sap/financials/balance-sheet/?p=quarterly")) {
     return { stdout: 'curr:{financial:"EUR"},financialData:{datekey:["2026-09-30"],equity:[45000000000]},map:[' };
   }
-  if (scenario !== "mixed" && url.endsWith("/sap/financials/?p=quarterly")) {
+  if (scenario !== "mixed" && url.endsWith("/sap/financials/income-statement/?p=quarterly")) {
     const currency = ["income", "stale"].includes(scenario) ? "EUR" : "USD";
     return { stdout: 'curr:{financial:"' + currency + '"},financialData:{datekey:["2025-09-30","2026-09-30"],' +
       'fiscalQuarter:["Q3","Q3"],revenue:[9000000000,12000000000],netIncome:[1200000000,1900000000]},map:[' };

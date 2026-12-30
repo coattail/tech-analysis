@@ -173,7 +173,7 @@
   // Calendar labels describe slots, not filing dates. Never synthesize a
   // reported date from a nearby filing, a trading day or the calendar end.
   function financialPointMetadata({
-    label, frequency, metric, reportDates, periodEndDates, observationDates,
+    label, frequency, metric, reportDates, releaseDates, periodEndDates, observationDates,
     asOf = new Date().toISOString().slice(0, 10),
   }) {
     const annual = frequency === "annual";
@@ -203,6 +203,8 @@
 
     const report = reportedDate(reportDates?.[endLabel], asOf);
     if (report && report >= end) period.reportDate = report;
+    const release = reportedDate(releaseDates?.[endLabel], asOf);
+    if (release && release >= end) period.releaseDate = release;
     return period;
   }
 
@@ -235,7 +237,7 @@
       if (!label) return null;
       const metadata = financialPointMetadata({ ...options, label });
       const x = useDateXAxis
-        ? dateToUtcMs(metadata.observationDate ?? metadata.reportDate ?? metadata.periodEndDate)
+        ? dateToUtcMs(metadata.observationDate ?? metadata.reportDate ?? metadata.releaseDate ?? metadata.periodEndDate)
         : index;
       if (x == null) return null;
       const value = rawValue == null || rawValue === "" ? null : Number(rawValue);
