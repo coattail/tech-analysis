@@ -150,11 +150,11 @@
         },
         {
           "period": "2008Q4",
-          "dateKey": "2008-12-31",
-          "revenue": 890000000,
-          "grossProfit": 0,
+          "dateKey": "2008-12-27",
+          "revenue": 1162000000,
+          "grossProfit": 272000000,
           "netIncome": -1430000000,
-          "grossMarginPct": 0
+          "grossMarginPct": 23.407917383820998
         },
         {
           "period": "2009Q1",
@@ -171,7 +171,7 @@
       "rows": [
         {
           "period": "2004Q2",
-          "dateKey": "2004-06-30",
+          "dateKey": "2004-05-09",
           "revenue": 10897239000,
           "grossProfit": null,
           "netIncome": 198658000,
@@ -203,7 +203,7 @@
         },
         {
           "period": "2005Q2",
-          "dateKey": "2005-06-30",
+          "dateKey": "2005-05-08",
           "revenue": 11996900000,
           "grossProfit": null,
           "netIncome": 209788000,
@@ -235,7 +235,7 @@
         },
         {
           "period": "2006Q2",
-          "dateKey": "2006-06-30",
+          "dateKey": "2006-05-07",
           "revenue": 13283648000,
           "grossProfit": null,
           "netIncome": 235595000,
@@ -445,7 +445,7 @@
       "rows": [
         {
           "period": "2004Q2",
-          "dateKey": "2004-06-30",
+          "dateKey": "2004-05-01",
           "revenue": 5620000000,
           "grossProfit": 3867000000,
           "netIncome": 1211000000,
@@ -461,7 +461,7 @@
         },
         {
           "period": "2004Q4",
-          "dateKey": "2004-12-31",
+          "dateKey": "2004-10-30",
           "revenue": 5971000000,
           "grossProfit": 4015000000,
           "netIncome": 1396000000,
@@ -469,7 +469,7 @@
         },
         {
           "period": "2005Q1",
-          "dateKey": "2005-03-31",
+          "dateKey": "2005-01-29",
           "revenue": 6062000000,
           "grossProfit": 4053000000,
           "netIncome": 1400000000,
@@ -477,7 +477,7 @@
         },
         {
           "period": "2005Q2",
-          "dateKey": "2005-06-30",
+          "dateKey": "2005-04-30",
           "revenue": 6187000000,
           "grossProfit": 4135000000,
           "netIncome": 1405000000,
@@ -493,7 +493,7 @@
         },
         {
           "period": "2005Q4",
-          "dateKey": "2005-12-31",
+          "dateKey": "2005-10-29",
           "revenue": 6550000000,
           "grossProfit": 4410000000,
           "netIncome": 1261000000,
@@ -501,7 +501,7 @@
         },
         {
           "period": "2006Q1",
-          "dateKey": "2006-03-31",
+          "dateKey": "2006-01-28",
           "revenue": 6628000000,
           "grossProfit": 4466000000,
           "netIncome": 1375000000,
@@ -509,7 +509,7 @@
         },
         {
           "period": "2006Q2",
-          "dateKey": "2006-06-30",
+          "dateKey": "2006-04-29",
           "revenue": 7322000000,
           "grossProfit": 4726000000,
           "netIncome": 1400000000,
@@ -525,7 +525,7 @@
         },
         {
           "period": "2006Q4",
-          "dateKey": "2006-12-31",
+          "dateKey": "2006-10-28",
           "revenue": 8184000000,
           "grossProfit": 5233000000,
           "netIncome": 1608000000,
@@ -533,7 +533,7 @@
         },
         {
           "period": "2007Q1",
-          "dateKey": "2007-03-31",
+          "dateKey": "2007-01-27",
           "revenue": 8439000000,
           "grossProfit": 5388000000,
           "netIncome": 1921000000,
@@ -541,7 +541,7 @@
         },
         {
           "period": "2007Q2",
-          "dateKey": "2007-06-30",
+          "dateKey": "2007-04-28",
           "revenue": 8866000000,
           "grossProfit": 5647000000,
           "netIncome": 1874000000,
@@ -557,7 +557,7 @@
         },
         {
           "period": "2007Q4",
-          "dateKey": "2007-12-31",
+          "dateKey": "2007-10-27",
           "revenue": 9554000000,
           "grossProfit": 6140000000,
           "netIncome": 2205000000,
@@ -565,7 +565,7 @@
         },
         {
           "period": "2008Q1",
-          "dateKey": "2008-03-31",
+          "dateKey": "2008-01-26",
           "revenue": 9831000000,
           "grossProfit": 6305000000,
           "netIncome": 2060000000,
@@ -573,7 +573,7 @@
         },
         {
           "period": "2008Q2",
-          "dateKey": "2008-06-30",
+          "dateKey": "2008-04-26",
           "revenue": 9791000000,
           "grossProfit": 6270000000,
           "netIncome": 1773000000,
@@ -586,7 +586,7 @@
       "rows": [
         {
           "period": "2004Q2",
-          "dateKey": "2004-06-30",
+          "dateKey": "2004-04-30",
           "revenue": 64763000000,
           "grossProfit": 14794000000,
           "netIncome": 2166000000,
@@ -594,7 +594,7 @@
         },
         {
           "period": "2004Q3",
-          "dateKey": "2004-09-30",
+          "dateKey": "2004-07-31",
           "revenue": 69722000000,
           "grossProfit": 16189000000,
           "netIncome": 2651000000,
@@ -602,7 +602,7 @@
         },
         {
           "period": "2004Q4",
-          "dateKey": "2004-12-31",
+          "dateKey": "2004-10-31",
           "revenue": 68520000000,
           "grossProfit": 15953000000,
           "netIncome": 2286000000,
@@ -618,7 +618,7 @@
         },
         {
           "period": "2005Q2",
-          "dateKey": "2005-06-30",
+          "dateKey": "2005-04-30",
           "revenue": 70908000000,
           "grossProfit": 16337000000,
           "netIncome": 2461000000,
@@ -626,7 +626,7 @@
         },
         {
           "period": "2005Q3",
-          "dateKey": "2005-09-30",
+          "dateKey": "2005-07-31",
           "revenue": 75932000000,
           "grossProfit": 17843000000,
           "netIncome": 2805000000,
@@ -634,7 +634,7 @@
         },
         {
           "period": "2005Q4",
-          "dateKey": "2005-12-31",
+          "dateKey": "2005-10-31",
           "revenue": 74596000000,
           "grossProfit": 17271000000,
           "netIncome": 2374000000,
@@ -650,7 +650,7 @@
         },
         {
           "period": "2006Q2",
-          "dateKey": "2006-06-30",
+          "dateKey": "2006-04-30",
           "revenue": 78835000000,
           "grossProfit": 18598000000,
           "netIncome": 2615000000,
@@ -658,7 +658,7 @@
         },
         {
           "period": "2006Q3",
-          "dateKey": "2006-09-30",
+          "dateKey": "2006-07-31",
           "revenue": 84524000000,
           "grossProfit": 19939000000,
           "netIncome": 2083000000,
@@ -666,7 +666,7 @@
         },
         {
           "period": "2006Q4",
-          "dateKey": "2006-12-31",
+          "dateKey": "2006-10-31",
           "revenue": 83543000000,
           "grossProfit": 19778000000,
           "netIncome": 2647000000,
@@ -682,7 +682,7 @@
         },
         {
           "period": "2007Q2",
-          "dateKey": "2007-06-30",
+          "dateKey": "2007-04-30",
           "revenue": 85387000000,
           "grossProfit": 20076000000,
           "netIncome": 2826000000,
@@ -690,7 +690,7 @@
         },
         {
           "period": "2007Q3",
-          "dateKey": "2007-09-30",
+          "dateKey": "2007-07-31",
           "revenue": 91990000000,
           "grossProfit": 21401000000,
           "netIncome": 2952000000,
@@ -698,7 +698,7 @@
         },
         {
           "period": "2007Q4",
-          "dateKey": "2007-12-31",
+          "dateKey": "2007-10-31",
           "revenue": 90826000000,
           "grossProfit": 21575000000,
           "netIncome": 2857000000,
@@ -903,7 +903,7 @@
           "dateKey": "2005-12-31",
           "revenue": 3879100000,
           "grossProfit": 2980900000,
-          "netIncome": -1277190000,
+          "netIncome": 700600000,
           "grossMarginPct": 76.84514449227913
         },
         {
@@ -935,7 +935,7 @@
           "dateKey": "2006-12-31",
           "revenue": 4245300000,
           "grossProfit": 3226300000,
-          "netIncome": -2527950000,
+          "netIncome": 132300000,
           "grossMarginPct": 75.99698490094929
         },
         {
@@ -1539,35 +1539,35 @@
         },
         {
           "period": "2007Q1",
-          "dateKey": "2007-03-31",
-          "revenue": 847376000,
+          "dateKey": "2007-04-01",
+          "revenue": 948670000,
           "grossProfit": 391818000,
           "netIncome": 152675000,
-          "grossMarginPct": 46.238977738335755
+          "grossMarginPct": 41.3018225515722
         },
         {
           "period": "2007Q2",
-          "dateKey": "2007-06-30",
-          "revenue": 825817000,
+          "dateKey": "2007-07-01",
+          "revenue": 930222000,
           "grossProfit": 383266000,
           "netIncome": 159505000,
-          "grossMarginPct": 46.410524365567674
+          "grossMarginPct": 41.20156263773594
         },
         {
           "period": "2007Q3",
           "dateKey": "2007-09-30",
-          "revenue": 843232000,
+          "revenue": 934374000,
           "grossProfit": 384963000,
           "netIncome": 166279000,
-          "grossMarginPct": 45.65327217183409
+          "grossMarginPct": 41.20009760545563
         },
         {
           "period": "2007Q4",
           "dateKey": "2007-12-31",
-          "revenue": 834857000,
+          "revenue": 954920000,
           "grossProfit": 389614000,
           "netIncome": 192542000,
-          "grossMarginPct": 46.66835158596023
+          "grossMarginPct": 40.800695346207014
         },
         {
           "period": "2008Q1",
@@ -1863,7 +1863,7 @@
           "revenue": 1944000000,
           "grossProfit": 925000000,
           "netIncome": 452000000,
-          "grossMarginPct": 47.582304526748966
+          "grossMarginPct": 47.58230452674896
         },
         {
           "period": "2017Q2",
@@ -1887,7 +1887,7 @@
           "revenue": 2561000000,
           "grossProfit": 1156000000,
           "netIncome": 644000000,
-          "grossMarginPct": 45.138617727450215
+          "grossMarginPct": 45.13861772745022
         },
         {
           "period": "2018Q1",
@@ -1895,7 +1895,7 @@
           "revenue": 2285000000,
           "grossProfit": 1113000000,
           "netIncome": 540000000,
-          "grossMarginPct": 48.708971553610505
+          "grossMarginPct": 48.7089715536105
         },
         {
           "period": "2018Q2",
@@ -1919,7 +1919,7 @@
           "revenue": 3143000000,
           "grossProfit": 1392900000,
           "netIncome": 788000000,
-          "grossMarginPct": 44.320712694877506
+          "grossMarginPct": 44.32071269487751
         },
         {
           "period": "2019Q1",
@@ -2844,7 +2844,7 @@
           "dateKey": "2007-12-31",
           "revenue": 66713000000,
           "grossProfit": null,
-          "netIncome": -13794312000,
+          "netIncome": 4875000000,
           "grossMarginPct": null
         }
       ]
@@ -2854,7 +2854,7 @@
       "rows": [
         {
           "period": "2004Q2",
-          "dateKey": "2004-06-30",
+          "dateKey": "2004-05-02",
           "revenue": 17550000000,
           "grossProfit": 5768000000,
           "netIncome": 1098000000,
@@ -2862,7 +2862,7 @@
         },
         {
           "period": "2004Q3",
-          "dateKey": "2004-09-30",
+          "dateKey": "2004-08-01",
           "revenue": 19960000000,
           "grossProfit": 6661000000,
           "netIncome": 1545000000,
@@ -2870,7 +2870,7 @@
         },
         {
           "period": "2004Q4",
-          "dateKey": "2004-12-31",
+          "dateKey": "2004-10-31",
           "revenue": 18772000000,
           "grossProfit": 6252000000,
           "netIncome": 1317000000,
@@ -2878,7 +2878,7 @@
         },
         {
           "period": "2005Q1",
-          "dateKey": "2005-03-31",
+          "dateKey": "2005-01-30",
           "revenue": 16812000000,
           "grossProfit": 5749000000,
           "netIncome": 1041000000,
@@ -2886,7 +2886,7 @@
         },
         {
           "period": "2005Q2",
-          "dateKey": "2005-06-30",
+          "dateKey": "2005-05-01",
           "revenue": 18973000000,
           "grossProfit": 6355000000,
           "netIncome": 1986000000,
@@ -2894,7 +2894,7 @@
         },
         {
           "period": "2005Q3",
-          "dateKey": "2005-09-30",
+          "dateKey": "2005-07-31",
           "revenue": 22305000000,
           "grossProfit": 7409000000,
           "netIncome": 2823000000,
@@ -2902,7 +2902,7 @@
         },
         {
           "period": "2005Q4",
-          "dateKey": "2005-12-31",
+          "dateKey": "2005-10-30",
           "revenue": 20744000000,
           "grossProfit": 6963000000,
           "netIncome": 2452000000,
@@ -2910,7 +2910,7 @@
         },
         {
           "period": "2006Q1",
-          "dateKey": "2006-03-31",
+          "dateKey": "2006-01-29",
           "revenue": 19489000000,
           "grossProfit": 5211000000,
           "netIncome": 1706000000,
@@ -2918,7 +2918,7 @@
         },
         {
           "period": "2006Q2",
-          "dateKey": "2006-06-30",
+          "dateKey": "2006-04-30",
           "revenue": 21461000000,
           "grossProfit": 7228000000,
           "netIncome": 2370000000,
@@ -2926,7 +2926,7 @@
         },
         {
           "period": "2006Q3",
-          "dateKey": "2006-09-30",
+          "dateKey": "2006-07-30",
           "revenue": 22592000000,
           "grossProfit": 7456000000,
           "netIncome": 2817000000,
@@ -2934,7 +2934,7 @@
         },
         {
           "period": "2006Q4",
-          "dateKey": "2006-12-31",
+          "dateKey": "2006-10-29",
           "revenue": 19648000000,
           "grossProfit": 6604000000,
           "netIncome": 2130000000,
@@ -2950,7 +2950,7 @@
         },
         {
           "period": "2007Q2",
-          "dateKey": "2007-06-30",
+          "dateKey": "2007-04-29",
           "revenue": 18545000000,
           "grossProfit": 6263000000,
           "netIncome": 1512000000,
@@ -2958,7 +2958,7 @@
         },
         {
           "period": "2007Q3",
-          "dateKey": "2007-09-30",
+          "dateKey": "2007-07-29",
           "revenue": 22184000000,
           "grossProfit": 7341000000,
           "netIncome": 2412000000,
@@ -2966,7 +2966,7 @@
         },
         {
           "period": "2007Q4",
-          "dateKey": "2007-12-31",
+          "dateKey": "2007-10-28",
           "revenue": 18961000000,
           "grossProfit": 6339000000,
           "netIncome": 1639000000,
@@ -3112,7 +3112,7 @@
         },
         {
           "period": "2010Q1",
-          "dateKey": "2010-03-31",
+          "dateKey": "2010-01-31",
           "revenue": 456000000,
           "grossProfit": 209000000,
           "netIncome": 38000000,
@@ -3120,7 +3120,7 @@
         },
         {
           "period": "2010Q2",
-          "dateKey": "2010-06-30",
+          "dateKey": "2010-05-02",
           "revenue": 515000000,
           "grossProfit": 247000000,
           "netIncome": 90000000,
@@ -3128,7 +3128,7 @@
         },
         {
           "period": "2010Q3",
-          "dateKey": "2010-09-30",
+          "dateKey": "2010-08-01",
           "revenue": 550000000,
           "grossProfit": 279000000,
           "netIncome": 123000000,
@@ -3136,7 +3136,7 @@
         },
         {
           "period": "2010Q4",
-          "dateKey": "2010-12-31",
+          "dateKey": "2010-10-31",
           "revenue": 572000000,
           "grossProfit": 290000000,
           "netIncome": 164000000,
@@ -3144,7 +3144,7 @@
         },
         {
           "period": "2011Q1",
-          "dateKey": "2011-03-31",
+          "dateKey": "2011-01-30",
           "revenue": 550000000,
           "grossProfit": 285000000,
           "netIncome": 119000000,
@@ -3152,7 +3152,7 @@
         },
         {
           "period": "2011Q2",
-          "dateKey": "2011-06-30",
+          "dateKey": "2011-05-01",
           "revenue": 560000000,
           "grossProfit": 289000000,
           "netIncome": 135000000,
@@ -3160,7 +3160,7 @@
         },
         {
           "period": "2011Q3",
-          "dateKey": "2011-09-30",
+          "dateKey": "2011-07-31",
           "revenue": 603000000,
           "grossProfit": 311000000,
           "netIncome": 144000000,
@@ -3168,7 +3168,7 @@
         },
         {
           "period": "2011Q4",
-          "dateKey": "2011-12-31",
+          "dateKey": "2011-10-30",
           "revenue": 623000000,
           "grossProfit": 318000000,
           "netIncome": 154000000,
@@ -3176,7 +3176,7 @@
         },
         {
           "period": "2012Q1",
-          "dateKey": "2012-03-31",
+          "dateKey": "2012-01-29",
           "revenue": 563000000,
           "grossProfit": 284000000,
           "netIncome": 125000000,
@@ -3184,7 +3184,7 @@
         },
         {
           "period": "2012Q2",
-          "dateKey": "2012-06-30",
+          "dateKey": "2012-04-29",
           "revenue": 577000000,
           "grossProfit": 293000000,
           "netIncome": 134000000,
@@ -3192,7 +3192,7 @@
         },
         {
           "period": "2012Q3",
-          "dateKey": "2012-09-30",
+          "dateKey": "2012-07-29",
           "revenue": 606000000,
           "grossProfit": 309000000,
           "netIncome": 145000000,
@@ -3200,7 +3200,7 @@
         },
         {
           "period": "2012Q4",
-          "dateKey": "2012-12-31",
+          "dateKey": "2012-10-28",
           "revenue": 618000000,
           "grossProfit": 314000000,
           "netIncome": 159000000,
@@ -3208,7 +3208,7 @@
         },
         {
           "period": "2013Q1",
-          "dateKey": "2013-03-31",
+          "dateKey": "2013-02-03",
           "revenue": 576000000,
           "grossProfit": 290000000,
           "netIncome": 125000000,
@@ -3216,7 +3216,7 @@
         },
         {
           "period": "2013Q2",
-          "dateKey": "2013-06-30",
+          "dateKey": "2013-05-05",
           "revenue": 562000000,
           "grossProfit": 286000000,
           "netIncome": 113000000,
@@ -3224,7 +3224,7 @@
         },
         {
           "period": "2013Q3",
-          "dateKey": "2013-09-30",
+          "dateKey": "2013-08-04",
           "revenue": 644000000,
           "grossProfit": 319000000,
           "netIncome": 142000000,
@@ -3232,7 +3232,7 @@
         },
         {
           "period": "2013Q4",
-          "dateKey": "2013-12-31",
+          "dateKey": "2013-11-03",
           "revenue": 738000000,
           "grossProfit": 365000000,
           "netIncome": 172000000,
@@ -3240,7 +3240,7 @@
         },
         {
           "period": "2014Q1",
-          "dateKey": "2014-03-31",
+          "dateKey": "2014-02-02",
           "revenue": 709000000,
           "grossProfit": 362000000,
           "netIncome": 134000000,
@@ -3248,7 +3248,7 @@
         },
         {
           "period": "2014Q2",
-          "dateKey": "2014-06-30",
+          "dateKey": "2014-05-04",
           "revenue": 701000000,
           "grossProfit": 375000000,
           "netIncome": 158000000,
@@ -3256,7 +3256,7 @@
         },
         {
           "period": "2014Q3",
-          "dateKey": "2014-09-30",
+          "dateKey": "2014-08-03",
           "revenue": 104000000,
           "grossProfit": 509000000,
           "netIncome": -164000000,
@@ -3264,7 +3264,7 @@
         },
         {
           "period": "2014Q4",
-          "dateKey": "2014-12-31",
+          "dateKey": "2014-11-02",
           "revenue": 1590000000,
           "grossProfit": 902000000,
           "netIncome": 135000000,
@@ -3272,7 +3272,7 @@
         },
         {
           "period": "2015Q1",
-          "dateKey": "2015-03-31",
+          "dateKey": "2015-02-01",
           "revenue": 1635000000,
           "grossProfit": 941000000,
           "netIncome": 351000000,
@@ -3280,7 +3280,7 @@
         },
         {
           "period": "2015Q2",
-          "dateKey": "2015-06-30",
+          "dateKey": "2015-05-03",
           "revenue": 12000000,
           "grossProfit": 960000000,
           "netIncome": 344000000,
@@ -3288,7 +3288,7 @@
         },
         {
           "period": "2015Q3",
-          "dateKey": "2015-09-30",
+          "dateKey": "2015-08-02",
           "revenue": 6000000,
           "grossProfit": 1041000000,
           "netIncome": 240000000,
@@ -3304,7 +3304,7 @@
         },
         {
           "period": "2016Q1",
-          "dateKey": "2016-03-31",
+          "dateKey": "2016-01-31",
           "revenue": 1771000000,
           "grossProfit": 1072000000,
           "netIncome": 377000000,
@@ -3312,7 +3312,7 @@
         },
         {
           "period": "2016Q2",
-          "dateKey": "2016-06-30",
+          "dateKey": "2016-05-01",
           "revenue": 3538000000,
           "grossProfit": 2104000000,
           "netIncome": -1255000000,
@@ -3320,7 +3320,7 @@
         },
         {
           "period": "2016Q3",
-          "dateKey": "2016-09-30",
+          "dateKey": "2016-07-31",
           "revenue": 3789000000,
           "grossProfit": 2272000000,
           "netIncome": -315000000,
@@ -3342,138 +3342,138 @@
         {
           "period": "2004Q2",
           "dateKey": "2004-06-30",
-          "revenue": 11050000000,
-          "grossProfit": 1864000000,
+          "revenue": 17996000000,
+          "grossProfit": null,
           "netIncome": 1282000000,
-          "grossMarginPct": 16.868778280542987
+          "grossMarginPct": null
         },
         {
           "period": "2004Q3",
           "dateKey": "2004-09-30",
-          "revenue": 11396000000,
-          "grossProfit": 1867000000,
+          "revenue": 19172000000,
+          "grossProfit": null,
           "netIncome": 1137000000,
-          "grossMarginPct": 16.382941382941382
+          "grossMarginPct": null
         },
         {
           "period": "2004Q4",
           "dateKey": "2004-12-31",
-          "revenue": 10714000000,
-          "grossProfit": 1977000000,
+          "revenue": 20030000000,
+          "grossProfit": null,
           "netIncome": 3339000000,
-          "grossMarginPct": 18.452492066455108
+          "grossMarginPct": null
         },
         {
           "period": "2005Q1",
           "dateKey": "2005-03-31",
-          "revenue": 10607000000,
-          "grossProfit": 1773000000,
-          "netIncome": 1832000000,
-          "grossMarginPct": 16.7153766380692
+          "revenue": 17634000000,
+          "grossProfit": null,
+          "netIncome": 1363000000,
+          "grossMarginPct": null
         },
         {
           "period": "2005Q2",
           "dateKey": "2005-06-30",
-          "revenue": 11239000000,
-          "grossProfit": 1960000000,
-          "netIncome": 2054000000,
-          "grossMarginPct": 17.43927395675772
+          "revenue": 18128000000,
+          "grossProfit": null,
+          "netIncome": 1449000000,
+          "grossMarginPct": null
         },
         {
           "period": "2005Q3",
           "dateKey": "2005-09-30",
-          "revenue": 11947000000,
-          "grossProfit": 1974000000,
-          "netIncome": 694000000,
-          "grossMarginPct": 16.522976479450907
+          "revenue": 20533000000,
+          "grossProfit": null,
+          "netIncome": 586000000,
+          "grossMarginPct": null
         },
         {
           "period": "2005Q4",
           "dateKey": "2005-12-31",
-          "revenue": 12345000000,
-          "grossProfit": 2143000000,
-          "netIncome": 7688000000,
-          "grossMarginPct": 17.359254759011748
+          "revenue": 25368000000,
+          "grossProfit": null,
+          "netIncome": 5130000000,
+          "grossMarginPct": null
         },
         {
           "period": "2006Q1",
           "dateKey": "2006-03-31",
-          "revenue": 11992000000,
-          "grossProfit": 2009000000,
-          "netIncome": 3613000000,
-          "grossMarginPct": 16.75283522348232
+          "revenue": 22763000000,
+          "grossProfit": null,
+          "netIncome": 2313000000,
+          "grossMarginPct": null
         },
         {
           "period": "2006Q2",
           "dateKey": "2006-06-30",
-          "revenue": 12736000000,
-          "grossProfit": 2299000000,
-          "netIncome": 3602000000,
-          "grossMarginPct": 18.051193467336685
+          "revenue": 24185000000,
+          "grossProfit": null,
+          "netIncome": 2347000000,
+          "grossMarginPct": null
         },
         {
           "period": "2006Q3",
           "dateKey": "2006-09-30",
-          "revenue": 13514000000,
-          "grossProfit": 2404000000,
-          "netIncome": 4301000000,
-          "grossMarginPct": 17.788959597454493
+          "revenue": 25360000000,
+          "grossProfit": null,
+          "netIncome": 2772000000,
+          "grossMarginPct": null
         },
         {
           "period": "2006Q4",
           "dateKey": "2006-12-31",
-          "revenue": 13561000000,
-          "grossProfit": 2675000000,
-          "netIncome": 5262000000,
-          "grossMarginPct": 19.725683946611607
+          "revenue": 26231000000,
+          "grossProfit": null,
+          "netIncome": 3583000000,
+          "grossMarginPct": null
         },
         {
           "period": "2007Q1",
           "dateKey": "2007-03-31",
-          "revenue": 13223000000,
-          "grossProfit": 2358000000,
-          "netIncome": 4072000000,
-          "grossMarginPct": 17.832564470997507
+          "revenue": 32918000000,
+          "grossProfit": null,
+          "netIncome": 2595000000,
+          "grossMarginPct": null
         },
         {
           "period": "2007Q2",
           "dateKey": "2007-06-30",
-          "revenue": 14758000000,
-          "grossProfit": 2773000000,
-          "netIncome": 4816000000,
-          "grossMarginPct": 18.789808917197455
+          "revenue": 27347000000,
+          "grossProfit": null,
+          "netIncome": 3118000000,
+          "grossMarginPct": null
         },
         {
           "period": "2007Q3",
           "dateKey": "2007-09-30",
-          "revenue": 15092000000,
-          "grossProfit": 2773000000,
-          "netIncome": 6847000000,
-          "grossMarginPct": 18.373972965809703
+          "revenue": 29937000000,
+          "grossProfit": null,
+          "netIncome": 4553000000,
+          "grossMarginPct": null
         },
         {
           "period": "2007Q4",
           "dateKey": "2007-12-31",
-          "revenue": 15170000000,
-          "grossProfit": 2862000000,
-          "netIncome": 4426000000,
-          "grossMarginPct": 18.866183256427156
+          "revenue": 28043000000,
+          "grossProfit": null,
+          "netIncome": 2947000000,
+          "grossMarginPct": null
         },
         {
           "period": "2008Q1",
           "dateKey": "2008-03-31",
-          "revenue": 14760000000,
-          "grossProfit": 2652000000,
-          "netIncome": 1453000000,
-          "grossMarginPct": 17.96747967479675
+          "revenue": 25175000000,
+          "grossProfit": null,
+          "netIncome": 940000000,
+          "grossMarginPct": null
         },
         {
           "period": "2008Q2",
           "dateKey": "2008-06-30",
-          "revenue": 17332000000,
-          "grossProfit": 3226000000,
-          "netIncome": 4471000000,
-          "grossMarginPct": 18.612970228479114
+          "revenue": 30093000000,
+          "grossProfit": null,
+          "netIncome": 2880000000,
+          "grossMarginPct": null
         }
       ]
     },
@@ -3482,7 +3482,7 @@
       "rows": [
         {
           "period": "2004Q2",
-          "dateKey": "2004-06-30",
+          "dateKey": "2004-04-25",
           "revenue": 471905000,
           "grossProfit": 148836000,
           "netIncome": 21349000,
@@ -3490,7 +3490,7 @@
         },
         {
           "period": "2004Q3",
-          "dateKey": "2004-09-30",
+          "dateKey": "2004-07-25",
           "revenue": 456061000,
           "grossProfit": 140093000,
           "netIncome": 5119000,
@@ -3498,7 +3498,7 @@
         },
         {
           "period": "2004Q4",
-          "dateKey": "2004-12-31",
+          "dateKey": "2004-10-24",
           "revenue": 515591000,
           "grossProfit": 166742000,
           "netIncome": 25879000,
@@ -3791,313 +3791,313 @@
           "period": "2004Q2",
           "dateKey": "2004-06-30",
           "revenue": 1781000000,
-          "grossProfit": null,
+          "grossProfit": 1142000000,
           "netIncome": 249000000,
-          "grossMarginPct": null
+          "grossMarginPct": 64.12128017967434
         },
         {
           "period": "2004Q3",
           "dateKey": "2004-09-30",
-          "revenue": 491000000,
-          "grossProfit": null,
+          "revenue": 1776000000,
+          "grossProfit": 1150000000,
           "netIncome": 291000000,
-          "grossMarginPct": null
+          "grossMarginPct": 64.75225225225225
         },
         {
           "period": "2004Q4",
           "dateKey": "2004-12-31",
           "revenue": 2401000000,
-          "grossProfit": null,
+          "grossProfit": 1661000000,
           "netIncome": 542000000,
-          "grossMarginPct": null
+          "grossMarginPct": 69.17950853810912
         },
         {
           "period": "2005Q1",
           "dateKey": "2005-03-31",
           "revenue": 1729000000,
-          "grossProfit": null,
+          "grossProfit": 1092000000,
           "netIncome": 254000000,
-          "grossMarginPct": null
+          "grossMarginPct": 63.1578947368421
         },
         {
           "period": "2005Q2",
           "dateKey": "2005-06-30",
           "revenue": 2016000000,
-          "grossProfit": null,
+          "grossProfit": 1314000000,
           "netIncome": 289000000,
-          "grossMarginPct": null
+          "grossMarginPct": 65.17857142857143
         },
         {
           "period": "2005Q3",
           "dateKey": "2005-09-30",
-          "revenue": 590000000,
-          "grossProfit": null,
+          "revenue": 2014000000,
+          "grossProfit": 1331000000,
           "netIncome": 334000000,
-          "grossMarginPct": null
+          "grossMarginPct": 66.08738828202581
         },
         {
           "period": "2005Q4",
           "dateKey": "2005-12-31",
           "revenue": 2754000000,
-          "grossProfit": null,
+          "grossProfit": 1941000000,
           "netIncome": 619000000,
-          "grossMarginPct": null
+          "grossMarginPct": 70.479302832244
         },
         {
           "period": "2006Q1",
           "dateKey": "2006-03-31",
           "revenue": 2041000000,
-          "grossProfit": null,
+          "grossProfit": 1265000000,
           "netIncome": 282000000,
-          "grossMarginPct": null
+          "grossMarginPct": 61.97942185203331
         },
         {
           "period": "2006Q2",
           "dateKey": "2006-06-30",
           "revenue": 2195000000,
-          "grossProfit": null,
-          "netIncome": 289000000,
-          "grossMarginPct": null
+          "grossProfit": 1415000000,
+          "netIncome": 415000000,
+          "grossMarginPct": 64.46469248291572
         },
         {
           "period": "2006Q3",
           "dateKey": "2006-09-30",
-          "revenue": 2245000000,
-          "grossProfit": null,
-          "netIncome": 388000000,
-          "grossMarginPct": null
+          "revenue": 2214000000,
+          "grossProfit": 1447000000,
+          "netIncome": 370000000,
+          "grossMarginPct": 65.35682023486902
         },
         {
           "period": "2006Q4",
           "dateKey": "2006-12-31",
-          "revenue": 5926982000,
-          "grossProfit": null,
-          "netIncome": 1510656000,
-          "grossMarginPct": null
+          "revenue": 2949000000,
+          "grossProfit": 2098000000,
+          "netIncome": 804000000,
+          "grossMarginPct": 71.14276025771447
         },
         {
           "period": "2007Q1",
           "dateKey": "2007-03-31",
-          "revenue": 47000000,
-          "grossProfit": null,
-          "netIncome": 98000000,
-          "grossMarginPct": null
+          "revenue": 2166000000,
+          "grossProfit": 1369000000,
+          "netIncome": 310000000,
+          "grossMarginPct": 63.20406278855032
         },
         {
           "period": "2007Q2",
           "dateKey": "2007-06-30",
-          "revenue": 52000000,
-          "grossProfit": null,
-          "netIncome": 86000000,
-          "grossMarginPct": null
+          "revenue": 2424000000,
+          "grossProfit": 1591000000,
+          "netIncome": 449000000,
+          "grossMarginPct": 65.63531353135313
         },
         {
           "period": "2007Q3",
           "dateKey": "2007-09-30",
-          "revenue": 2419000000,
-          "grossProfit": null,
+          "revenue": 2422000000,
+          "grossProfit": 1586000000,
           "netIncome": 408000000,
-          "grossMarginPct": null
+          "grossMarginPct": 65.48307184145334
         },
         {
           "period": "2007Q4",
           "dateKey": "2007-12-31",
-          "revenue": 3240000000,
-          "grossProfit": null,
-          "netIncome": 752000000,
-          "grossMarginPct": null
+          "revenue": 3243000000,
+          "grossProfit": 2293000000,
+          "netIncome": 756000000,
+          "grossMarginPct": 70.70613629355536
         },
         {
           "period": "2008Q1",
           "dateKey": "2008-03-31",
           "revenue": 2460000000,
-          "grossProfit": null,
+          "grossProfit": 1526000000,
           "netIncome": 242000000,
-          "grossMarginPct": null
+          "grossMarginPct": 62.03252032520326
         },
         {
           "period": "2008Q2",
           "dateKey": "2008-06-30",
           "revenue": 2858000000,
-          "grossProfit": null,
+          "grossProfit": 1859000000,
           "netIncome": 408000000,
-          "grossMarginPct": null
+          "grossMarginPct": 65.04548635409377
         },
         {
           "period": "2008Q3",
           "dateKey": "2008-09-30",
           "revenue": 2761000000,
-          "grossProfit": null,
+          "grossProfit": 1797000000,
           "netIncome": 389000000,
-          "grossMarginPct": null
+          "grossMarginPct": 65.08511408909816
         },
         {
           "period": "2008Q4",
           "dateKey": "2008-12-31",
           "revenue": 3487000000,
-          "grossProfit": null,
+          "grossProfit": 2442000000,
           "netIncome": 830000000,
-          "grossMarginPct": null
+          "grossMarginPct": 70.03154574132492
         },
         {
           "period": "2009Q1",
           "dateKey": "2009-03-31",
           "revenue": 2397000000,
-          "grossProfit": null,
+          "grossProfit": 1500000000,
           "netIncome": 204000000,
-          "grossMarginPct": null
+          "grossMarginPct": 62.57822277847309
         },
         {
           "period": "2009Q2",
           "dateKey": "2009-06-30",
-          "revenue": 0,
-          "grossProfit": null,
-          "netIncome": 60000000,
-          "grossMarginPct": null
+          "revenue": 2576000000,
+          "grossProfit": 1706000000,
+          "netIncome": 423000000,
+          "grossMarginPct": 66.22670807453416
         },
         {
           "period": "2009Q3",
           "dateKey": "2009-09-30",
-          "revenue": 36000000,
-          "grossProfit": null,
-          "netIncome": 104000000,
-          "grossMarginPct": null
+          "revenue": 2508000000,
+          "grossProfit": 1660000000,
+          "netIncome": 435000000,
+          "grossMarginPct": 66.18819776714514
         },
         {
           "period": "2009Q4",
           "dateKey": "2009-12-31",
           "revenue": 3189000000,
-          "grossProfit": null,
+          "grossProfit": 2293000000,
           "netIncome": 727000000,
-          "grossMarginPct": null
+          "grossMarginPct": 71.90341799937285
         },
         {
           "period": "2010Q1",
           "dateKey": "2010-03-31",
           "revenue": 2509000000,
-          "grossProfit": null,
+          "grossProfit": 1659000000,
           "netIncome": 387000000,
-          "grossMarginPct": null
+          "grossMarginPct": 66.12196094061379
         },
         {
           "period": "2010Q2",
           "dateKey": "2010-06-30",
           "revenue": 2894000000,
-          "grossProfit": null,
+          "grossProfit": 1984000000,
           "netIncome": 491000000,
-          "grossMarginPct": null
+          "grossMarginPct": 68.55563234277817
         },
         {
           "period": "2010Q3",
           "dateKey": "2010-09-30",
           "revenue": 3003000000,
-          "grossProfit": null,
+          "grossProfit": 2004000000,
           "netIncome": 501000000,
-          "grossMarginPct": null
+          "grossMarginPct": 66.73326673326673
         },
         {
           "period": "2010Q4",
           "dateKey": "2010-12-31",
           "revenue": 4058000000,
-          "grossProfit": null,
-          "netIncome": 437000000,
-          "grossMarginPct": null
+          "grossProfit": 2924000000,
+          "netIncome": 434000000,
+          "grossMarginPct": 72.0551996057171
         },
         {
           "period": "2011Q1",
           "dateKey": "2011-03-31",
           "revenue": 3024000000,
-          "grossProfit": 108000000,
+          "grossProfit": 1952000000,
           "netIncome": 403000000,
-          "grossMarginPct": 1542.857142857143
+          "grossMarginPct": 64.55026455026454
         },
         {
           "period": "2011Q2",
           "dateKey": "2011-06-30",
           "revenue": 3300000000,
-          "grossProfit": 129000000,
+          "grossProfit": 2247000000,
           "netIncome": 588000000,
-          "grossMarginPct": 716.6666666666667
+          "grossMarginPct": 68.0909090909091
         },
         {
           "period": "2011Q3",
           "dateKey": "2011-09-30",
           "revenue": 3409000000,
-          "grossProfit": 167000000,
+          "grossProfit": 2359000000,
           "netIncome": 1251000000,
-          "grossMarginPct": 927.7777777777778
+          "grossMarginPct": 69.19917864476386
         },
         {
           "period": "2011Q4",
           "dateKey": "2011-12-31",
-          "revenue": 4498000000,
-          "grossProfit": 152000000,
-          "netIncome": 1199000000,
-          "grossMarginPct": 400
+          "revenue": 4499000000,
+          "grossProfit": 3319000000,
+          "netIncome": 1197000000,
+          "grossMarginPct": 73.77194932207158
         },
         {
           "period": "2012Q1",
           "dateKey": "2012-03-31",
           "revenue": 3350000000,
-          "grossProfit": 160000000,
+          "grossProfit": 2188000000,
           "netIncome": 444000000,
-          "grossMarginPct": 457.1428571428571
+          "grossMarginPct": 65.31343283582089
         },
         {
           "period": "2012Q2",
           "dateKey": "2012-06-30",
           "revenue": 3898000000,
-          "grossProfit": 129000000,
+          "grossProfit": 2686000000,
           "netIncome": 661000000,
-          "grossMarginPct": 444.8275862068965
+          "grossMarginPct": 68.90713186249359
         },
         {
           "period": "2012Q3",
           "dateKey": "2012-09-30",
           "revenue": 3952000000,
-          "grossProfit": 138000000,
+          "grossProfit": 2695000000,
           "netIncome": 618000000,
-          "grossMarginPct": 1150
+          "grossMarginPct": 68.19331983805668
         },
         {
           "period": "2012Q4",
           "dateKey": "2012-12-31",
           "revenue": 5022000000,
-          "grossProfit": 142000000,
+          "grossProfit": 3655000000,
           "netIncome": 1104000000,
-          "grossMarginPct": 2366.666666666667
+          "grossMarginPct": 72.77976901632816
         },
         {
           "period": "2013Q1",
           "dateKey": "2013-03-31",
           "revenue": 3601000000,
-          "grossProfit": 2147000000,
+          "grossProfit": 2391000000,
           "netIncome": 520000000,
-          "grossMarginPct": 82.89575289575289
+          "grossMarginPct": 66.39822271591225
         },
         {
           "period": "2013Q2",
           "dateKey": "2013-06-30",
           "revenue": 4062000000,
-          "grossProfit": 4982000000,
+          "grossProfit": 2822000000,
           "netIncome": 724000000,
-          "grossMarginPct": 84.31206633948214
+          "grossMarginPct": 69.47316592811423
         },
         {
           "period": "2013Q3",
           "dateKey": "2013-09-30",
           "revenue": 4045000000,
-          "grossProfit": 2632000000,
+          "grossProfit": 2804000000,
           "netIncome": 762000000,
-          "grossMarginPct": 84.11633109619687
+          "grossMarginPct": 69.32014833127317
         },
         {
           "period": "2013Q4",
           "dateKey": "2013-12-31",
-          "revenue": 5109000000,
-          "grossProfit": 164000000,
-          "netIncome": 1324000000,
-          "grossMarginPct": 1366.6666666666665
+          "revenue": 5106000000,
+          "grossProfit": 3765000000,
+          "netIncome": 1319000000,
+          "grossMarginPct": 73.73678025851939
         },
         {
           "period": "2014Q1",
@@ -4111,17 +4111,17 @@
           "period": "2014Q2",
           "dateKey": "2014-06-30",
           "revenue": 4151000000,
-          "grossProfit": 145000000,
+          "grossProfit": 2862000000,
           "netIncome": 556000000,
-          "grossMarginPct": 7250
+          "grossMarginPct": 68.94724162852324
         },
         {
           "period": "2014Q3",
           "dateKey": "2014-09-30",
           "revenue": 4254000000,
-          "grossProfit": 148000000,
+          "grossProfit": 2970000000,
           "netIncome": 881000000,
-          "grossMarginPct": 7400
+          "grossMarginPct": 69.81664315937941
         },
         {
           "period": "2014Q4",
@@ -4135,9 +4135,9 @@
           "period": "2015Q1",
           "dateKey": "2015-03-31",
           "revenue": 4497000000,
-          "grossProfit": 296000000,
+          "grossProfit": 2908000000,
           "netIncome": 413000000,
-          "grossMarginPct": 66.2192393736018
+          "grossMarginPct": 64.66533244385145
         },
         {
           "period": "2015Q2",
@@ -4200,7 +4200,7 @@
           "dateKey": "2017-03-31",
           "revenue": 5285000000,
           "grossProfit": 3524000000,
-          "netIncome": 528000000,
+          "netIncome": 530000000,
           "grossMarginPct": 66.67928098391674
         },
         {
@@ -4208,7 +4208,7 @@
           "dateKey": "2017-06-30",
           "revenue": 5782000000,
           "grossProfit": 3987000000,
-          "netIncome": 664000000,
+          "netIncome": 666000000,
           "grossMarginPct": 68.95537876167415
         },
         {
@@ -4216,7 +4216,7 @@
           "dateKey": "2017-09-30",
           "revenue": 5590000000,
           "grossProfit": 3917000000,
-          "netIncome": 990000000,
+          "netIncome": 993000000,
           "grossMarginPct": 70.07155635062612
         },
         {
@@ -4224,31 +4224,31 @@
           "dateKey": "2017-12-31",
           "revenue": 6805000000,
           "grossProfit": 4981000000,
-          "netIncome": 1864000000,
+          "netIncome": 1867000000,
           "grossMarginPct": 73.19617927994122
         },
         {
           "period": "2018Q1",
           "dateKey": "2018-03-31",
-          "revenue": 23461000000,
+          "revenue": 5261000000,
           "grossProfit": 3605000000,
-          "netIncome": 4046000000,
+          "netIncome": 708000000,
           "grossMarginPct": 68.52309446873218
         },
         {
           "period": "2018Q2",
           "dateKey": "2018-06-30",
-          "revenue": 5261000000,
+          "revenue": 5999000000,
           "grossProfit": 4114000000,
-          "netIncome": 708000000,
+          "netIncome": 718000000,
           "grossMarginPct": 68.57809634939157
         },
         {
           "period": "2018Q3",
           "dateKey": "2018-09-30",
-          "revenue": 5999000000,
+          "revenue": 6020000000,
           "grossProfit": 4112000000,
-          "netIncome": 718000000,
+          "netIncome": 972000000,
           "grossMarginPct": 68.30564784053156
         },
         {
@@ -4256,7 +4256,7 @@
           "dateKey": "2018-12-31",
           "revenue": 7428000000,
           "grossProfit": 5415000000,
-          "netIncome": 1692000000,
+          "netIncome": 1691000000,
           "grossMarginPct": 72.89983844911147
         },
         {
@@ -4264,7 +4264,7 @@
           "dateKey": "2019-03-31",
           "revenue": 6091000000,
           "grossProfit": 4051000000,
-          "netIncome": 150108000000,
+          "netIncome": -108000000,
           "grossMarginPct": 66.50796256772287
         },
         {
@@ -4540,7 +4540,7 @@
         },
         {
           "period": "2019Q2",
-          "dateKey": "2019-06-30",
+          "dateKey": "2019-04-30",
           "revenue": 43705000,
           "grossProfit": 19667000,
           "netIncome": null,

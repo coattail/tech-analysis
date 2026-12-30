@@ -1,0 +1,22 @@
+name: Dashboard regression gate
+description: Check the serialized snapshots, pipeline, browser and scheduler before publication
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v5
+      with:
+        node-version: "22"
+    - uses: actions/setup-python@v6
+      with:
+        python-version: "3.11"
+    - name: Run the offline regression suite
+      shell: bash
+      run: |
+        pip install beautifulsoup4==4.14.3
+        node --test tests/*.test.cjs
+        python -m unittest discover -s tests -p 'test_*.py'
+    - name: Exercise the built site in headless Chromium
+      shell: bash
+      run: |
+        npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund playwright@1.58.2
+        NODE_PATH="$RUNNER_TEMP/browser/node_modules" CHROMIUM_PATH="$(command -v google-chrome)" node scripts/browser-regression.cjs

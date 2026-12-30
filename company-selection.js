@@ -111,6 +111,13 @@
     };
   }
 
+  // Keep internal gaps in the sum. Only complete periods can set its edges.
+  function getCompanySumRange(sharedPeriods, minimumStartIndex = 0) {
+    const start = sharedPeriods.findIndex((valid, index) => index >= minimumStartIndex && valid);
+    if (start < 0) return { hasData: false, start: minimumStartIndex, end: minimumStartIndex };
+    return { hasData: true, start, end: sharedPeriods.lastIndexOf(true) };
+  }
+
   function extendRangeEndToLatestAvailablePeriod(
     sharedBounds,
     availablePeriods,
@@ -157,6 +164,7 @@
     shouldResetRangeAfterApplyingCompanies,
     getDisplayPeriodStart,
     findLongestContiguousDataRange,
+    getCompanySumRange,
     extendRangeEndToLatestAvailablePeriod,
   };
 

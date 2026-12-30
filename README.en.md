@@ -38,7 +38,7 @@ The project focuses on three things:
 
 ## Covered Companies
 
-As of November 6, 2026, the sample covers 47 leading U.S.-listed companies across mega-cap, enterprise software, and cloud computing:
+The [issuer registry](company-registry.js) covers 47 leading U.S.-listed companies across mega-cap, enterprise software, and cloud computing:
 
 - NVIDIA, Alphabet, Apple, Microsoft, Amazon, Broadcom, Meta, TSMC, Tesla, Walmart
 - Berkshire Hathaway, JPMorgan Chase, Eli Lilly, Exxon Mobil, Visa, ASML, Micron, Johnson & Johnson, Oracle, AMD
@@ -49,6 +49,10 @@ As of November 6, 2026, the sample covers 47 leading U.S.-listed companies acros
 IREN is included in Cloud. Its financial metrics use consolidated company results, including AI Cloud and Bitcoin mining, mapped to calendar quarter-end dates. SEC-reported operating income includes impairment charges.
 
 ## Metric Definitions
+
+Calendar labels can differ from issuer fiscal years. Periods ending in the first seven days of January, April, July or October roll back one quarter. Missing reporting and valuation dates stay blank. ROE divides quarterly income by ending equity. Negative or very small equity is flagged. Growth uses the absolute year-ago value as denominator. Zero bases, sign changes and moves beyond ±1,000% are explained in the table. Use arrow keys to change points and series, Esc to clear.
+
+SK hynix 2026Q3 includes gross margin, net assets and ROE. See [historical corrections](data/historical-corrections.json) for prior-period sources and units. Each company's `operatingIncomeReconstructed` list identifies quarters derived from TTM.
 
 | Metric | Data Key | Quarterly | Annual | Rolling Annual (TTM) |
 | --- | --- | --- | --- | --- |
@@ -61,7 +65,7 @@ IREN is included in Cloud. Its financial metrics use consolidated company result
 | Gross Margin | `grossMargin` | Raw quarterly value | Revenue-weighted recomputation | Revenue-weighted recomputation over the latest complete four quarters; null until four quarters are present |
 | P/E | `pe` | Raw quarterly value | Q4 snapshot | Complete four-quarter average; null until four quarters are present |
 | ROE | `roe` | Raw quarterly value | Q4 snapshot | Complete four-quarter average; null until four quarters are present |
-| Revenue YoY Growth | `revenueGrowth` | Raw quarterly value | Calculated from annual revenue | Calculated from complete TTM revenue; null until four quarters are present |
+| Revenue YoY Growth | `revenueGrowth` | Recomputed from quarterly revenue in the browser | Calculated from annual revenue | Calculated from complete TTM revenue; null until four quarters are present |
 | Profit YoY Growth | Derived in the browser from `earnings` | Compared with the same quarter one year earlier | Calculated from annual net income | Calculated from complete TTM net income; null until four quarters are present |
 
 Operating income is continuously covered from each company's listing quarter, with a floor of 2005Q1. Where direct quarterly values are unavailable around the pre-2012 period, quarters are reconstructed from adjacent TTM operating income and a known quarter using
@@ -79,7 +83,12 @@ This backfill adds 2,518 quarterly metric values (876 operating cash flow, 743 C
 
 - `index.html`: page structure
 - `style.css`: layout, colors, and visual system
-- `script.js`: data aggregation, interactions, and chart rendering
+- `script.js` handles chart rendering and interactions.
+- `dashboard-state.js` maintains view state and aggregates financial series.
+- `dashboard-readings.js` supplies warnings, calculation notes and an accessible table.
+- `company-registry.js` centralizes issuer identity, aliases and quarter mapping.
+- `scripts/official-statements.mjs` keeps EUR and USD overrides separate.
+- `price-integrity.js` verifies on-demand price histories.
 - `financial-metrics.js`: reusable financial-metric calculations such as year-over-year growth
 - `data.js`: browser-loaded data source
 - `price-data.js` stores the complete adjusted-close history and serves as a fallback if a company request fails.
@@ -197,18 +206,23 @@ node scripts/auto-refresh-price-data.mjs
 node scripts/version-pages-data.mjs .
 ```
 
-The script pulls daily adjusted-close values from the Yahoo Finance chart endpoint and writes them into `price-data.js` for the single-company stock-price comparison view. Each refresh checks the last price date against the provider's latest regular-market session and retries transient failures. By default, any company that remains stale aborts the write instead of silently publishing a successful-but-one-session-behind dataset; `--allow-partial` is available only for deliberate manual partial refreshes.
+Prices from Yahoo Finance or StockAnalysis are checked against the Nasdaq close, session calendar, prior history and adjustment consistency. Manual runs reject partial results by default. Scheduled runs use `--allow-partial --defer-pending-close` and retain verified history for pending companies. Unverified closes outside the publication window raise an alert.
 
 ## Automation and Deployment
 
-### Automated Data Refresh
+### Refresh schedule (UTC)
 
-Workflow: `.github/workflows/data-auto-refresh.yml`
+| Trigger | Scope |
+| --- | --- |
+| Monday–Friday 22:25 | Price refresh |
+| Tuesday–Saturday 01:15 | Retry unverified closes only |
+| Daily 10:15 | In-window financials and cash flows, all market caps, disclosure checks and prices |
+| Minute 04 of each hour | Compare published earnings and check recent releases |
+| Minutes 19 and 49, and after related workflows | Monitor time since the last successful earnings check |
 
-- supports manual runs
-- runs daily at 10:15 UTC, the morning after the US close, so adjusted daily bars have time to settle
-- validates every company's latest trading date and fails visibly on stale or partial results
-- auto-commits when `data.js` or `price-data.js` changes
+GitHub scheduling can be delayed. By default, financial and cash-flow runs use [company-specific disclosure windows](scripts/earnings-windows.mjs). Use `--company` to select an issuer explicitly. The site distinguishes file generation, the latest reported quarter and the verified close date.
+
+The [publication gate](.github/workflows/publish-data.yml) checks candidate data in a clean job, restores rejected companies with their sources and runs regression tests before a separate writer promotes approved files. Only a successful check of the relevant stage can clear a hold. See [operations](docs/earnings-automation.md) for pinned parser dependencies, SEC configuration and test commands.
 
 ### GitHub Pages Deployment
 
@@ -216,7 +230,7 @@ Workflow: `.github/workflows/pages.yml`
 
 - runs on pushes to `main`
 - publishes the static site to GitHub Pages
-- runs `node scripts/version-pages-data.mjs _site --split-prices` to generate `prices/<company ID>.json`. The overlay loads each additional company on demand and caches it for the page session. Serving the repository root directly uses the full history for the first additional company.
+- runs `node scripts/version-pages-data.mjs _site --split-prices` to generate `prices/<company ID>.json`. The overlay loads each additional company on demand and caches it for the page session. Serving the repository root directly uses the full history for additional companies.
 - serves Latin fonts locally and uses system fonts for Chinese. Each font directory in `assets/vendor/` includes its license.
 
 If you fork this repository, update the badge links and demo URL in the README files accordingly.
@@ -258,10 +272,9 @@ If you fork this repository, update the badge links and demo URL in the README f
 - the current version trims trailing empty labels automatically
 - if it still happens, inspect the last data points for the selected company set
 
-### PNG export is not sharp enough
+### PNG export
 
-- current export uses a high-resolution re-render pass
-- the export multiplier can be increased further if needed
+Choose Standard or High below the chart. Limits are 4 megapixels and 3,072 pixels per edge in compact layouts, 12 megapixels and 5,120 pixels per edge on desktop. Encoding retries once at half scale.
 
 ## Disclaimer
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T04:01:54.217Z",
+  "generatedAt": "2026-12-30T09:18:19.745Z",
   "source": "Macrotrends quarterly Operating Income and quarterly TTM Operating Income",
   "methodology": "Direct quarterly USD values are used when available. Earlier quarters are reconstructed from Q[t-4] = Q[t] - (TTM[t] - TTM[t-1]). TTM values are published in USD billions and rounded to two decimals. Existing SEC, supplemental, or curated quarterly values are retained when the historical snapshot does not yet include the newest reported quarter.",
   "earliestRequiredPeriod": "2005Q1",
@@ -9,6 +9,10 @@
       "listingPeriod": "2005Q1",
       "latestFinancialPeriod": "2026Q2",
       "directPeriods": [
+        "2007Q2",
+        "2007Q3",
+        "2008Q2",
+        "2008Q3",
         "2012Q2",
         "2012Q3",
         "2012Q4",
@@ -77,12 +81,8 @@
         "2006Q3",
         "2006Q4",
         "2007Q1",
-        "2007Q2",
-        "2007Q3",
         "2007Q4",
         "2008Q1",
-        "2008Q2",
-        "2008Q3",
         "2008Q4",
         "2009Q1",
         "2009Q2",
@@ -99,7 +99,25 @@
         "2012Q1"
       ],
       "preservedPeriods": [],
-      "missingPeriods": []
+      "missingPeriods": [],
+      "officialQuarterlySources": {
+        "2007Q2": {
+          "operatingIncome": 141246000,
+          "source": "data/historical-corrections.json"
+        },
+        "2007Q3": {
+          "operatingIncome": 184760000,
+          "source": "data/historical-corrections.json"
+        },
+        "2008Q2": {
+          "operatingIncome": 202979000,
+          "source": "data/historical-corrections.json"
+        },
+        "2008Q3": {
+          "operatingIncome": -155392000,
+          "source": "data/historical-corrections.json"
+        }
+      }
     },
     "alphabet": {
       "ticker": "GOOGL",
@@ -505,16 +523,6 @@
       "preservedPeriods": [],
       "missingPeriods": [],
       "officialQuarterlySources": {
-        "2026Q2": {
-          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000024/amzn-20260630xex991.htm",
-          "reportDate": "2026-07-30",
-          "operatingIncome": 27461000000
-        },
-        "2026Q3": {
-          "sourceUrl": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx",
-          "reportDate": "2026-10-29",
-          "operatingIncome": 28076000000
-        },
         "2025Q3": {
           "sourceUrl": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx",
           "reportDate": "2026-10-29",
@@ -524,6 +532,16 @@
           "sourceUrl": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx",
           "reportDate": "2026-10-29",
           "operatingIncome": 24977000000
+        },
+        "2026Q2": {
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000024/amzn-20260630xex991.htm",
+          "reportDate": "2026-07-30",
+          "operatingIncome": 27461000000
+        },
+        "2026Q3": {
+          "sourceUrl": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx",
+          "reportDate": "2026-10-29",
+          "operatingIncome": 28076000000
         }
       }
     },
@@ -862,6 +880,7 @@
       "listingPeriod": "2005Q1",
       "latestFinancialPeriod": "2026Q2",
       "directPeriods": [
+        "2008Q2",
         "2012Q2",
         "2012Q3",
         "2012Q4",
@@ -934,7 +953,6 @@
         "2007Q3",
         "2007Q4",
         "2008Q1",
-        "2008Q2",
         "2008Q3",
         "2008Q4",
         "2009Q1",
@@ -952,7 +970,13 @@
         "2012Q1"
       ],
       "preservedPeriods": [],
-      "missingPeriods": []
+      "missingPeriods": [],
+      "officialQuarterlySources": {
+        "2008Q2": {
+          "operatingIncome": 5310000000,
+          "source": "data/historical-corrections.json"
+        }
+      }
     },
     "berkshire": {
       "ticker": "BRK.B",
@@ -1430,6 +1454,10 @@
       "listingPeriod": "2005Q1",
       "latestFinancialPeriod": "2026Q3",
       "directPeriods": [
+        "2007Q1",
+        "2007Q2",
+        "2007Q3",
+        "2007Q4",
         "2012Q2",
         "2012Q3",
         "2012Q4",
@@ -1498,10 +1526,6 @@
         "2006Q2",
         "2006Q3",
         "2006Q4",
-        "2007Q1",
-        "2007Q2",
-        "2007Q3",
-        "2007Q4",
         "2008Q1",
         "2008Q2",
         "2008Q3",
@@ -1521,7 +1545,25 @@
         "2012Q1"
       ],
       "preservedPeriods": [],
-      "missingPeriods": []
+      "missingPeriods": [],
+      "officialQuarterlySources": {
+        "2007Q1": {
+          "operatingIncome": 256811851,
+          "source": "data/historical-corrections.json"
+        },
+        "2007Q2": {
+          "operatingIncome": 278531959,
+          "source": "data/historical-corrections.json"
+        },
+        "2007Q3": {
+          "operatingIncome": 287106775,
+          "source": "data/historical-corrections.json"
+        },
+        "2007Q4": {
+          "operatingIncome": 294576347,
+          "source": "data/historical-corrections.json"
+        }
+      }
     },
     "micron": {
       "ticker": "MU",
@@ -1822,6 +1864,8 @@
       "listingPeriod": "2005Q1",
       "latestFinancialPeriod": "2026Q1",
       "directPeriods": [
+        "2008Q4",
+        "2009Q4",
         "2012Q2",
         "2012Q3",
         "2012Q4",
@@ -1895,11 +1939,9 @@
         "2008Q1",
         "2008Q2",
         "2008Q3",
-        "2008Q4",
         "2009Q1",
         "2009Q2",
         "2009Q3",
-        "2009Q4",
         "2010Q1",
         "2010Q2",
         "2010Q3",
@@ -1911,7 +1953,17 @@
         "2012Q1"
       ],
       "preservedPeriods": [],
-      "missingPeriods": []
+      "missingPeriods": [],
+      "officialQuarterlySources": {
+        "2008Q4": {
+          "operatingIncome": -1274000000,
+          "source": "data/historical-corrections.json"
+        },
+        "2009Q4": {
+          "operatingIncome": 1288000000,
+          "source": "data/historical-corrections.json"
+        }
+      }
     },
     "mastercard": {
       "ticker": "MA",
@@ -2686,6 +2738,7 @@
       "listingPeriod": "2005Q1",
       "latestFinancialPeriod": "2026Q2",
       "directPeriods": [
+        "2008Q2",
         "2012Q2",
         "2012Q3",
         "2012Q4",
@@ -2758,7 +2811,6 @@
         "2007Q3",
         "2007Q4",
         "2008Q1",
-        "2008Q2",
         "2008Q3",
         "2008Q4",
         "2009Q1",
@@ -2776,7 +2828,13 @@
         "2012Q1"
       ],
       "preservedPeriods": [],
-      "missingPeriods": []
+      "missingPeriods": [],
+      "officialQuarterlySources": {
+        "2008Q2": {
+          "operatingIncome": 728000000,
+          "source": "data/historical-corrections.json"
+        }
+      }
     },
     "ibm": {
       "ticker": "IBM",
@@ -2881,6 +2939,35 @@
       "listingPeriod": "2005Q1",
       "latestFinancialPeriod": "2026Q2",
       "directPeriods": [
+        "2005Q1",
+        "2005Q2",
+        "2005Q3",
+        "2005Q4",
+        "2006Q1",
+        "2006Q2",
+        "2006Q3",
+        "2006Q4",
+        "2007Q1",
+        "2007Q2",
+        "2007Q3",
+        "2007Q4",
+        "2008Q1",
+        "2008Q2",
+        "2008Q3",
+        "2008Q4",
+        "2009Q1",
+        "2009Q2",
+        "2009Q3",
+        "2009Q4",
+        "2010Q1",
+        "2010Q2",
+        "2010Q3",
+        "2010Q4",
+        "2011Q1",
+        "2011Q2",
+        "2011Q3",
+        "2011Q4",
+        "2012Q1",
         "2012Q2",
         "2012Q3",
         "2012Q4",
@@ -2938,41 +3025,253 @@
         "2025Q4",
         "2026Q1"
       ],
-      "reconstructedPeriods": [
-        "2005Q1",
-        "2005Q2",
-        "2005Q3",
-        "2005Q4",
-        "2006Q1",
-        "2006Q2",
-        "2006Q3",
-        "2006Q4",
-        "2007Q1",
-        "2007Q2",
-        "2007Q3",
-        "2007Q4",
-        "2008Q1",
-        "2008Q2",
-        "2008Q3",
-        "2008Q4",
-        "2009Q1",
-        "2009Q2",
-        "2009Q3",
-        "2009Q4",
-        "2010Q1",
-        "2010Q2",
-        "2010Q3",
-        "2010Q4",
-        "2011Q1",
-        "2011Q2",
-        "2011Q3",
-        "2011Q4",
-        "2012Q1"
-      ],
+      "reconstructedPeriods": [],
       "preservedPeriods": [
         "2026Q2"
       ],
-      "missingPeriods": []
+      "missingPeriods": [],
+      "officialQuarterlySources": {
+        "2005Q1": {
+          "operatingIncome": 490396039,
+          "source": "data/historical-corrections.json"
+        },
+        "2005Q2": {
+          "operatingIncome": 579208281,
+          "source": "data/historical-corrections.json"
+        },
+        "2005Q3": {
+          "operatingIncome": 630507350,
+          "source": "data/historical-corrections.json"
+        },
+        "2005Q4": {
+          "operatingIncome": 1165240885,
+          "source": "data/historical-corrections.json"
+        },
+        "2006Q1": {
+          "operatingIncome": 492131889,
+          "source": "data/historical-corrections.json"
+        },
+        "2006Q2": {
+          "operatingIncome": 658997138,
+          "source": "data/historical-corrections.json"
+        },
+        "2006Q3": {
+          "operatingIncome": 699492229,
+          "source": "data/historical-corrections.json"
+        },
+        "2006Q4": {
+          "operatingIncome": 1402051171,
+          "source": "data/historical-corrections.json"
+        },
+        "2007Q1": {
+          "operatingIncome": 567639953,
+          "source": "data/historical-corrections.json"
+        },
+        "2007Q2": {
+          "operatingIncome": 778044831,
+          "source": "data/historical-corrections.json"
+        },
+        "2007Q3": {
+          "operatingIncome": 826232263,
+          "source": "data/historical-corrections.json"
+        },
+        "2007Q4": {
+          "operatingIncome": 1610434888,
+          "source": "data/historical-corrections.json"
+        },
+        "2008Q1": {
+          "operatingIncome": 538733929,
+          "source": "data/historical-corrections.json"
+        },
+        "2008Q2": {
+          "operatingIncome": 926574545,
+          "source": "data/historical-corrections.json"
+        },
+        "2008Q3": {
+          "operatingIncome": 922849675,
+          "source": "data/historical-corrections.json"
+        },
+        "2008Q4": {
+          "operatingIncome": 1683217984,
+          "source": "data/historical-corrections.json"
+        },
+        "2009Q1": {
+          "operatingIncome": 432762544,
+          "source": "data/historical-corrections.json"
+        },
+        "2009Q2": {
+          "operatingIncome": 881144245,
+          "source": "data/historical-corrections.json"
+        },
+        "2009Q3": {
+          "operatingIncome": 866838249,
+          "source": "data/historical-corrections.json"
+        },
+        "2009Q4": {
+          "operatingIncome": 1557341653,
+          "source": "data/historical-corrections.json"
+        },
+        "2010Q1": {
+          "operatingIncome": 769827874,
+          "source": "data/historical-corrections.json"
+        },
+        "2010Q2": {
+          "operatingIncome": 986060278,
+          "source": "data/historical-corrections.json"
+        },
+        "2010Q3": {
+          "operatingIncome": 926376462,
+          "source": "data/historical-corrections.json"
+        },
+        "2010Q4": {
+          "operatingIncome": 739083751,
+          "source": "data/historical-corrections.json"
+        },
+        "2011Q1": {
+          "operatingIncome": 817823560,
+          "source": "data/historical-corrections.json"
+        },
+        "2011Q2": {
+          "operatingIncome": 1234003673,
+          "source": "data/historical-corrections.json"
+        },
+        "2011Q3": {
+          "operatingIncome": 2484158744,
+          "source": "data/historical-corrections.json"
+        },
+        "2011Q4": {
+          "operatingIncome": 2247826879,
+          "source": "data/historical-corrections.json"
+        },
+        "2012Q1": {
+          "operatingIncome": 827962579,
+          "source": "data/historical-corrections.json"
+        },
+        "2012Q2": {
+          "operatingIncome": 1182152428,
+          "source": "data/historical-corrections.json"
+        },
+        "2012Q3": {
+          "operatingIncome": 1151951714,
+          "source": "data/historical-corrections.json"
+        },
+        "2012Q4": {
+          "operatingIncome": 2064607340,
+          "source": "data/historical-corrections.json"
+        },
+        "2013Q1": {
+          "operatingIncome": 852493370,
+          "source": "data/historical-corrections.json"
+        },
+        "2013Q2": {
+          "operatingIncome": 1290769513,
+          "source": "data/historical-corrections.json"
+        },
+        "2013Q3": {
+          "operatingIncome": 1382160784,
+          "source": "data/historical-corrections.json"
+        },
+        "2013Q4": {
+          "operatingIncome": 2454219368,
+          "source": "data/historical-corrections.json"
+        },
+        "2014Q1": {
+          "operatingIncome": 990875056,
+          "source": "data/historical-corrections.json"
+        },
+        "2014Q2": {
+          "operatingIncome": 957377891,
+          "source": "data/historical-corrections.json"
+        },
+        "2014Q3": {
+          "operatingIncome": 1533070195,
+          "source": "data/historical-corrections.json"
+        },
+        "2014Q4": {
+          "operatingIncome": 2191979551,
+          "source": "data/historical-corrections.json"
+        },
+        "2015Q1": {
+          "operatingIncome": 717468652,
+          "source": "data/historical-corrections.json"
+        },
+        "2015Q2": {
+          "operatingIncome": 775913898,
+          "source": "data/historical-corrections.json"
+        },
+        "2015Q3": {
+          "operatingIncome": 1349818147,
+          "source": "data/historical-corrections.json"
+        },
+        "2015Q4": {
+          "operatingIncome": 1862166290,
+          "source": "data/historical-corrections.json"
+        },
+        "2016Q1": {
+          "operatingIncome": 897136321,
+          "source": "data/historical-corrections.json"
+        },
+        "2016Q2": {
+          "operatingIncome": 1433396967,
+          "source": "data/historical-corrections.json"
+        },
+        "2016Q3": {
+          "operatingIncome": 1231263389,
+          "source": "data/historical-corrections.json"
+        },
+        "2016Q4": {
+          "operatingIncome": 2102039262,
+          "source": "data/historical-corrections.json"
+        },
+        "2017Q1": {
+          "operatingIncome": 717475370,
+          "source": "data/historical-corrections.json"
+        },
+        "2017Q2": {
+          "operatingIncome": 1019321991,
+          "source": "data/historical-corrections.json"
+        },
+        "2017Q3": {
+          "operatingIncome": 1544611171,
+          "source": "data/historical-corrections.json"
+        },
+        "2017Q4": {
+          "operatingIncome": 2313163784,
+          "source": "data/historical-corrections.json"
+        },
+        "2018Q1": {
+          "operatingIncome": 1259639032,
+          "source": "data/historical-corrections.json"
+        },
+        "2018Q2": {
+          "operatingIncome": 1244676375,
+          "source": "data/historical-corrections.json"
+        },
+        "2018Q3": {
+          "operatingIncome": 1437332629,
+          "source": "data/historical-corrections.json"
+        },
+        "2018Q4": {
+          "operatingIncome": 2738266580,
+          "source": "data/historical-corrections.json"
+        },
+        "2019Q1": {
+          "operatingIncome": -154410020,
+          "source": "data/historical-corrections.json"
+        },
+        "2019Q2": {
+          "operatingIncome": 929293439,
+          "source": "data/historical-corrections.json"
+        },
+        "2019Q3": {
+          "operatingIncome": 1867118833,
+          "source": "data/historical-corrections.json"
+        },
+        "2019Q4": {
+          "operatingIncome": 2353362097,
+          "source": "data/historical-corrections.json"
+        }
+      }
     },
     "crowdstrike": {
       "ticker": "CRWD",

@@ -24,8 +24,8 @@ test("Broadcom FY2026 Q3 official results are available as calendar 2026Q3", () 
   assert.ok(Math.abs(company.roe[period] - (13_088 / 99_690) * 100) < 1e-12);
 });
 
-test("the updater retains Broadcom Q3 as an official override", () => {
-  const updater = fs.readFileSync(path.join(root, "scripts", "auto-refresh-data.mjs"), "utf8");
-  assert.match(updater, /avgo:\s*\{[\s\S]*"2026Q3": \{[\s\S]*revenue: 29_591_000_000/);
-  assert.match(updater, /operatingIncome: 15_955_000_000/);
+test("the updater retains Broadcom Q3 as an official override", async () => {
+  const { COMPANY_OFFICIAL_QUARTERLY_OVERRIDES: overrides } = await import("../scripts/official-statements.mjs");
+  assert.equal(overrides.avgo["2026Q3"].revenue, 29_591_000_000);
+  assert.equal(overrides.avgo["2026Q3"].operatingIncome, 15_955_000_000);
 });

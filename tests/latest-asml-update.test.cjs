@@ -7,7 +7,7 @@ vm.runInNewContext(fs.readFileSync('data.js', 'utf8'), context);
 const c = context.window.FINANCIAL_SOURCE_DATA.companies.asml;
 const script = fs.readFileSync('scripts/auto-refresh-data.mjs','utf8');
 
-test('ASML Q3 uses complete official US GAAP values and actual period end', () => {
+test('ASML Q3 uses complete official US GAAP values and actual period end', async () => {
  const p='2026Q3';
  assert.equal(c.revenue[p], 13417987428);
  assert.equal(c.earnings[p], 5707304479);
@@ -17,8 +17,7 @@ test('ASML Q3 uses complete official US GAAP values and actual period end', () =
  assert.equal(c.reportDates[p], '2026-10-14');
  assert.ok(Math.abs(c.grossMargin[p]-6699.8/11662*100)<1e-10);
  for(const key of ['revenue','earnings','operatingIncome'])for(const period of ['2025Q4','2026Q1','2026Q2',p])assert.ok(Number.isFinite(c[key][period]));
- const start=script.indexOf('const COMPANY_OFFICIAL_QUARTERLY_OVERRIDES ='),end=script.indexOf('\nconst ',start+1);
- const official=vm.runInNewContext(script.slice(start,end)+'\nCOMPANY_OFFICIAL_QUARTERLY_OVERRIDES;');
+ const { COMPANY_OFFICIAL_QUARTERLY_OVERRIDES: official } = await import("../scripts/official-statements.mjs");
  assert.equal(official.asml[p].revenue,c.revenue[p]);
 });
 

@@ -5,17 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title data-i18n="pageTitle">美股科技与头部市值公司财务数据可视化</title>
     <meta name="color-scheme" content="dark light" />
-    <link rel="stylesheet" href="style.css?v=20261213-faster-startup" />
+    <link rel="stylesheet" href="style.css?v=bc8c5d244e949d9f" />
     <script defer src="assets/vendor/chartjs-4.4.1/chart.umd.js"></script>
-    <script defer src="data.js?v=0a0f3cf51543edd2"></script>
-    <script defer id="priceSource" src="price-start.js?v=bd009cdbdf3f1099" data-src="price-data.js?v=448038fe7b97ecd0"></script>
-    <script defer src="price-comparison.js?v=20261213-faster-startup"></script>
-    <script defer src="company-selection.js?v=20261101-single-row-cash-history"></script>
-    <script defer src="series-colors.js?v=20260830-hybrid-comparison-palette"></script>
-    <script defer src="logo-layout.js?v=20260629-visible-area"></script>
-    <script defer src="financial-metrics.js?v=20261102-verified-history-adaptive-axis"></script>
-    <script defer src="script.js?v=20261213-faster-startup"></script>
-    <script defer src="./mobile-ui.js?v=20261101-company-sum"></script>
+    <script defer src="data.js?v=f27fdb9e17885caf"></script>
+    <script defer id="priceSource" src="price-start.js?v=e52aa895f1c71ff4" data-src="price-data.js?v=448038fe7b97ecd0"></script>
+    <script defer src="price-comparison.js?v=053b3019beac5733"></script>
+    <script defer src="company-selection.js?v=8d4a9567673c4ad1"></script>
+    <script defer src="series-colors.js?v=00109a9060d578f8"></script>
+    <script defer src="logo-layout.js?v=ba4bd30418c8b350"></script>
+    <script defer src="financial-metrics.js?v=0abea3d5b37183f8"></script>
+    <script defer src="company-registry.js?v=4aa7eae1a061e5a1"></script>
+    <script defer src="price-integrity.js?v=e0d660a5340bc0a4"></script>
+    <script defer src="dashboard-state.js?v=96e41f70914a21d9"></script>
+    <script defer src="dashboard-readings.js?v=9f97959f71efbc6b"></script>
+    <script defer src="script.js?v=d6b509e2d7df0e0d"></script>
+    <script defer src="./mobile-ui.js?v=a15cc7c4d56f48e1"></script>
   </head>
   <body data-theme="deep">
     <main class="layout">
@@ -65,7 +69,7 @@
             <details class="source-details">
               <summary data-i18n="sourceSummary">查看数据口径与来源</summary>
               <p class="source-note" data-i18n="sourceNote">
-                数据来源：SEC CompanyFacts、CompaniesMarketCap、StockAnalysis、Macrotrends。营业利润自公司上市后（不早于 2005Q1）逐季覆盖；较早季度由已发布的单季值与相邻 TTM 值反推。营收、营业利润与净利润统一为美元；毛利率按毛利润/营收计算；市盈率为报告期估值指标；ROE 按净利润/净资产计算。经营现金流、CapEx 与自由现金流统一为美元单季值；CapEx 以正数表示现金支出，自由现金流＝经营现金流－CapEx。年度与滚动年化需四个完整季度；未披露数据为空。支持季度、年度与滚动年化浏览。
+                数据来源：SEC CompanyFacts、CompaniesMarketCap、StockAnalysis、Macrotrends。营业利润自公司上市后（不早于 2005Q1）逐季覆盖；较早季度由已发布的单季值与相邻 TTM 值反推。营收、营业利润与净利润统一为美元；毛利率按毛利润/营收计算；市盈率为报告期估值指标；ROE 按净利润/净资产计算。经营现金流、CapEx 与自由现金流统一为美元单季值；CapEx 以正数表示现金支出，自由现金流＝经营现金流－CapEx。年度按自然季度归组，流量需要四季完整。年度 ROE 和 P/E 取 Q4，滚动取四季算术平均。支持季度、年度与滚动年化浏览。
               </p>
             </details>
 
@@ -227,8 +231,10 @@
               >增速</button>
             </div>
           </div>
+          <p id="chartNote" class="chart-note"></p>
           <div class="chart-wrap">
-            <canvas id="financeChart" aria-label="美股头部市值公司财务指标对比图" data-i18n-aria-label="chartAria"></canvas>
+            <span id="chartReading" class="sr-only" aria-live="polite"></span>
+            <canvas id="financeChart" tabindex="0" aria-describedby="chartHelp chartNote" aria-label="美股头部市值公司财务指标对比图" data-i18n-aria-label="chartAria"></canvas>
           </div>
           <div class="range-panel" aria-label="时间区间滑块" data-i18n-aria-label="timeRangeSlider">
             <div class="range-head">
@@ -244,7 +250,21 @@
               </div>
             </div>
           </div>
-          <p id="statusText" class="status-text" data-i18n="loading">正在加载数据...</p>
+          <button id="retryData" type="button" hidden>重新加载 / Reload</button>
+          <p id="statusText" role="status" aria-live="polite" class="status-text" data-i18n="loading">正在加载数据...</p>
+          <div class="reading-tools">
+            <details id="readingDetails">
+              <summary id="readingSummary">查看逐期数据及口径</summary>
+              <p id="chartHelp"></p>
+              <div id="readingTable" class="reading-table" tabindex="0"></div>
+            </details>
+            <label class="export-size"><span id="exportLabel">导出尺寸</span>
+              <select id="exportQuality">
+                <option value="standard">常规</option>
+                <option value="hd">高清</option>
+              </select>
+            </label>
+          </div>
         </div>
       </section>
     </main>

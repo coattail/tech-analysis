@@ -9,6 +9,7 @@ const {
   extendVisibleLabelsThroughLatestPrice,
   shouldExtendPriceComparisonLabels,
   buildFinancialPeriodEndSeries,
+  financialPointMetadata,
   buildProjectedPriceSeries,
   extendRangeEndThroughLatestPrice,
   getPriceOverlayDatasetOrder,
@@ -229,43 +230,36 @@ test("projects daily adjusted-close data into uniform period slots", () => {
   ]);
 });
 
-test("falls back to period-end dates when report dates are unavailable", () => {
-  assert.deepEqual(
-    buildFinancialPeriodEndSeries({
-      values: [10_000_000_000, null, 12_000_000_000],
-      visibleLabels: ["2025Q4", "2026Q1", "2026Q2"],
-      frequency: "quarterly",
-    }).map((point) => ({
-      x: point.x,
-      y: point.y,
-      periodLabel: point.periodLabel,
-      reportDate: point.reportDate,
-      periodEndDate: point.periodEndDate,
-    })),
-    [
-      {
-        x: 0,
-        y: 10_000_000_000,
-        periodLabel: "2025Q4",
-        reportDate: "2025-12-31",
-        periodEndDate: "2025-12-31",
-      },
-      {
-        x: 1,
-        y: null,
-        periodLabel: "2026Q1",
-        reportDate: "2026-03-31",
-        periodEndDate: "2026-03-31",
-      },
-      {
-        x: 2,
-        y: 12_000_000_000,
-        periodLabel: "2026Q2",
-        reportDate: "2026-06-30",
-        periodEndDate: "2026-06-30",
-      },
-    ],
-  );
+test("never fabricates reporting or period dates for a price-only or undated slot", () => {
+  const slots = buildFinancialPeriodEndSeries({
+    values: [10_000_000_000, null], visibleLabels: ["2025Q4", "2026Q1"], frequency: "quarterly",
+    reportDates: { "2024Q4": "2025-01-30" }, periodEndDates: { "2024Q4": "2024-12-28" },
+  });
+  assert.deepEqual(slots.map(p => [p.x, p.y, p.reportDate, p.periodEndDate]), [
+    [0, 10_000_000_000, null, null], [1, null, null, null],
+  ]);
+});
+
+test("suppresses a future, invalid or pre-period-end filing and keeps documented filings", () => {
+  const input = { label: "2025Q4", frequency: "quarterly", asOf: "2026-02-10",
+    periodEndDates: { "2025Q4": "2025-12-31" } };
+  for (const date of ["2025-12-03", "2026-02-11", "2026-01-32", null]) {
+    assert.equal(financialPointMetadata({ ...input, reportDates: { "2025Q4": date } }).reportDate, null);
+  }
+  const reportDates = { "2025Q4": "2026-01-30" };
+  assert.equal(financialPointMetadata({ ...input, reportDates }).reportDate, "2026-01-30");
+  const pe = financialPointMetadata({ ...input, reportDates, metric: "pe" });
+  assert.equal(pe.reportDate, null);
+  assert.equal(pe.observationDate, null);
+});
+
+test("Micron calendar-quarter aggregation has its own reporting window, not a December 31 filing", () => {
+  const { periodEndDates, reportDates } = loadFinancialSourceData().companies.micron;
+  const annual = financialPointMetadata({ periodEndDates, reportDates, label: "2026", frequency: "annual",
+    asOf: "2026-12-30", metric: "revenue" });
+  assert.equal(annual.periodStartDate, "2025-11-28");
+  assert.equal(annual.periodEndDate, "2026-12-03");
+  assert.equal(annual.reportDate, null);
 });
 
 test("keeps report dates as metadata while centering bars in quarter slots", () => {
@@ -315,7 +309,7 @@ test("keeps reported fiscal period ends as metadata in uniform quarter slots", (
   });
 
   assert.equal(result[0].periodEndDate, "2026-01-25");
-  assert.equal(result[0].reportDate, "2026-01-25");
+  assert.equal(result[0].reportDate, null);
   assert.equal(result[0].y, 68_127_000_000);
   assert.equal(result[0].x, 0);
 });
@@ -335,8 +329,8 @@ test("uses available reported period ends while bars stay in uniform slots", () 
     reportDate: point.reportDate,
     periodEndDate: point.periodEndDate,
   })), [
-    { x: 0, reportDate: "2025-12-31", periodEndDate: "2025-12-31" },
-    { x: 1, reportDate: "2026-01-25", periodEndDate: "2026-01-25" },
+    { x: 0, reportDate: null, periodEndDate: null },
+    { x: 1, reportDate: null, periodEndDate: "2026-01-25" },
   ]);
 });
 
@@ -357,9 +351,9 @@ test("does not let price-only extension periods move financial bars off quarter 
     reportDate: point.reportDate,
     periodEndDate: point.periodEndDate,
   })), [
-    { x: 0, y: 57_006_000_000, reportDate: "2025-10-26", periodEndDate: "2025-10-26" },
-    { x: 1, y: 68_127_000_000, reportDate: "2026-01-25", periodEndDate: "2026-01-25" },
-    { x: 2, y: null, reportDate: "2026-06-30", periodEndDate: "2026-06-30" },
+    { x: 0, y: 57_006_000_000, reportDate: null, periodEndDate: "2025-10-26" },
+    { x: 1, y: 68_127_000_000, reportDate: null, periodEndDate: "2026-01-25" },
+    { x: 2, y: null, reportDate: null, periodEndDate: null },
   ]);
 });
 
@@ -404,7 +398,7 @@ test("stores Nvidia fiscal period ends for every available quarter", () => {
   const availablePeriods = data.periods.filter((period) => nvidia.revenue[period] != null);
 
   assert.equal(availablePeriods.filter((period) => !nvidia.periodEndDates[period]).length, 0);
-  assert.equal(nvidia.periodEndDates["2005Q1"], "2005-04-30");
+  assert.equal(nvidia.periodEndDates["2005Q1"], "2005-01-30");
   assert.equal(nvidia.periodEndDates["2025Q4"], "2025-10-26");
   assert.equal(nvidia.periodEndDates["2026Q1"], "2026-01-25");
   assert.equal(nvidia.periodEndDates["2026Q2"], "2026-04-26");
@@ -923,7 +917,7 @@ test("Nebius datasets start at 2024Q2 and never expose pre-spinoff history", () 
 
 test("company generation rebuilds the chart after applying pending selection", () => {
   const script = fs.readFileSync(path.join(__dirname, "../script.js"), "utf8");
-  const generateBody = script.match(/function generateSelectedCompanies\(\) \{([\s\S]*?)\nfunction /)?.[1] ?? "";
+  const generateBody = script.match(/function generateSelectedCompanies\([^)]*\) \{([\s\S]*?)\nfunction /)?.[1] ?? "";
 
   assert.match(generateBody, /state\.visibleCompanies = applyPendingCompanies\(state\.pendingCompanies\);/);
   assert.match(generateBody, /rebuildChartForCurrentView\(\);/);
@@ -1036,7 +1030,7 @@ test("price comparison keeps the expanded single-company plot width when toggled
 
   assert.match(script, /const SINGLE_COMPANY_CHART_RIGHT_PADDING = 12;/);
   assert.match(script, /const MULTI_COMPANY_CHART_RIGHT_PADDING = 52;/);
-  assert.match(script, /const COMPACT_MULTI_COMPANY_RIGHT_PADDING = 22;/);
+  assert.match(script, /const COMPACT_MULTI_COMPANY_RIGHT_PADDING = 42;/);
   assert.match(paddingBody, /right:\s*compact \? COMPACT_SINGLE_COMPANY_RIGHT_PADDING : SINGLE_COMPANY_CHART_RIGHT_PADDING/);
   assert.match(paddingBody, /right:\s*compact \? COMPACT_MULTI_COMPANY_RIGHT_PADDING : MULTI_COMPANY_CHART_RIGHT_PADDING/);
   assert.doesNotMatch(paddingBody, /hasPriceOverlay/);
@@ -1060,9 +1054,6 @@ test("focused-company financial bars keep uniform quarter slots with price compa
   assert.match(script, /const shouldUseFinancialQuarterSlotPoints = useBarForFocusedCompanies;/);
   assert.doesNotMatch(script, /const shouldUseDateXAxis = usesDateXAxis\(\);/);
   assert.doesNotMatch(script, /useDateXAxis/);
-  assert.match(script, /const shouldReservePriceComparisonRange = canEnablePriceComparisonForCurrentView\(\);/);
-  assert.match(script, /const visibleLabels = shouldReservePriceComparisonRange/);
-  assert.doesNotMatch(script, /const visibleLabels = state\.priceComparisonEnabled/);
   assert.match(script, /function usesDateXAxis\(_effectiveChartMode = getEffectiveChartMode\(\)\) \{\s*return false;/);
 });
 
@@ -1083,8 +1074,6 @@ test("bar chart tooltips choose nearby anchors without covering the active bar",
   assert.match(script, /function distanceToLineSegment/);
   assert.match(script, /if \(segmentDistance > hitTolerance/);
   assert.doesNotMatch(script, /const fallbackMode = Chart\.Interaction\.modes\.index/);
-  assert.match(script, /return \[\];\s*\n  \};/);
-  assert.match(script, /mode:\s*usesDateXAxis\(effectiveChartMode\) \? "nearest" : "barPriority"/);
   assert.match(script, /Chart\.Tooltip\.positioners\.barAbove/);
   assert.match(script, /const barActiveItem =/);
   assert.match(script, /Chart\.Tooltip\.positioners\.nearest\.call\(this, activeItems, eventPosition\)/);
@@ -1112,32 +1101,12 @@ test("bar chart tooltips choose nearby anchors without covering the active bar",
   assert.match(script, /position:\s*"barAbove"/);
 });
 
-test("bar tooltips distinguish fiscal period ends from filing dates", () => {
-  const script = fs.readFileSync(path.join(__dirname, "../script.js"), "utf8");
-  const titleBody = script.match(/title\(context\) \{([\s\S]*?)\n              const prefix =/)?.[1] ?? "";
-
-  assert.match(titleBody, /const reportDateContext =/);
-  assert.match(titleBody, /const periodEndDate =/);
-  assert.match(titleBody, /PERIOD END/);
-  assert.match(titleBody, /FILED/);
-  assert.match(titleBody, /const priceContext =/);
-  assert.ok(titleBody.indexOf("const periodEndDate =") < titleBody.indexOf("const priceContext ="));
-});
-
 test("keys SEC quarterly facts by their period end, including FY-tagged first quarters", () => {
   const updater = fs.readFileSync(path.join(__dirname, "../scripts/auto-refresh-data.mjs"), "utf8");
 
   assert.match(updater, /if \(fact\.daySpan >= 45 && fact\.daySpan <= 120\) return "direct";/);
   assert.match(updater, /const quarter = calendarQuarterFromDate\(fact\.endDate\);/);
   assert.match(updater, /betterSecFact\(derivedFact, current\)/);
-});
-
-test("single-company bars pin thickness when price overlay is dense", () => {
-  const script = fs.readFileSync(path.join(__dirname, "../script.js"), "utf8");
-
-  assert.match(script, /function computeSingleCompanyBarThickness/);
-  assert.match(script, /computeSingleCompanyBarThickness\(rangeLabels\.length\)/);
-  assert.match(script, /currentDataset\.barThickness = nextDataset\.barThickness;/);
 });
 
 test("single-company bars stay centered while two/three-company bars are grouped", () => {

@@ -25,15 +25,12 @@ test('TSMC Q3 uses official quarterly USD income and closing-rate parent equity'
   }
 });
 
-test('latest TSMC quarter has all four source quarters for TTM and retained official refresh values', () => {
+test('latest TSMC quarter has all four source quarters for TTM and retained official refresh values', async () => {
   const periods = ['2025Q4', '2026Q1', '2026Q2', '2026Q3'];
   for (const metric of ['revenue', 'earnings', 'operatingIncome', 'grossMargin']) {
     for (const period of periods) assert.ok(Number.isFinite(c[metric][period]));
   }
-  const updater = fs.readFileSync(path.join(root, 'scripts/auto-refresh-data.mjs'), 'utf8');
-  const start = updater.indexOf('const COMPANY_OFFICIAL_QUARTERLY_OVERRIDES =');
-  const end = updater.indexOf('\nconst ', start + 1);
-  const official = vm.runInNewContext(updater.slice(start, end) + '\nCOMPANY_OFFICIAL_QUARTERLY_OVERRIDES;');
+  const { COMPANY_OFFICIAL_QUARTERLY_OVERRIDES: official } = await import("../scripts/official-statements.mjs");
   for (const metric of ['revenue', 'earnings', 'operatingIncome', 'grossMargin', 'netAssets']) {
     assert.equal(official.tsmc[p][metric], c[metric][p]);
   }

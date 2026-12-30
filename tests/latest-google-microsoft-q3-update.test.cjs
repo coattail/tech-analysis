@@ -37,11 +37,8 @@ for (const [id, v] of Object.entries(expected)) {
     }
   });
 }
-test('scheduled refresh can restore both quarters without the other repository', () => {
-  const source = fs.readFileSync(path.join(root, 'scripts/auto-refresh-data.mjs'), 'utf8');
-  const start = source.indexOf('const COMPANY_OFFICIAL_QUARTERLY_OVERRIDES =');
-  const end = source.indexOf('\nconst ', start + 1);
-  const overrides = vm.runInNewContext(source.slice(start, end) + '\nCOMPANY_OFFICIAL_QUARTERLY_OVERRIDES;');
+test('scheduled refresh can restore both quarters without the other repository', async () => {
+  const { COMPANY_OFFICIAL_QUARTERLY_OVERRIDES: overrides } = await import("../scripts/official-statements.mjs");
   for (const id of Object.keys(expected)) {
     const c = data.companies[id], official = overrides[id][p];
     for (const metric of ['revenue', 'earnings', 'operatingIncome', 'grossMargin', 'netAssets']) assert.equal(official[metric], c[metric][p]);

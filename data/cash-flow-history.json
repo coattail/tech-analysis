@@ -52435,54 +52435,60 @@
         },
         "2008Q1": {
           "operatingCashFlow": {
-            "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000093410.json",
+            "source": "https://www.sec.gov/Archives/edgar/data/93410/000089161809000166/f52062e10vq.htm",
             "periodEnd": "2008-03-31",
             "method": "reported-quarter",
-            "concept": "NetCashProvidedByUsedInOperatingActivities",
-            "startDate": "2008-01-01",
-            "filed": "2009-05-07",
-            "accession": "0000891618-09-000166",
-            "nativeCurrency": "USD",
-            "nativeValue": 8107000000,
-            "basis": "reported-cash-flow"
+            "basis": "Net Cash Provided by Operating Activities",
+            "reconciliation": {
+              "cumulative": 8107000000,
+              "previousCumulative": 0
+            },
+            "supportingSources": [
+              "https://www.sec.gov/Archives/edgar/data/93410/000089161809000166/f52062e10vq.htm"
+            ]
           },
           "capex": {
-            "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000093410.json",
+            "source": "https://www.sec.gov/Archives/edgar/data/93410/000089161809000166/f52062e10vq.htm",
             "periodEnd": "2008-03-31",
             "method": "reported-quarter",
-            "concept": "PaymentsToAcquireProductiveAssets",
-            "startDate": "2008-01-01",
-            "filed": "2009-05-07",
-            "accession": "0000891618-09-000166",
-            "nativeCurrency": "USD",
-            "nativeValue": -4452000000,
-            "basis": "reported-cash-flow"
+            "basis": "Capital expenditures, Note 3, positive cash spending",
+            "reconciliation": {
+              "cumulative": 4452000000,
+              "previousCumulative": 0
+            },
+            "supportingSources": [
+              "https://www.sec.gov/Archives/edgar/data/93410/000089161809000166/f52062e10vq.htm"
+            ]
           }
         },
         "2008Q2": {
           "operatingCashFlow": {
-            "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000093410.json",
+            "source": "https://www.sec.gov/Archives/edgar/data/93410/000095012309030860/f53053e10vq.htm",
             "periodEnd": "2008-06-30",
-            "method": "cumulative-difference",
-            "concept": "NetCashProvidedByUsedInOperatingActivities",
-            "startDate": "2008-04-01",
-            "filed": "2009-08-06",
-            "accession": "0000950123-09-030860",
-            "nativeCurrency": "USD",
-            "nativeValue": 7204000000,
-            "basis": "reported-cash-flow"
+            "method": "official-YTD-difference",
+            "basis": "Net Cash Provided by Operating Activities",
+            "reconciliation": {
+              "cumulative": 15311000000,
+              "previousCumulative": 8107000000
+            },
+            "supportingSources": [
+              "https://www.sec.gov/Archives/edgar/data/93410/000089161809000166/f52062e10vq.htm",
+              "https://www.sec.gov/Archives/edgar/data/93410/000095012309030860/f53053e10vq.htm"
+            ]
           },
           "capex": {
-            "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000093410.json",
+            "source": "https://www.sec.gov/Archives/edgar/data/93410/000095012309030860/f53053e10vq.htm",
             "periodEnd": "2008-06-30",
-            "method": "cumulative-difference",
-            "concept": "PaymentsToAcquireProductiveAssets",
-            "startDate": "2008-04-01",
-            "filed": "2009-08-06",
-            "accession": "0000950123-09-030860",
-            "nativeCurrency": "USD",
-            "nativeValue": 13423000000,
-            "basis": "reported-cash-flow"
+            "method": "official-YTD-difference",
+            "basis": "Capital expenditures, positive cash spending",
+            "reconciliation": {
+              "cumulative": 8971000000,
+              "previousCumulative": 4452000000
+            },
+            "supportingSources": [
+              "https://www.sec.gov/Archives/edgar/data/93410/000089161809000166/f52062e10vq.htm",
+              "https://www.sec.gov/Archives/edgar/data/93410/000095012309030860/f53053e10vq.htm"
+            ]
           }
         },
         "2008Q3": {
@@ -57697,16 +57703,18 @@
         },
         "2012Q3": {
           "capex": {
-            "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001551152.json",
+            "source": "https://www.sec.gov/Archives/edgar/data/1551152/000110465913083686/a13-19815_110q.htm",
             "periodEnd": "2012-09-30",
-            "method": "cumulative-difference",
-            "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
-            "startDate": "2012-07-01",
-            "filed": "2013-11-12",
-            "accession": "0001104659-13-083686",
-            "nativeCurrency": "USD",
-            "nativeValue": -18000000,
-            "basis": "reported-cash-flow"
+            "method": "withheld-inconsistent-cumulative-amounts",
+            "basis": "Gross acquisitions of property and equipment, standalone amount unverified",
+            "reconciliation": {
+              "cumulative": 238000000,
+              "previousCumulative": 256000000
+            },
+            "supportingSources": [
+              "https://www.sec.gov/Archives/edgar/data/1551152/000110465913062262/a13-13986_110q.htm",
+              "https://www.sec.gov/Archives/edgar/data/1551152/000110465913083686/a13-19815_110q.htm"
+            ]
           },
           "operatingCashFlow": {
             "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001551152.json",
@@ -58756,12 +58764,12 @@
           "last": "2026Q3"
         },
         "capex": {
-          "count": 63,
+          "count": 62,
           "first": "2011Q1",
           "last": "2026Q3"
         },
         "freeCashFlow": {
-          "count": 63,
+          "count": 62,
           "first": "2011Q1",
           "last": "2026Q3"
         }

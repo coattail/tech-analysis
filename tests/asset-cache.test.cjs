@@ -3,70 +3,14 @@ const fs = require("node:fs");
 const path = require("node:path");
 const assert = require("node:assert/strict");
 
-test("cache-busts the stylesheet after switching to local fonts", () => {
+test("all generated data and local code references use content hashes", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
-
-  assert.match(html, /style\.css\?v=20261213-faster-startup/);
-});
-
-test("cache-busts the latest-any-company range behavior", () => {
-  const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
-  const expectedVersion = "20261101-single-row-cash-history";
-
-  for (const asset of ["company-selection.js"]) {
-    assert.match(
-      html,
-      new RegExp(`${asset.replace(".", "\\.")}\\?v=${expectedVersion}`),
-      `${asset} should use the latest cache-busting version`,
-    );
-  }
-
-  assert.doesNotMatch(html, /v=20260519-generate-applies/);
-  assert.doesNotMatch(html, /v=20260519-nvidia-default/);
-  assert.doesNotMatch(html, /v=20260519-switch-refresh/);
-  assert.doesNotMatch(html, /v=20260519-rebuild-chart/);
-  assert.doesNotMatch(html, /v=20260521-tooltip-metric-scope/);
-  assert.doesNotMatch(html, /v=20260604-bar-spacing/);
-  assert.doesNotMatch(html, /v=20260604-date-axis"/);
-  assert.doesNotMatch(html, /v=20260604-date-axis-center/);
-  assert.doesNotMatch(html, /v=20260604-report-date-axis"/);
-  assert.doesNotMatch(html, /v=20260604-report-date-axis-tight-padding/);
-  assert.doesNotMatch(html, /v=20260604-near-bar-tooltips/);
-  assert.doesNotMatch(html, /v=20260604-uniform-quarter-bars/);
-  assert.doesNotMatch(html, /v=20260604-tooltip-caret-target/);
-  assert.doesNotMatch(html, /v=20260604-bar-priority-tooltip/);
-  assert.doesNotMatch(html, /v=20260605-tooltip-smart-bar-anchor/);
-});
-
-test("cache-busts generated datasets including the startup history", () => {
-  const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
-
-  for (const asset of ["data.js", "price-data.js", "price-start.js"]) {
-    const expectedVersion = require("node:crypto").createHash("sha256")
-      .update(fs.readFileSync(path.join(__dirname, "..", asset))).digest("hex").slice(0, 16);
-    assert.match(
-      html,
-      new RegExp(`${asset.replace(".", "\\.")}\\?v=${expectedVersion}`),
-      `${asset} should use its content hash`,
-    );
-  }
-});
-
-test("cache-busts chart scripts after their latest behavior changes", () => {
-  const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
-
-  for (const [asset, expectedVersion] of [
-    ["price-comparison.js", "20261213-faster-startup"],
-    ["logo-layout.js", "20260629-visible-area"],
-    ["financial-metrics.js", "20261102-verified-history-adaptive-axis"],
-    ["series-colors.js", "20260830-hybrid-comparison-palette"],
-    ["script.js", "20261213-faster-startup"],
-  ]) {
-    assert.match(
-      html,
-      new RegExp(`${asset.replace(".", "\\.")}\\?v=${expectedVersion}`),
-      `${asset} should use the latest chart cache version`,
-    );
+  const assets = [...html.matchAll(/(?:href|src)="(?:\.\/)?([a-z-]+\.(?:css|js))\?v=([^"]+)"/g)];
+  assert.ok(assets.length >= 13);
+  for (const [, file, version] of assets) {
+    const hash = require("node:crypto").createHash("sha256")
+      .update(fs.readFileSync(path.join(__dirname, "..", file))).digest("hex").slice(0, 16);
+    assert.equal(version, hash, file);
   }
 });
 

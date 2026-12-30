@@ -27,3 +27,17 @@
     button.scrollIntoView({ block: "start" });
   }));
 })();
+
+// This separate entry point still runs when a required chart module failed to load.
+(() => {
+  const status = document.getElementById("statusText");
+  const retry = document.getElementById("retryData");
+  if (!status || !retry) return;
+  retry.onclick = () => location.reload();
+  if (!status.dataset.initialized) {
+    status.textContent = document.documentElement.lang.startsWith("en") ?
+      "Dashboard failed to start. Check your connection and reload." : "图表组件加载失败，请检查网络后重新加载。";
+    status.classList.add("is-error");
+    retry.hidden = false;
+  }
+})();

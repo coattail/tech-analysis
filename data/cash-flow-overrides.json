@@ -1192,6 +1192,57 @@
         "bases": {
           "capex": "issuer-reported-cash-capital-expenditures"
         }
+      },
+      {
+        "period": "2008Q1",
+        "dateKey": "2008-03-31",
+        "operatingCashFlow": 8107000000,
+        "capex": 4452000000,
+        "source": "https://www.sec.gov/Archives/edgar/data/93410/000089161809000166/f52062e10vq.htm",
+        "method": "reported-quarter",
+        "bases": {
+          "operatingCashFlow": "Net Cash Provided by Operating Activities",
+          "capex": "Capital expenditures, Note 3, positive cash spending"
+        },
+        "reconciliation": {
+          "operatingCashFlow": {
+            "cumulative": 8107000000,
+            "previousCumulative": 0
+          },
+          "capex": {
+            "cumulative": 4452000000,
+            "previousCumulative": 0
+          }
+        },
+        "supportingSources": [
+          "https://www.sec.gov/Archives/edgar/data/93410/000089161809000166/f52062e10vq.htm"
+        ]
+      },
+      {
+        "period": "2008Q2",
+        "dateKey": "2008-06-30",
+        "operatingCashFlow": 7204000000,
+        "capex": 4519000000,
+        "source": "https://www.sec.gov/Archives/edgar/data/93410/000095012309030860/f53053e10vq.htm",
+        "method": "official-YTD-difference",
+        "bases": {
+          "operatingCashFlow": "Net Cash Provided by Operating Activities",
+          "capex": "Capital expenditures, positive cash spending"
+        },
+        "reconciliation": {
+          "operatingCashFlow": {
+            "cumulative": 15311000000,
+            "previousCumulative": 8107000000
+          },
+          "capex": {
+            "cumulative": 8971000000,
+            "previousCumulative": 4452000000
+          }
+        },
+        "supportingSources": [
+          "https://www.sec.gov/Archives/edgar/data/93410/000089161809000166/f52062e10vq.htm",
+          "https://www.sec.gov/Archives/edgar/data/93410/000095012309030860/f53053e10vq.htm"
+        ]
       }
     ],
     "adobe": [
@@ -2510,6 +2561,26 @@
         "exclude": true,
         "source": "https://irisenergy.gcs-web.com/news-releases/news-release-details/iris-energy-reports-second-quarter-fy23-results",
         "basis": "Only six-month cash flows disclosed; identical provider quarter values divide the half-year by two and are excluded."
+      }
+    ],
+    "abbvie": [
+      {
+        "period": "2012Q3",
+        "dateKey": "2012-09-30",
+        "quarantineCapex": true,
+        "source": "https://www.sec.gov/Archives/edgar/data/1551152/000110465913083686/a13-19815_110q.htm",
+        "method": "withheld-inconsistent-cumulative-amounts",
+        "basis": "Gross acquisitions of property and equipment, standalone amount unverified",
+        "reconciliation": {
+          "capex": {
+            "cumulative": 238000000,
+            "previousCumulative": 256000000
+          }
+        },
+        "supportingSources": [
+          "https://www.sec.gov/Archives/edgar/data/1551152/000110465913062262/a13-13986_110q.htm",
+          "https://www.sec.gov/Archives/edgar/data/1551152/000110465913083686/a13-19815_110q.htm"
+        ]
       }
     ]
   }

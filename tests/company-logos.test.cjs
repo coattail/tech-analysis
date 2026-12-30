@@ -5,21 +5,20 @@ const assert = require("node:assert/strict");
 
 function getCompanyEntries() {
   const script = fs.readFileSync(path.join(__dirname, "..", "script.js"), "utf8");
-  const companiesBlock = script.match(/const COMPANIES = \[([\s\S]*?)\];/)?.[1] ?? "";
-  return [...companiesBlock.matchAll(/\{ id: "([^"]+)", name: "([^"]+)", ticker: "([^"]+)", color: "([^"]+)"([^}]*)\}/g)]
+  const companiesBlock = script.match(/const COMPANY_STYLES = \[([\s\S]*?)\];/)?.[1] ?? "";
+  return [...companiesBlock.matchAll(/\{ id: "([^"]+)", color: "([^"]+)"([^}]*)\}/g)]
     .map((match) => ({
       id: match[1],
-      name: match[2],
-      ticker: match[3],
-      extra: match[5],
-      logoPath: match[5].match(/logoPath: "([^"]+)"/)?.[1] ?? null,
-      optionLogoPath: match[5].match(/optionLogoPath: "([^"]+)"/)?.[1] ?? null,
-      optionLogoColor: match[5].match(/optionLogoColor: "([^"]+)"/)?.[1] ?? null,
-      optionLogoFit: match[5].match(/optionLogoFit: "([^"]+)"/)?.[1] ?? null,
-      logoColor: match[5].match(/logoColor: "([^"]+)"/)?.[1] ?? null,
-      logoIsMask: /\blogoIsMask: true/.test(match[5]),
-      optionLogoIsMask: /\boptionLogoIsMask: true/.test(match[5]),
-      preserveOptionLogoColors: /preserveOptionLogoColors: true/.test(match[5]),
+      ...require("../company-registry.js").COMPANY_SOURCES.find(c => c.id === match[1]),
+      extra: match[3],
+      logoPath: match[3].match(/logoPath: "([^"]+)"/)?.[1] ?? null,
+      optionLogoPath: match[3].match(/optionLogoPath: "([^"]+)"/)?.[1] ?? null,
+      optionLogoColor: match[3].match(/optionLogoColor: "([^"]+)"/)?.[1] ?? null,
+      optionLogoFit: match[3].match(/optionLogoFit: "([^"]+)"/)?.[1] ?? null,
+      logoColor: match[3].match(/logoColor: "([^"]+)"/)?.[1] ?? null,
+      logoIsMask: /\blogoIsMask: true/.test(match[3]),
+      optionLogoIsMask: /\boptionLogoIsMask: true/.test(match[3]),
+      preserveOptionLogoColors: /preserveOptionLogoColors: true/.test(match[3]),
     }));
 }
 

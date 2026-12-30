@@ -75,7 +75,7 @@ test("an entirely pending close retains verified prices only during the publicat
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
   const scripts = path.join(directory, "scripts");
   fs.mkdirSync(scripts);
-  for (const file of ["price-refresh-helpers.cjs", "stockanalysis-price-helpers.cjs", "scripts/auto-refresh-price-data.mjs"]) {
+  for (const file of ["company-registry.js", "scripts/refresh-validation.mjs", "price-refresh-helpers.cjs", "stockanalysis-price-helpers.cjs", "scripts/auto-refresh-price-data.mjs"]) {
     fs.copyFileSync(path.join(__dirname, "..", file), path.join(directory, file));
   }
   const mock = path.join(directory, "nasdaq.cjs");

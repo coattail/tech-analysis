@@ -89,15 +89,21 @@ test("all-company watch runs in every month and exposes failed operations", () =
   const action = fs.readFileSync('.github/actions/sync-earnings/action.yml', 'utf8');
   assert.match(workflow, /4 \* \* \* \*/);
   assert.match(workflow, /uses: \.\/\.github\/actions\/sync-earnings/);
-  assert.match(workflow, /test "\$EARNINGS" = success/);
-  assert.match(workflow, /if: github.ref == 'refs\/heads\/main'/);
-  assert.match(workflow, /publish_earnings_data.py --workflow earnings-watch.yml --deploy-workflow pages.yml/);
+  const gate = fs.readFileSync('.github/workflows/publish-data.yml','utf8');
+  for (const parent of [daily, workflow]) {
+    assert.match(parent, /permissions:\s+contents: read/);
+    assert.match(parent, /persist-credentials: false/);
+    assert.match(parent, /uses: \.\/\.github\/workflows\/publish-data\.yml/);
+    assert.doesNotMatch(parent, /git push|publish_earnings_data/);
+  }
+  assert.match(action, /ref: [a-f0-9]{40}/);
+  assert.match(gate, /if: github.ref == 'refs\/heads\/main' && needs.validate.outputs.ready/);
+  assert.match(gate, /prepare-publication[\s\S]+actions\/regressions[\s\S]+artifact-ids:[\s\S]+git push origin HEAD:main/);
   assert.match(action, /test "\$COLLECT" = success/);
   assert.match(action, /python scripts\/resolve-earnings-releases.py/);
   assert.match(action, /test "\$RESOLVE" = success/);
   assert.match(action, /test "\$VERIFY" = success/);
   assert.match(daily, /if: steps.coverage_probe.outcome == 'failure'\s+id: earnings_recovery\s+continue-on-error: true\s+uses: \.\/\.github\/actions\/sync-earnings/);
-  assert.match(daily, /test "\$EARNINGS_RECOVERY" = success\s+node scripts\/earnings-watch.mjs --verify-coverage/);
 });
 
 test('financial refresh windows follow individual report dates, and manual selections remain possible',async()=>{

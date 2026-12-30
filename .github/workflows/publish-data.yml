@@ -1,0 +1,98 @@
+name: Validate and publish collected data
+on:
+  workflow_call:
+    inputs:
+      base:
+        type: string
+        required: true
+      results:
+        type: string
+        required: true
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      ready: ${{ steps.validated.outputs.artifact-id }}
+      incomplete: ${{ steps.merge.outputs.incomplete }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.base }}
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - uses: actions/download-artifact@v6
+        with:
+          name: candidate-${{ github.run_id }}
+          path: output/incoming
+      - name: Revalidate candidate against the clean base and restore rejected companies
+        id: merge
+        env:
+          RESULTS: ${{ inputs.results }}
+        run: |
+          mkdir -p output/incoming/output/refresh-reports
+          echo "$RESULTS" > output/incoming/output/refresh-reports/workflow.steps.json
+          node scripts/prepare-publication.mjs output/incoming
+          node scripts/version-pages-data.mjs .
+          if ! git diff --quiet -- data.js price-data.js data/; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: ./.github/actions/regressions
+        if: steps.merge.outputs.changed == 'true'
+      - uses: actions/upload-artifact@v7
+        if: steps.merge.outputs.changed == 'true'
+        id: validated
+        with:
+          name: validated-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 3
+          if-no-files-found: error
+          path: |
+            index.html
+            data.js
+            price-data.js
+            price-start.js
+            data/cash-flow-history.json
+            data/cash-flow-coverage.json
+
+  publish:
+    needs: validate
+    if: github.ref == 'refs/heads/main' && needs.validate.outputs.ready != ''
+    permissions:
+      contents: write
+      actions: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.base }}
+      - uses: actions/download-artifact@v6
+        with:
+          artifact-ids: ${{ needs.validate.outputs.ready }}
+          merge-multiple: true
+          path: output/verified
+      - name: Promote the six validated files without executing collected code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp output/verified/{data.js,price-data.js,price-start.js,index.html} .
+          cp output/verified/data/{cash-flow-history.json,cash-flow-coverage.json} data/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.js price-data.js price-start.js index.html data/cash-flow-history.json data/cash-flow-coverage.json
+          git commit -m "chore(data): publish verified dashboard snapshots"
+          git push origin HEAD:main
+          gh workflow run pages.yml --ref main
+
+  report:
+    needs: [validate, publish]
+    if: always() && needs.validate.outputs.incomplete == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo '::error::Some records were held. Inspect the validation summary and collection reports.'
+          exit 1

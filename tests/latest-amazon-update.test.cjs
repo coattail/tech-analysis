@@ -63,11 +63,8 @@ test("Amazon Q3 2026 enters the existing TTM flow aggregation", () => {
   assert.equal(company.operatingIncome["2025Q4"], 24_977_000_000);
 });
 
-test("scheduled refresh restores Amazon Q3 2026 from the official override", () => {
-  const script = fs.readFileSync(path.join(__dirname, "../scripts/auto-refresh-data.mjs"), "utf8");
-  const start = script.indexOf("const COMPANY_OFFICIAL_QUARTERLY_OVERRIDES =");
-  const end = script.indexOf("\nconst ", start + 1);
-  const overrides = vm.runInNewContext(script.slice(start, end) + "\nCOMPANY_OFFICIAL_QUARTERLY_OVERRIDES;");
+test("scheduled refresh restores Amazon Q3 2026 from the official override", async () => {
+  const { COMPANY_OFFICIAL_QUARTERLY_OVERRIDES: overrides } = await import("../scripts/official-statements.mjs");
   const official = overrides.amazon["2026Q3"];
   for (const metric of ["revenue", "earnings", "operatingIncome", "grossMargin", "netAssets"]) {
     assert.equal(official[metric], company[metric]["2026Q3"]);

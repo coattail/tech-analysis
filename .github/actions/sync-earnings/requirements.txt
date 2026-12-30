@@ -1,0 +1,10 @@
+# Pinned for Earnings-Image-Studio 46772933901d67364a2959b60bc88160a1d9eace, Python 3.11
+beautifulsoup4==4.14.3
+soupsieve==2.8.3
+typing_extensions==4.15.0
+pypdf==6.10.2
+requests==2.33.1
+certifi==2026.2.25
+charset-normalizer==3.4.6
+idna==3.11
+urllib3==2.6.3

@@ -165,91 +165,45 @@
     return `${year}-${month}-${day}`;
   }
 
-  function parseQuarterLabel(label) {
-    const match = /^(\d{4})Q([1-4])$/.exec(label);
-    if (!match) return null;
-    return {
-      year: Number(match[1]),
-      quarter: Number(match[2]),
-    };
+  function reportedDate(value, asOf) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || value > asOf) return null;
+    return formatUtcDateKey(dateToUtcMs(value)) === value ? value : null;
   }
 
-  function parseDateParts(dateKey) {
-    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateKey ?? "");
-    if (!match) return null;
-    return {
-      year: Number(match[1]),
-      month: Number(match[2]),
-      day: Number(match[3]),
-    };
-  }
+  // Calendar labels describe slots, not filing dates. Never synthesize a
+  // reported date from a nearby filing, a trading day or the calendar end.
+  function financialPointMetadata({
+    label, frequency, metric, reportDates, periodEndDates, observationDates,
+    asOf = new Date().toISOString().slice(0, 10),
+  }) {
+    const annual = frequency === "annual";
+    const endLabel = annual ? `${label}Q4` : label;
+    const period = { periodLabel: label, periodStartDate: null, periodEndDate: null, reportDate: null, observationDate: null };
+    if (!/^\d{4}Q[1-4]$/.test(endLabel)) return period;
+    if (metric === "pe") {
+      period.observationDate = reportedDate(observationDates?.[endLabel], asOf);
+      return period;
+    }
 
-  function daysInUtcMonth(year, month) {
-    return new Date(Date.UTC(year, month, 0)).getUTCDate();
-  }
+    const end = reportedDate(periodEndDates?.[endLabel], asOf);
+    if (!end) return period;
+    period.periodEndDate = end;
+    if (annual || frequency === "rollingAnnual") {
+      // The annual ROE is the Q4 value, not a four-quarter flow.
+      if (!(annual && metric === "roe")) {
+        const priorLabel = `${Number(endLabel.slice(0, 4)) - 1}${endLabel.slice(4)}`;
+        const priorEnd = reportedDate(periodEndDates?.[priorLabel], asOf);
+        if (priorEnd && priorEnd < end) {
+          period.periodStartDate = formatUtcDateKey(dateToUtcMs(priorEnd) + DEFAULT_DATE_AXIS_DAY_MS);
+        }
+      }
+      // A four-quarter aggregate has no single filing date.
+      if (annual) return period;
+    }
 
-  function copyMonthDayToYear(dateKey, targetYear) {
-    const parts = parseDateParts(dateKey);
-    if (!parts || !Number.isFinite(targetYear)) return null;
-
-    const day = Math.min(parts.day, daysInUtcMonth(targetYear, parts.month));
-    return formatUtcDateKey(Date.UTC(targetYear, parts.month - 1, day));
-  }
-
-  function inferDateFromCompanyPattern(label, frequency, dateMap) {
-    if (frequency === "annual" || !dateMap || typeof dateMap !== "object") return null;
-
-    const target = parseQuarterLabel(label);
-    if (!target) return null;
-
-    const candidates = Object.entries(dateMap)
-      .map(([candidateLabel, dateKey]) => {
-        const parsedLabel = parseQuarterLabel(candidateLabel);
-        const dateParts = parseDateParts(dateKey);
-        if (!parsedLabel || !dateParts || parsedLabel.quarter !== target.quarter) return null;
-        if (dateToUtcMs(dateKey) == null) return null;
-
-        return {
-          labelYear: parsedLabel.year,
-          yearOffset: dateParts.year - parsedLabel.year,
-          dateKey,
-        };
-      })
-      .filter(Boolean)
-      .sort((left, right) => (
-        Math.abs(left.labelYear - target.year) - Math.abs(right.labelYear - target.year)
-      ) || (right.labelYear - left.labelYear));
-
-    const nearest = candidates[0];
-    if (!nearest) return null;
-
-    return copyMonthDayToYear(nearest.dateKey, target.year + nearest.yearOffset);
-  }
-
-  function resolveFinancialPointDate({ label, frequency, reportDates, periodEndDates }) {
-    const range = frequency === "annual" ? annualToDateRange(label) : quarterToDateRange(label);
-    if (!range) return null;
-
-    const reportDate = reportDates?.[label];
-    if (dateToUtcMs(reportDate) != null) return reportDate;
-
-    const inferredReportDate = inferDateFromCompanyPattern(label, frequency, reportDates);
-    if (dateToUtcMs(inferredReportDate) != null) return inferredReportDate;
-
-    const periodEndDate = periodEndDates?.[label];
-    if (dateToUtcMs(periodEndDate) != null) return periodEndDate;
-
-    return inferDateFromCompanyPattern(label, frequency, periodEndDates) ?? range.endDate;
-  }
-
-  function resolveFinancialPeriodEndDate({ label, frequency, periodEndDates }) {
-    const range = frequency === "annual" ? annualToDateRange(label) : quarterToDateRange(label);
-    if (!range) return null;
-
-    const periodEndDate = periodEndDates?.[label];
-    if (dateToUtcMs(periodEndDate) != null) return periodEndDate;
-
-    return inferDateFromCompanyPattern(label, frequency, periodEndDates) ?? range.endDate;
+    const report = reportedDate(reportDates?.[endLabel], asOf);
+    if (report && report >= end) period.reportDate = report;
+    return period;
   }
 
   function buildVisiblePeriodSlots(visibleLabels, frequency) {
@@ -274,35 +228,18 @@
       .filter(Boolean);
   }
 
-  function buildFinancialPeriodEndSeries({
-    values,
-    visibleLabels,
-    frequency,
-    reportDates,
-    periodEndDates,
-    useDateXAxis = false,
-  }) {
+  function buildFinancialPeriodEndSeries({ values, visibleLabels, useDateXAxis = false, ...options }) {
     if (!Array.isArray(values) || !Array.isArray(visibleLabels)) return [];
-
     return values.map((rawValue, index) => {
       const label = visibleLabels[index];
       if (!label) return null;
-
-      const reportDate = resolveFinancialPointDate({ label, frequency, reportDates, periodEndDates });
-      const reportMs = dateToUtcMs(reportDate);
-      if (reportMs == null) return null;
-      const periodEndDate = resolveFinancialPeriodEndDate({ label, frequency, periodEndDates });
-
+      const metadata = financialPointMetadata({ ...options, label });
+      const x = useDateXAxis
+        ? dateToUtcMs(metadata.observationDate ?? metadata.reportDate ?? metadata.periodEndDate)
+        : index;
+      if (x == null) return null;
       const value = rawValue == null || rawValue === "" ? null : Number(rawValue);
-      const y = Number.isFinite(value) ? value : null;
-
-      return {
-        x: useDateXAxis ? reportMs : index,
-        y,
-        periodLabel: label,
-        reportDate,
-        periodEndDate,
-      };
+      return { x, y: Number.isFinite(value) ? value : null, ...metadata };
     });
   }
 
@@ -612,6 +549,7 @@
     extendVisibleLabelsThroughLatestPrice,
     extendRangeEndThroughLatestPrice,
     shouldExtendPriceComparisonLabels,
+    financialPointMetadata,
     buildFinancialPeriodEndSeries,
     buildProjectedPriceSeries,
     computeDateAxisPadding,

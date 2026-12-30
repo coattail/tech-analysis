@@ -8754,5 +8754,397 @@ window.STOCK_PRICE_SOURCE_DATA = {
       "2026-09-30",
       "2026-12-29"
     ]
+  },
+  "manifest": {
+    "nvidia": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "a88a4d69db8dc4bf6fa2ad5a075646f5e693c7ab7414f2ff84e4ab0d2f5394f8"
+    },
+    "alphabet": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "eaefe6db49ab91495e2665d73a4f1a8eeaabb7c48c3d24c3c22f423aff7a2ba9"
+    },
+    "apple": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "24b57c3ad9f61b8145189268bd4ec92c09c3242269b02125b41553b2d4da3e9b"
+    },
+    "microsoft": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "d4a1af741a5c8cc79fba9572b1e7a6c2e907ca0bbd004b4d072eb3a67f6ffe36"
+    },
+    "amazon": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "faa2ad20c2fa1d12346f3507302defff8c3d56596280bd1ace2f6a14633b50d1"
+    },
+    "avgo": {
+      "count": 4376,
+      "first": "2009-08-06",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "580cc99c9d91e7e171937de10ac5270d6ee88ed20dfbeee6e6dbc1a355095825"
+    },
+    "meta": {
+      "count": 3674,
+      "first": "2012-05-18",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "57f46c2678d0af59c0bcc41bc9ac7e79c58ed7c52407f24234c8bb1ff2a4bdb6"
+    },
+    "tsmc": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "ffc323a3654395d79b70a9590b9c3b26ec9856acade1ff3023ff96cc6a00af02"
+    },
+    "tsla": {
+      "count": 4151,
+      "first": "2010-06-29",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "1088b0ca7e041b43211efeb9d7650f240f615011409ab63efc744e2c9f0e75b5"
+    },
+    "walmart": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "6a1916e8c3324fed59ebe722e139c122c7ab0f50f4bf653197733705cce85886"
+    },
+    "berkshire": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "76785ce67cd10da0bdd2bdc3d163bc3f079509ce48f5001ad551844591b2852c"
+    },
+    "jpmorgan": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "e1d5e6103550b7260be5eec43196078a66e80f5c59adf9ab816d4d09e43efdd2"
+    },
+    "lilly": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "f7b3671949251d8f8984ab641f66623e63f98c38af43e35e3e452b481825ae04"
+    },
+    "exxon": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "d421711360cc621178e2e257d73e38d076ace64ed466e903e24d260b2e602918"
+    },
+    "visa": {
+      "count": 4725,
+      "first": "2008-03-19",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "52d05cd4ed1c3b3917d3ed2ac1686bccb10a5d2dfa5ec6704873d96105365cb5"
+    },
+    "asml": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "e7efce8b2abe668f80ef760a6c40dccf238fcde79080f8e9dfedd2ffa56d79a8"
+    },
+    "micron": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "e8d61ff1a046316972a93ff09c97e6d084ab798329c06321a3afa5fbf6ae3d90"
+    },
+    "jnj": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "be1ae46468c84eca7a72d8e68dd1d926e88ea4e955d5a5840c9b67a2704056cb"
+    },
+    "oracle": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "a613a821604c8d38212377c5f2b4138cd83e17e50771c35f77c4f9afef73fa9e"
+    },
+    "amd": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "8dd618430f81ff0b8568932fa7927623ffe50f063d7e6240d2da4d9793304b5f"
+    },
+    "mastercard": {
+      "count": 5181,
+      "first": "2006-05-25",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "b5de083306b17464808751cef37c3b5df92b63aa11a455b36a55e0941aff96ec"
+    },
+    "costco": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "2de8f7473c3ed5c86f6c3dc8e391671af913a8a8832a35fcdc6333fce8b43dff"
+    },
+    "netflix": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "3078a65b643d0109aa1eb7bd03143afd84b2565fd6ea32774605fb2ce15997e6"
+    },
+    "bankofamerica": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "302c192534da6c2e3cae6e20c5770bbbef404e6e095c3cb194831c2b534478f6"
+    },
+    "caterpillar": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "ecce251743a921378565656b3916629bf0003421e3dd9a60d0fa90523b5cc8d2"
+    },
+    "chevron": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "96b24e4b0b18a9bbc2819b87a2269752bd359ecdbbfe0ddcb1bfb73955f0eb12"
+    },
+    "palantir": {
+      "count": 1569,
+      "first": "2020-09-30",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "ae9604c9b90658cacb5d0d6d16beb81dd14ad1f4f2ca55a1689cba9a7d85cbe1"
+    },
+    "cisco": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "18eebaba05fd45f7262628e54ecd977e4930bc4155903eb4fda1c8c165a55967"
+    },
+    "abbvie": {
+      "count": 3519,
+      "first": "2013-01-02",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "63f5fadcbba0d0e677d04463fd546e1d968159a0a3a5de29aff77dc3ee5fab7a"
+    },
+    "homedepot": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "1ee7df95623d37a249f5dbb6de5d72fee780a0074e866a66f692b23acbbaa0be"
+    },
+    "ibm": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "c158aa0123f51c4e8d91b94824394c96c178d2d10915417cd6032998ab90f2d9"
+    },
+    "sap": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "a16699c5bb0a36405e4013913807550667352d587178d44aee7263210793b685"
+    },
+    "crowdstrike": {
+      "count": 1898,
+      "first": "2019-06-12",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "3b9d0a423f2cae89f1d6f4ae1cfdb909b31e05473d64fc8da2cc987695a2e324"
+    },
+    "salesforce": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "12dadc65d1adca088ce6eb7e77b10e78b7a73771021e84de19219c0033f2eb0a"
+    },
+    "servicenow": {
+      "count": 3645,
+      "first": "2012-06-29",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "7e57fe7667aa748191cbb81ae35bbbf4d883a8facc3471ed8e8557ea13105f1c"
+    },
+    "datadog": {
+      "count": 1829,
+      "first": "2019-09-19",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "df69eabd32110f79ca1b139a1b3f3af69a8523992a5a2d235404eabb7112804f"
+    },
+    "snowflake": {
+      "count": 1579,
+      "first": "2020-09-16",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "59ed43974db2e93f0344cacd2ad3868f97c55e5169c3b142b8a4b4d4897b2606"
+    },
+    "cloudflare": {
+      "count": 1833,
+      "first": "2019-09-13",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "22a8c039e146265d4c6f85e609e44452ccc7eeb2cf40db66a1c9de71f88daabe"
+    },
+    "adobe": {
+      "count": 5532,
+      "first": "2005-01-03",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "f40bff56d08a9f41ad53cf04b92b58fbe5ae78b5c6258e8b821c92028b11f334"
+    },
+    "zoom": {
+      "count": 1935,
+      "first": "2019-04-18",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "386a0c3eb79f98f5c86db64bc7ebf915016ed6274693c41e1ae2dcc11660f778"
+    },
+    "coreweave": {
+      "count": 441,
+      "first": "2025-03-28",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "f0c40f4c34330a93f0072ce1a1b89d971f16b62c8e325ef2f1d399b6bd4d5dd4"
+    },
+    "nebius": {
+      "count": 549,
+      "first": "2024-10-21",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "1593be9791aa804a6a507bfb099ebfe1db20029bd9ce1fd5f7acd87d30b8c720"
+    },
+    "chronoscale": {
+      "count": 3256,
+      "first": "2014-01-17",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "5c24342f71207fa22ae51b5130b5af063b63f9d397f66a3bfc24f2de64ddf41d"
+    },
+    "sharonai": {
+      "count": 218,
+      "first": "2026-02-18",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "9ddb7194b657921dcfc7a3c7285c3f02ce50abf1014e0c7ba86feee86ecc4e72"
+    },
+    "skhynix": {
+      "count": 119,
+      "first": "2026-07-13",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "51116bca6a219ee8a99f1ff5412e1d89f3146a9efd3163c8fbf0329bc93aae30"
+    },
+    "spacex": {
+      "count": 138,
+      "first": "2026-06-12",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "4ee06ee8687715e88bff52e360675b7ba4051d10a1a93ecb7f5d34565d43f072"
+    },
+    "iren": {
+      "count": 1283,
+      "first": "2021-11-17",
+      "last": "2026-12-29",
+      "verifiedCloseDate": "2026-12-29",
+      "sha256": "30772865c80bb5dbca571adf8cab043084cfaf4b5a3c414fb7136395998dd6df"
+    }
+  },
+  "meta": {
+    "generatedAt": "2026-12-30T02:48:59.619Z",
+    "source": "Yahoo Finance chart API; StockAnalysis adjusted-close fallback",
+    "closeVerificationSource": "https://api.nasdaq.com/api/quote",
+    "priceType": "adjusted-close",
+    "latestCompletedSession": "2026-12-29",
+    "latestDateRange": {
+      "earliest": "2026-12-29",
+      "latest": "2026-12-29"
+    },
+    "updatedCompanies": [
+      "iren",
+      "spacex",
+      "nvidia",
+      "alphabet",
+      "apple",
+      "microsoft",
+      "amazon",
+      "avgo",
+      "meta",
+      "tsmc",
+      "tsla",
+      "walmart",
+      "berkshire",
+      "jpmorgan",
+      "lilly",
+      "exxon",
+      "visa",
+      "asml",
+      "skhynix",
+      "micron",
+      "jnj",
+      "oracle",
+      "amd",
+      "mastercard",
+      "costco",
+      "netflix",
+      "bankofamerica",
+      "caterpillar",
+      "chevron",
+      "palantir",
+      "cisco",
+      "abbvie",
+      "homedepot",
+      "ibm",
+      "sap",
+      "crowdstrike",
+      "salesforce",
+      "servicenow",
+      "datadog",
+      "snowflake",
+      "cloudflare",
+      "adobe",
+      "zoom",
+      "coreweave",
+      "nebius",
+      "chronoscale",
+      "sharonai"
+    ],
+    "failedCompanies": []
   }
 };

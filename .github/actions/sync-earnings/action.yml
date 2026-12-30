@@ -6,7 +6,7 @@ runs:
     - uses: actions/checkout@v5
       with:
         repository: coattail/Earnings-Image-Studio
-        ref: main
+        ref: 46772933901d67364a2959b60bc88160a1d9eace
         path: source-earnings
         persist-credentials: false
     - uses: actions/setup-python@v6
@@ -14,7 +14,9 @@ runs:
         python-version: "3.11"
     - name: Install official earnings parsers
       shell: bash
-      run: pip install -r source-earnings/requirements.txt
+      run: |
+        echo "Parser revision $(git -C source-earnings rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+        pip install -r .github/actions/sync-earnings/requirements.txt
     - name: Prepare every tracked company and published snapshot
       shell: bash
       run: node scripts/earnings-watch.mjs --prepare
@@ -91,6 +93,16 @@ runs:
       shell: bash
       run: |
         echo "Official release checks: $COLLECT; duplicate resolution: $RESOLVE; supplemental statements: $SUPPLEMENT; quarter sync: $SYNC; fallback: $FALLBACK; cash flow: $CASHFLOW; verification: $VERIFY" >> "$GITHUB_STEP_SUMMARY"
+        mkdir -p "$REFRESH_REPORT_DIR"
+        node --input-type=module <<'JS'
+        import { writeFileSync } from "node:fs";
+        const { SYNC, FALLBACK, CASHFLOW, VERIFY, COLLECT, RESOLVE, SUPPLEMENT } = process.env;
+        const steps = {"earnings-sync":SYNC, "earnings-verify":VERIFY};
+        if (FALLBACK !== "skipped") steps["earnings-fallback"] = FALLBACK;
+        if (CASHFLOW !== "skipped") steps["earnings-cashflow"] = CASHFLOW;
+        if ([COLLECT, RESOLVE, SUPPLEMENT].includes("failure") && SYNC !== "failure" && VERIFY !== "failure") steps.collect = "failure";
+        writeFileSync(process.env.REFRESH_REPORT_DIR + "/earnings.steps.json", JSON.stringify(steps));
+        JS
         test "$COLLECT" = success
         test "$RESOLVE" = success
         test "$SUPPLEMENT" = success

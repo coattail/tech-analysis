@@ -258,6 +258,7 @@
   }
 
   const api = {
+    MAX_COMPARABLE_GROWTH_PERCENT,
     computeAdaptiveAxisBounds,
     canSumCompanies,
     sumCompanySeries,

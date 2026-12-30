@@ -17,7 +17,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/regressions
+
   deploy:
+    needs: regression
     environment:
       name: github-pages
       url: ${{ steps.deployment_retry.outputs.page_url || steps.deployment.outputs.page_url }}
@@ -35,7 +47,7 @@ jobs:
       - name: Prepare site files
         run: |
           mkdir -p _site
-          cp index.html style.css mobile-ui.js script.js data.js price-data.js price-start.js price-comparison.js company-selection.js series-colors.js logo-layout.js financial-metrics.js _site/
+          cp index.html style.css mobile-ui.js company-registry.js price-integrity.js dashboard-state.js dashboard-readings.js script.js data.js price-data.js price-start.js price-comparison.js company-selection.js series-colors.js logo-layout.js financial-metrics.js _site/
           cp -R assets _site/
           node scripts/version-pages-data.mjs _site --split-prices
 

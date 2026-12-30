@@ -4,9 +4,10 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { pathToFileURL } from "node:url";
 import { inEarningsWindow } from './earnings-windows.mjs';
+import { ConversionError, releaseScale, usdRows, validDate, writeRefreshReport } from "./refresh-validation.mjs";
 import { HISTORICAL_CIKS, buildCoverage } from "./cash-flow-history.mjs";
 import {
-  COMPANY_SOURCES, parseDataJs, formatDataJs, fetchSecQuarterlyHistory,
+  COMPANY_SOURCES, parseDataJs, formatDataJs, fetchSecQuarterlyHistory, validateCompanyUpdates,
   convertSecHistoryRowsToUsd, extractFinancialCurrency, parseStringArray,
   parseNumberArray, extractArrayRaw, toQuarterLabel,
   loadPublishedCompanyQuarters, loadCuratedQuarterlyDataset,
@@ -43,6 +44,14 @@ export function applyCashFlowRows(company, rows, { source, minPeriod, periods, p
   for (const metric of METRICS) company[metric] ??= {};
   company.forecastFlags ??= {};
   for (const row of rows) {
+    if (row.quarantineCapex && periods.has(row.period)) {
+      company.capex[row.period] = null;
+      (provenance[row.period] ??= {}).capex = {
+        source: row.source ?? source, periodEnd: row.dateKey, method: row.method,
+        basis: row.basis, reconciliation: row.reconciliation?.capex, supportingSources: row.supportingSources,
+      };
+      continue;
+    }
     if (row.exclude) {
       for (const metric of METRICS) company[metric][row.period] = null;
       delete provenance[row.period];
@@ -91,23 +100,17 @@ async function fetchCashFlow(company) {
     "--connect-timeout", "10", "--max-time", "30", "--retry", "1",
     "-A", "Tech-Analysis/1.0 (+https://github.com/coattail/tech-analysis)", url], { maxBuffer: 5 * 1024 * 1024 });
   const currency = extractFinancialCurrency(stdout);
-  let rows = extractCashFlowRows(stdout);
-  if (currency !== "USD") {
-    const converted = await convertSecHistoryRowsToUsd(rows, currency);
-    if (!converted) throw new Error(`Unsupported reporting currency: ${currency}`);
-    rows = converted.rows;
-  }
+  const rows = await usdRows(extractCashFlowRows(stdout), currency, convertSecHistoryRowsToUsd);
   return { rows, source: url, currency };
 }
 
 export function applyReleaseCashFlow(company, release, periods, provenance) {
   const entry = release?.entry;
   const period = release?.quarter;
-  if (!entry || !entry.periodEnd || company.periodEndDates?.[period] !== entry.periodEnd
+  if (!entry || !validDate(entry.periodEnd) || toQuarterLabel(entry.periodEnd) !== period || company.periodEndDates?.[period] !== entry.periodEnd
     || !entry.statementFilingDate || entry.statementFilingDate !== company.reportDates?.[period]
     || entry.statementSpanQuarters > 1 || entry.statementValueMode === "cumulative") return 0;
-  const scale = !entry.statementCurrency || entry.statementCurrency === "USD" ? 1
-    : entry.displayCurrency === "USD" ? entry.displayScaleFactor : null;
+  const scale = releaseScale(entry);
   if (!Number.isFinite(scale) || scale <= 0) return 0;
 
   let written = 0;
@@ -141,9 +144,12 @@ export async function refreshCashFlow(data, {
   const periods = new Set(data.periods);
   const selected = COMPANY_SOURCES.filter(c => companyIds ? companyIds.has(c.id) : inEarningsWindow(data.companies?.[c.id]));
   const failures = [];
+  const issues = [];
   for (const company of selected) {
-    const target = data.companies[company.id] ??= {};
-    const record = history.companies[company.id] ??= { points: {} };
+    const before = data.companies[company.id] ?? {};
+    const target = structuredClone(before);
+    const record = structuredClone(history.companies[company.id] ?? { points: {} });
+    const invalid = [];
     for (const row of supplemental.companies[company.id]?.rows ?? []) {
       applyCashFlowRows(target, [row], { source: row.source, periods, minPeriod: company.minPeriod, provenance: record.points, fillMissing: true });
     }
@@ -159,19 +165,22 @@ export async function refreshCashFlow(data, {
       applyCashFlowRows(target, rows, { source: result.source, periods, minPeriod: company.minPeriod, provenance: record.points });
       record.reportingCurrency = result.currency;
       fetched += result.rows.filter(r => Number.isFinite(r.operatingCashFlow)).length;
-    } catch (error) { errors.push(`StockAnalysis: ${error.message}`); }
+    } catch (error) {
+      (error instanceof ConversionError ? invalid : errors).push(`StockAnalysis: ${error.message}`);
+    }
     if (!stockAnalysisOnly) {
       try {
         for (const cik of [...(HISTORICAL_CIKS[company.id] ?? []), null]) {
         const sec = await fetchSecQuarterlyHistory({ ...company, ...(cik ? { cik } : {}), ...(company.id === "chronoscale" ? { cashFlowPeriodEndDates: target.periodEndDates } : {}) });
         if (sec?.rows?.length) {
-          let rows = sec.rows;
-          if (sec.reportingCurrency !== "USD") rows = (await convertSecHistoryRowsToUsd(rows, sec.reportingCurrency))?.rows ?? [];
+          const rows = await usdRows(sec.rows, sec.reportingCurrency, convertSecHistoryRowsToUsd);
           applyCashFlowRows(target, rows, { source: `https://data.sec.gov/api/xbrl/companyfacts/CIK${String(sec.cik).padStart(10, "0")}.json`, periods, minPeriod: company.minPeriod, provenance: record.points });
           fetched += rows.filter(r => Number.isFinite(r.operatingCashFlow)).length;
         }
         }
-      } catch (error) { errors.push(`SEC: ${error.message}`); }
+      } catch (error) {
+        (error instanceof ConversionError ? invalid : errors).push(`SEC: ${error.message}`);
+      }
     }
     for (const row of overrides.companies[company.id] ?? []) {
       applyCashFlowRows(target, [row], { source: row.source, periods, minPeriod: company.minPeriod, provenance: record.points });
@@ -182,9 +191,12 @@ export async function refreshCashFlow(data, {
       for (const official of [local, published]) {
         for (const period of official?.quarters ?? []) {
           const entry = official.financials[period];
-          if (![entry?.operatingCashFlowBn, entry?.capexBn].every(Number.isFinite)) continue;
+          const scale = releaseScale(entry);
+          if (!scale || ![entry?.operatingCashFlowBn, entry?.capexBn].every(Number.isFinite) || entry.capexBn < 0
+              || !validDate(entry.periodEnd) || toQuarterLabel(entry.periodEnd) !== period
+              || entry.statementSpanQuarters > 1 || entry.statementValueMode === "cumulative") continue;
           applyCashFlowRows(target, [{ period, dateKey: entry.periodEnd,
-            operatingCashFlow: Math.round(entry.operatingCashFlowBn * 1e9), capex: Math.round(entry.capexBn * 1e9),
+            operatingCashFlow: Math.round(entry.operatingCashFlowBn * scale * 1e9), capex: Math.round(entry.capexBn * scale * 1e9),
           }], { source: entry.statementSourceUrl, periods, provenance: record.points });
           fetched += 1;
         }
@@ -196,11 +208,22 @@ export async function refreshCashFlow(data, {
       const keys = Object.keys(target[metric]).filter(p => Number.isFinite(target[metric][p])).sort();
       return [metric, { count: keys.length, first: keys[0] ?? null, last: keys.at(-1) ?? null }];
     }));
-    if (!fetched && (!secOnly || !Object.values(record.coverage).some(c => c.count > 0))) failures.push(company.id);
+    if (!fetched && (!secOnly || !Object.values(record.coverage).some(c => c.count > 0))) {
+      invalid.push(errors.join("; ") || "No fresh cash-flow data");
+    }
+    invalid.push(...validateCompanyUpdates(target, before));
+    if (invalid.length) {
+      failures.push(company.id);
+      issues.push({ companyId: company.id, message: invalid.join("; ") });
+      console.error(company.ticker + ": " + invalid.join("; "));
+      continue;
+    }
+    data.companies[company.id] = target;
+    history.companies[company.id] = record;
     console.log(`${company.ticker}: OCF ${record.coverage.operatingCashFlow.count}, CapEx ${record.coverage.capex.count}, FCF ${record.coverage.freeCashFlow.count}${errors.length ? ` (${errors.join("; ")})` : ""}`);
   }
   history.definition = { secQuarterMethod: "Direct quarterly facts or differences of cumulative facts with the same fiscal start; zero differences retained", fxMethod: "Primary non-USD facts use quarterly average FX; published historical supplements retain source USD conversion", currency: "USD", periodicity: "quarterly", capex: "Cash capital spending on property, plant, equipment and disclosed capitalized software/intangibles; positive spending; excludes business acquisitions and noncash financing leases; provider classifications may differ", freeCashFlow: "operatingCashFlow - capex", missing: "null; annual and TTM require four complete quarters" };
-  return { history, failures };
+  return { history, failures, issues, accepted: selected.length - failures.length, checkedCompanies: selected.map(c => c.id) };
 }
 
 async function run() {
@@ -217,8 +240,9 @@ async function run() {
   const result = await refreshCashFlow(data, {
     companyIds, stockAnalysisOnly: args.includes("--stockanalysis-only"), secOnly: args.includes("--sec-only"), releases,
   });
-  // A total fetch failure preserves the prior files and fails the scheduled job.
-  if (result.failures.length) throw new Error(`No fresh cash-flow data: ${result.failures.join(", ")}`);
+  await writeRefreshReport("cashflow", result.issues, { checkedCompanies: result.checkedCompanies });
+  if (result.failures.length) process.exitCode = 1;
+  if (!result.accepted) return;
   if (args.includes("--dry-run")) return;
   const content = formatDataJs(data);
   if (content !== await readFile(DATA_PATH, "utf8")) {

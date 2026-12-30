@@ -43,15 +43,12 @@ test('Micron FY2027 Q1 uses GAAP results and gross capital spending in calendar 
   }
 });
 
-test('Micron FY2026 totals reconcile and both recent releases persist on refresh', () => {
+test('Micron FY2026 totals reconcile and both recent releases persist on refresh', async () => {
   const periods = ['2025Q4', '2026Q1', '2026Q2', p];
   for (const [metric, total] of Object.entries({ revenue: 133_188_000_000, earnings: 84_969_000_000, operatingIncome: 99_340_000_000 })) {
     assert.equal(periods.reduce((sum, period) => sum + c[metric][period], 0), total, metric);
   }
-  const updater = fs.readFileSync(path.join(root, 'scripts/auto-refresh-data.mjs'), 'utf8');
-  const start = updater.indexOf('const COMPANY_OFFICIAL_QUARTERLY_OVERRIDES =');
-  const end = updater.indexOf('\nconst ', start + 1);
-  const official = vm.runInNewContext(updater.slice(start, end) + '\nCOMPANY_OFFICIAL_QUARTERLY_OVERRIDES;');
+  const { COMPANY_OFFICIAL_QUARTERLY_OVERRIDES: official } = await import("../scripts/official-statements.mjs");
   const audit = JSON.parse(fs.readFileSync(path.join(root, 'data/operating-income-history.json'))).companies.micron;
   for (const quarter of [p, '2026Q4']) {
     for (const metric of ['revenue', 'earnings', 'operatingIncome', 'grossMargin', 'netAssets']) {

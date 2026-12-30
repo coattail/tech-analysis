@@ -6,17 +6,17 @@ const UI_TRANSLATIONS = {
     pageTitle: "美股科技与头部市值公司财务数据可视化",
     pageInfo: "页面信息",
     coverageLabel: "覆盖范围",
-    coverageValue: "46 家科技与头部市值公司",
+    coverageValue: "47 家科技与头部市值公司",
     rangeLabel: "区间",
     modeLabel: "模式",
     modeValue: "季度 / 年度 / 滚动年化",
     sourceSummary: "查看数据口径与来源",
-    sourceNote: "数据来源：SEC CompanyFacts、CompaniesMarketCap、StockAnalysis、Macrotrends。营业利润自公司上市后（不早于 2005Q1）逐季覆盖；较早季度由已发布的单季值与相邻 TTM 值反推。营收、营业利润与净利润统一为美元；毛利率按毛利润/营收计算；市盈率为报告期估值指标；ROE 按净利润/净资产计算。经营现金流、CapEx 与自由现金流统一为美元单季值；CapEx 以正数表示现金支出，自由现金流＝经营现金流－CapEx。年度与滚动年化需四个完整季度；未披露数据为空。支持季度、年度与滚动年化浏览。",
+    sourceNote: "数据来源：SEC CompanyFacts、CompaniesMarketCap、StockAnalysis、Macrotrends。营业利润自公司上市后（不早于 2005Q1）逐季覆盖；较早季度由已发布的单季值与相邻 TTM 值反推。营收、营业利润与净利润统一为美元；毛利率按毛利润/营收计算；市盈率为报告期估值指标；ROE 按净利润/净资产计算。经营现金流、CapEx 与自由现金流统一为美元单季值；CapEx 以正数表示现金支出，自由现金流＝经营现金流－CapEx。年度按自然季度标签归组。流量合计需要四季完整。年度 ROE 和 P/E 取 Q4，滚动取四季算术平均。跨零和绝对值超过 1,000% 的增速可在逐期数据查看。支持季度、年度与滚动年化浏览。",
     viewSettings: "视图设置",
     timeGranularity: "时间粒度",
     frequencySwitch: "时间粒度切换",
     quarterly: "季度",
-    annual: "年度",
+    annual: "自然年度",
     rollingAnnual: "滚动年化",
     companyDisplay: "公司显示",
     searchCompany: "搜索企业",
@@ -97,7 +97,7 @@ const UI_TRANSLATIONS = {
     noDailyPrice: "暂无 {company} 的股价日线数据。",
     noPriceInRange: "当前区间暂无可用股价数据，已保留财务柱状图。",
     priceOverlayEnabled: "股价对比已开启：{count} 个日线点。",
-    loaded: "数据更新于 {stamp}，共载入 {count} 家公司，预测补点 {forecastCount} 个。",
+    loaded: "财务文件生成于 {stamp}，已载入 {count} 家公司。",
     loadedWithWarnings: "已载入 {loadedCount}/{count} 家公司，数据更新于 {stamp}。另有 {warningCount} 家存在缺失数据。",
     localDataMissing: "未检测到本地 data.js 数据对象",
     companyDataMissing: "{company} 缺少本地数据",
@@ -108,17 +108,17 @@ const UI_TRANSLATIONS = {
     pageTitle: "Financial Data Visualization for Leading U.S.-Listed Companies",
     pageInfo: "Page information",
     coverageLabel: "Coverage",
-    coverageValue: "46 technology and large-cap companies",
+    coverageValue: "47 technology and large-cap companies",
     rangeLabel: "Range",
     modeLabel: "Mode",
     modeValue: "Quarterly / Annual / Rolling Annual",
     sourceSummary: "View methodology and sources",
-    sourceNote: "Sources: SEC CompanyFacts, CompaniesMarketCap, StockAnalysis, and Macrotrends. Operating income is covered quarter by quarter from listing, no earlier than 2005Q1; older quarters are reconstructed from published quarterly values and adjacent TTM values. Revenue, operating income, and net income are normalized to USD; gross margin is gross profit divided by revenue; P/E is the reporting-period valuation metric; and ROE is net income divided by net assets. Cash flows are quarterly USD values; CapEx is positive cash spending and free cash flow equals operating cash flow minus CapEx. Annual and TTM values require four complete quarters; undisclosed values stay empty. Quarterly, annual, and rolling-annual views are supported.",
+    sourceNote: "Sources: SEC CompanyFacts, CompaniesMarketCap, StockAnalysis, and Macrotrends. Operating income is covered quarter by quarter from listing, no earlier than 2005Q1; older quarters are reconstructed from published quarterly values and adjacent TTM values. Revenue, operating income, and net income are normalized to USD; gross margin is gross profit divided by revenue; P/E is the reporting-period valuation metric; and ROE is net income divided by net assets. Cash flows are quarterly USD values; CapEx is positive cash spending and free cash flow equals operating cash flow minus CapEx. Annual flows group four calendar quarters. Annual ROE and P/E use Q4, rolling ratios average four quarters. The table explains excluded growth values. Quarterly, annual, and rolling-annual views are supported.",
     viewSettings: "View Settings",
     timeGranularity: "Time Granularity",
     frequencySwitch: "Time granularity switch",
     quarterly: "Quarterly",
-    annual: "Annual",
+    annual: "Calendar year",
     rollingAnnual: "Rolling Annual",
     companyDisplay: "Companies",
     searchCompany: "Search companies",
@@ -199,7 +199,7 @@ const UI_TRANSLATIONS = {
     noDailyPrice: "No daily stock-price data is available for {company}.",
     noPriceInRange: "No stock-price data is available in the current range; the financial bars remain visible.",
     priceOverlayEnabled: "Price overlay: {count} daily points.",
-    loaded: "Updated {stamp} · {count} companies · {forecastCount} forecasts.",
+    loaded: "Financial snapshot {stamp} · {count} companies.",
     loadedWithWarnings: "Updated {stamp} · {loadedCount}/{count} companies · {warningCount} with missing data.",
     localDataMissing: "The local data.js object was not found",
     companyDataMissing: "Local data is missing for {company}",
@@ -238,8 +238,8 @@ function buildPeriods(startYear, endYear) {
   return periods;
 }
 
-const QUARTER_LABELS = Array.isArray(sourceData?.periods) && sourceData.periods.length > 0
-  ? sourceData.periods
+const QUARTER_LABELS = Array.isArray(sourceData?.periods) && sourceData.periods.length > 0 && sourceData.periods.every(p => typeof p === "string")
+  ? [...sourceData.periods]
   : buildPeriods(2005, 2025);
 
 const ANNUAL_LABELS = [...new Set(QUARTER_LABELS.map((p) => p.slice(0, 4)))];
@@ -254,9 +254,9 @@ const FREQUENCY_META = {
     fileToken: "quarterly",
   },
   annual: {
-    axisTitle: "FY",
-    granularityLabel: "年度",
-    tooltipPrefix: "FY",
+    axisTitle: "CY",
+    granularityLabel: "年度（按自然季度）",
+    tooltipPrefix: "CY",
     csvPeriodicity: "Annual",
     csvPeriodColumn: "Year",
     fileToken: "annual",
@@ -271,55 +271,58 @@ const FREQUENCY_META = {
   },
 };
 
-const COMPANIES = [
-  { id: "iren", name: "IREN", ticker: "IREN", color: "#71da80", logoIsMask: true, logoColor: "#0b344f", preserveOptionLogoColors: true, optionLogoFit: "wide-symbol", optionLogoPath: "assets/logos/options/iren.svg?v=20261106-iren-original", logoPath: "assets/logos/iren.svg?v=20261106-iren-monochrome" },
-  { id: "nvidia", name: "英伟达", ticker: "NVDA", color: "#9be000", preserveSeriesColor: true, logoIsMask: true, logoColor: "#76b900", optionLogoFit: "wide-symbol", logoPath: "assets/logos/nvidia.svg?v=20260629-visible-area-v4" },
-  { id: "alphabet", name: "谷歌", ticker: "GOOGL", color: "#008894", deepColor: "#00d4e8", logoColor: "#4285f4", optionLogoFit: "symbol", preserveOptionLogoColors: true, logoPath: "assets/logos/alphabet.svg?v=20260717-brand-colors-v5" },
-  { id: "apple", name: "苹果", ticker: "AAPL", color: "#4b5563", deepColor: "#7b8490", logoColor: "#000000", optionLogoFit: "symbol", logoPath: "assets/logos/apple.svg?v=20260629-visible-area-v4" },
-  { id: "microsoft", name: "微软", ticker: "MSFT", color: "#57a0ff", preserveSeriesColor: true, logoColor: "#737373", optionLogoFit: "symbol", preserveOptionLogoColors: true, optionLogoPath: "assets/logos/options/microsoft.svg?v=20260830-compact-marks", logoPath: "assets/logos/microsoft.svg?v=20260629-visible-area-v4" },
-  { id: "amazon", name: "亚马逊", ticker: "AMZN", color: "#a86400", deepColor: "#ff9900", logoColor: "#ff9900", optionLogoFit: "wide-symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/amazon.svg?v=20260830-compact-marks", logoPath: "assets/logos/amazon.svg?v=20260629-visible-area-v4" },
-  { id: "avgo", name: "博通", ticker: "AVGO", color: "#b8a1ff", logoIsMask: true, logoColor: "#cc092f", optionLogoFit: "symbol", logoPath: "assets/logos/avgo.svg?v=20260629-visible-area-v4" },
-  { id: "meta", name: "Meta", ticker: "META", color: "#a21caf", deepColor: "#d946ef", logoIsMask: true, logoColor: "#0866ff", optionLogoFit: "wide-symbol", logoPath: "assets/logos/meta.svg?v=20260629-visible-area-v4" },
-  { id: "tsmc", name: "台积电", ticker: "TSM", color: "#35d0ff", logoColor: "#e60012", preserveOptionLogoColors: true, optionLogoPath: "assets/logos/tsmc.svg?v=20261121-brand-colors#tsmc-picker", logoPath: "assets/logos/tsmc.svg?v=20261121-brand-colors" },
-  { id: "tsla", name: "特斯拉", ticker: "TSLA", color: "#700020", deepColor: "#bd0026", logoIsMask: true, logoColor: "#e82127", optionLogoFit: "symbol", logoPath: "assets/logos/tsla.svg?v=20260629-visible-area-v4" },
-  { id: "walmart", name: "沃尔玛", ticker: "WMT", color: "#86d63b", logoColor: "#0071ce", optionLogoColor: "#ffc220", optionLogoFit: "symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/walmart.svg?v=20260830-compact-marks", logoPath: "assets/logos/walmart.svg?v=20260717-brand-colors-v5" },
-  { id: "berkshire", name: "伯克希尔", ticker: "BRK.B", color: "#caa96b", logoIsMask: true, logoColor: "#003f73", logoPath: "assets/logos/berkshire.svg?v=20260629-visible-area-v4" },
-  { id: "jpmorgan", name: "摩根大通", ticker: "JPM", color: "#2aa6a4", logoIsMask: true, logoColor: "#005eb8", optionLogoColor: "#117aca", optionLogoFit: "symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/chase.svg?v=20260830-compact-marks", logoPath: "assets/logos/jpmorgan.svg?v=20260629-visible-area-v4" },
-  { id: "lilly", name: "礼来", ticker: "LLY", color: "#ff6b6b", logoIsMask: true, logoColor: "#d52b1e", logoPath: "assets/logos/lilly.svg?v=20260629-visible-area-v4" },
-  { id: "exxon", name: "埃克森美孚", ticker: "XOM", color: "#ff7058", logoIsMask: true, logoColor: "#ed1b2f", logoPath: "assets/logos/exxon.svg?v=20260629-visible-area-v4" },
-  { id: "visa", name: "Visa", ticker: "V", color: "#4d6bff", logoIsMask: true, logoColor: "#1434cb", logoPath: "assets/logos/visa.svg?v=20260629-visible-area-v4" },
-  { id: "asml", name: "阿斯麦", ticker: "ASML", color: "#58c4dd", logoIsMask: true, logoColor: "#0074c8", logoPath: "assets/logos/asml.svg?v=20260629-visible-area-v4" },
-  { id: "skhynix", name: "SK海力士", ticker: "SKHY", color: "#e0002a", logoColor: "#e0002a", optionLogoFit: "wide-symbol", logoPath: "assets/logos/skhynix.svg?v=20261028-sk-hynix" },
-  { id: "micron", name: "美光", ticker: "MU", color: "#8b7dff", logoIsMask: true, logoColor: "#0057b8", optionLogoFit: "wide-symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/micron.svg?v=20260830-compact-marks", logoPath: "assets/logos/micron.svg?v=20260629-visible-area-v4" },
-  { id: "jnj", name: "强生", ticker: "JNJ", color: "#ff4d6d", logoIsMask: true, logoColor: "#d71920", logoPath: "assets/logos/jnj.svg?v=20260629-visible-area-v4" },
-  { id: "oracle", name: "甲骨文", ticker: "ORCL", color: "#f45d48", logoIsMask: true, logoColor: "#f80000", optionLogoFit: "wide-symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/oracle.svg?v=20260830-compact-marks", logoPath: "assets/logos/oracle.svg?v=20260629-visible-area-v4" },
-  { id: "amd", name: "AMD", ticker: "AMD", color: "#66d17a", logoIsMask: true, logoColor: "#000000", optionLogoDeepColor: "#f5f7fa", optionLogoFit: "symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/amd.svg?v=20260830-compact-marks", logoPath: "assets/logos/amd.svg?v=20260629-visible-area-v4" },
-  { id: "mastercard", name: "万事达", ticker: "MA", color: "#ff9d57", logoColor: "#eb001b", optionLogoFit: "wide-symbol", preserveOptionLogoColors: true, logoPath: "assets/logos/mastercard.svg?v=20260717-brand-colors-v5" },
-  { id: "costco", name: "好市多", ticker: "COST", color: "#e0709e", logoColor: "#e31837", preserveOptionLogoColors: true, logoPath: "assets/logos/costco.svg?v=20260717-brand-colors-v5" },
-  { id: "netflix", name: "奈飞", ticker: "NFLX", color: "#e50914", logoIsMask: true, logoColor: "#e50914", optionLogoFit: "symbol", logoPath: "assets/logos/netflix.svg?v=20260629-visible-area-v4" },
-  { id: "bankofamerica", name: "美国银行", ticker: "BAC", color: "#7aa6ff", logoColor: "#e31837", optionLogoFit: "wide-symbol", preserveOptionLogoColors: true, logoPath: "assets/logos/bankofamerica.svg?v=20260717-brand-colors-v5" },
-  { id: "caterpillar", name: "卡特彼勒", ticker: "CAT", color: "#d8b04c", logoColor: "#1a1a1a", logoPath: "assets/logos/caterpillar.svg?v=20260717-brand-colors-v5" },
-  { id: "chevron", name: "雪佛龙", ticker: "CVX", color: "#5fb3d9", logoColor: "#0054a6", optionLogoFit: "wide-symbol", preserveOptionLogoColors: true, logoPath: "assets/logos/chevron.svg?v=20260717-brand-colors-v5" },
-  { id: "palantir", name: "Palantir", ticker: "PLTR", color: "#b877ff", logoIsMask: true, logoColor: "#101820", optionLogoFit: "symbol", logoPath: "assets/logos/palantir.svg?v=20260629-visible-area-v4" },
-  { id: "cisco", name: "思科", ticker: "CSCO", color: "#4fb6c2", logoIsMask: true, logoColor: "#1ba0d7", optionLogoFit: "wide-symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/cisco.svg?v=20260830-compact-marks", logoPath: "assets/logos/cisco.svg?v=20260629-visible-area-v4" },
-  { id: "abbvie", name: "艾伯维", ticker: "ABBV", color: "#7f78d2", logoIsMask: true, logoColor: "#071d49", logoPath: "assets/logos/abbvie.svg?v=20260629-visible-area-v4" },
-  { id: "homedepot", name: "家得宝", ticker: "HD", color: "#f97316", logoIsMask: true, logoColor: "#f96302", optionLogoFit: "symbol", logoPath: "assets/logos/homedepot.svg?v=20260629-visible-area-v4" },
-  { id: "ibm", name: "IBM", ticker: "IBM", color: "#648fff", logoIsMask: true, logoColor: "#0f62fe", logoPath: "assets/logos/ibm.svg?v=20260629-visible-area-v4" },
-  { id: "sap", name: "SAP", ticker: "SAP", color: "#00b8f1", logoIsMask: true, logoColor: "#008fd3", logoPath: "assets/logos/sap.svg?v=20260629-visible-area-v4" },
-  { id: "crowdstrike", name: "CrowdStrike", ticker: "CRWD", color: "#ff5a67", logoIsMask: true, logoColor: "#fc0000", optionLogoFit: "wide-symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/crowdstrike.svg?v=20260830-compact-marks", logoPath: "assets/logos/crowdstrike.svg?v=20260629-visible-area-v4" },
-  { id: "salesforce", name: "Salesforce", ticker: "CRM", color: "#1fb6ff", logoIsMask: true, logoColor: "#00a1e0", optionLogoFit: "wide-symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/salesforce.svg?v=20260830-compact-marks", logoPath: "assets/logos/salesforce.svg?v=20260629-visible-area-v4" },
-  { id: "servicenow", name: "ServiceNow", ticker: "NOW", color: "#7ee787", logoIsMask: true, logoColor: "#3a7d44", optionLogoColor: "#62d84e", optionLogoFit: "symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/servicenow.svg?v=20260830-compact-marks", logoPath: "assets/logos/servicenow.svg?v=20260629-visible-area-v4" },
-  { id: "datadog", name: "Datadog", ticker: "DDOG", color: "#9b87f5", logoIsMask: true, logoColor: "#632ca6", optionLogoFit: "symbol", logoPath: "assets/logos/datadog.svg?v=20260629-visible-area-v4" },
-  { id: "snowflake", name: "Snowflake", ticker: "SNOW", color: "#29b5e8", logoIsMask: true, logoColor: "#29b5e8", optionLogoFit: "symbol", logoPath: "assets/logos/snowflake.svg?v=20260629-visible-area-v4" },
-  { id: "cloudflare", name: "Cloudflare", ticker: "NET", color: "#f48120", logoColor: "#f48120", optionLogoFit: "wide-symbol", preserveOptionLogoColors: true, logoPath: "assets/logos/cloudflare.svg?v=20260717-brand-colors-v5" },
-  { id: "adobe", name: "Adobe", ticker: "ADBE", color: "#ff3366", logoColor: "#eb1000", optionLogoFit: "symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/adobe.svg?v=20260830-compact-marks", logoPath: "assets/logos/adobe.svg?v=20260629-visible-area-v4" },
-  { id: "zoom", name: "Zoom", ticker: "ZM", color: "#6b8cff", logoIsMask: true, logoColor: "#2d8cff", optionLogoFit: "wide-symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/zoom.svg?v=20260830-compact-marks", logoPath: "assets/logos/zoom.svg?v=20260629-visible-area-v4" },
-  { id: "coreweave", name: "CoreWeave", ticker: "CRWV", color: "#01d1ff", logoIsMask: true, logoColor: "#000000", optionLogoDeepColor: "#f5f7fa", optionLogoFit: "symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/coreweave.svg?v=20260830-compact-marks", logoPath: "assets/logos/coreweave.svg?v=20260629-visible-area-v4" },
-  { id: "nebius", name: "Nebius", ticker: "NBIS", color: "#b9ff38", logoIsMask: true, logoColor: "#000000", optionLogoColor: "#b9ff38", optionLogoFit: "symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/nebius.svg?v=20260830-compact-marks", logoPath: "assets/logos/nebius.svg?v=20260629-visible-area-v4" },
-  { id: "chronoscale", name: "ChronoScale", ticker: "CHRN", color: "#768cff", logoIsMask: true, logoColor: "#4f46e5", optionLogoFit: "symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/chronoscale.svg?v=20260830-compact-marks", logoPath: "assets/logos/chronoscale.svg?v=20260629-visible-area-v4" },
-  { id: "spacex", name: "SpaceX", ticker: "SPCX", color: "#a8b5c8", logoIsMask: true, logoColor: "#005288", optionLogoFit: "wide-symbol", logoPath: "assets/logos/spacex.svg?v=20261101-cash-flow" },
-  { id: "sharonai", name: "SharonAI", ticker: "SHAZ", color: "#ffbd3f", logoIsMask: true, logoColor: "#d97706", optionLogoFit: "symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/sharonai.svg?v=20260830-compact-marks", logoPath: "assets/logos/sharonai.svg?v=20260629-visible-area-v4" },
+const COMPANY_STYLES = [
+  { id: "iren", color: "#71da80", logoIsMask: true, logoColor: "#0b344f", preserveOptionLogoColors: true, optionLogoFit: "wide-symbol", optionLogoPath: "assets/logos/options/iren.svg?v=20261106-iren-original", logoPath: "assets/logos/iren.svg?v=20261106-iren-monochrome" },
+  { id: "nvidia", color: "#9be000", preserveSeriesColor: true, logoIsMask: true, logoColor: "#76b900", optionLogoFit: "wide-symbol", logoPath: "assets/logos/nvidia.svg?v=20260629-visible-area-v4" },
+  { id: "alphabet", color: "#008894", deepColor: "#00d4e8", logoColor: "#4285f4", optionLogoFit: "symbol", preserveOptionLogoColors: true, logoPath: "assets/logos/alphabet.svg?v=20260717-brand-colors-v5" },
+  { id: "apple", color: "#4b5563", deepColor: "#7b8490", logoColor: "#000000", optionLogoFit: "symbol", logoPath: "assets/logos/apple.svg?v=20260629-visible-area-v4" },
+  { id: "microsoft", color: "#57a0ff", preserveSeriesColor: true, logoColor: "#737373", optionLogoFit: "symbol", preserveOptionLogoColors: true, optionLogoPath: "assets/logos/options/microsoft.svg?v=20260830-compact-marks", logoPath: "assets/logos/microsoft.svg?v=20260629-visible-area-v4" },
+  { id: "amazon", color: "#a86400", deepColor: "#ff9900", logoColor: "#ff9900", optionLogoFit: "wide-symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/amazon.svg?v=20260830-compact-marks", logoPath: "assets/logos/amazon.svg?v=20260629-visible-area-v4" },
+  { id: "avgo", color: "#b8a1ff", logoIsMask: true, logoColor: "#cc092f", optionLogoFit: "symbol", logoPath: "assets/logos/avgo.svg?v=20260629-visible-area-v4" },
+  { id: "meta", color: "#a21caf", deepColor: "#d946ef", logoIsMask: true, logoColor: "#0866ff", optionLogoFit: "wide-symbol", logoPath: "assets/logos/meta.svg?v=20260629-visible-area-v4" },
+  { id: "tsmc", color: "#35d0ff", logoColor: "#e60012", preserveOptionLogoColors: true, optionLogoPath: "assets/logos/tsmc.svg?v=20261121-brand-colors#tsmc-picker", logoPath: "assets/logos/tsmc.svg?v=20261121-brand-colors" },
+  { id: "tsla", color: "#700020", deepColor: "#bd0026", logoIsMask: true, logoColor: "#e82127", optionLogoFit: "symbol", logoPath: "assets/logos/tsla.svg?v=20260629-visible-area-v4" },
+  { id: "walmart", color: "#86d63b", logoColor: "#0071ce", optionLogoColor: "#ffc220", optionLogoFit: "symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/walmart.svg?v=20260830-compact-marks", logoPath: "assets/logos/walmart.svg?v=20260717-brand-colors-v5" },
+  { id: "berkshire", color: "#caa96b", logoIsMask: true, logoColor: "#003f73", logoPath: "assets/logos/berkshire.svg?v=20260629-visible-area-v4" },
+  { id: "jpmorgan", color: "#2aa6a4", logoIsMask: true, logoColor: "#005eb8", optionLogoColor: "#117aca", optionLogoFit: "symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/chase.svg?v=20260830-compact-marks", logoPath: "assets/logos/jpmorgan.svg?v=20260629-visible-area-v4" },
+  { id: "lilly", color: "#ff6b6b", logoIsMask: true, logoColor: "#d52b1e", logoPath: "assets/logos/lilly.svg?v=20260629-visible-area-v4" },
+  { id: "exxon", color: "#ff7058", logoIsMask: true, logoColor: "#ed1b2f", logoPath: "assets/logos/exxon.svg?v=20260629-visible-area-v4" },
+  { id: "visa", color: "#4d6bff", logoIsMask: true, logoColor: "#1434cb", logoPath: "assets/logos/visa.svg?v=20260629-visible-area-v4" },
+  { id: "asml", color: "#58c4dd", logoIsMask: true, logoColor: "#0074c8", logoPath: "assets/logos/asml.svg?v=20260629-visible-area-v4" },
+  { id: "skhynix", color: "#e0002a", logoColor: "#e0002a", optionLogoFit: "wide-symbol", logoPath: "assets/logos/skhynix.svg?v=20261028-sk-hynix" },
+  { id: "micron", color: "#8b7dff", logoIsMask: true, logoColor: "#0057b8", optionLogoFit: "wide-symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/micron.svg?v=20260830-compact-marks", logoPath: "assets/logos/micron.svg?v=20260629-visible-area-v4" },
+  { id: "jnj", color: "#ff4d6d", logoIsMask: true, logoColor: "#d71920", logoPath: "assets/logos/jnj.svg?v=20260629-visible-area-v4" },
+  { id: "oracle", color: "#f45d48", logoIsMask: true, logoColor: "#f80000", optionLogoFit: "wide-symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/oracle.svg?v=20260830-compact-marks", logoPath: "assets/logos/oracle.svg?v=20260629-visible-area-v4" },
+  { id: "amd", color: "#66d17a", logoIsMask: true, logoColor: "#000000", optionLogoDeepColor: "#f5f7fa", optionLogoFit: "symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/amd.svg?v=20260830-compact-marks", logoPath: "assets/logos/amd.svg?v=20260629-visible-area-v4" },
+  { id: "mastercard", color: "#ff9d57", logoColor: "#eb001b", optionLogoFit: "wide-symbol", preserveOptionLogoColors: true, logoPath: "assets/logos/mastercard.svg?v=20260717-brand-colors-v5" },
+  { id: "costco", color: "#e0709e", logoColor: "#e31837", preserveOptionLogoColors: true, logoPath: "assets/logos/costco.svg?v=20260717-brand-colors-v5" },
+  { id: "netflix", color: "#e50914", logoIsMask: true, logoColor: "#e50914", optionLogoFit: "symbol", logoPath: "assets/logos/netflix.svg?v=20260629-visible-area-v4" },
+  { id: "bankofamerica", color: "#7aa6ff", logoColor: "#e31837", optionLogoFit: "wide-symbol", preserveOptionLogoColors: true, logoPath: "assets/logos/bankofamerica.svg?v=20260717-brand-colors-v5" },
+  { id: "caterpillar", color: "#d8b04c", logoColor: "#1a1a1a", logoPath: "assets/logos/caterpillar.svg?v=20260717-brand-colors-v5" },
+  { id: "chevron", color: "#5fb3d9", logoColor: "#0054a6", optionLogoFit: "wide-symbol", preserveOptionLogoColors: true, logoPath: "assets/logos/chevron.svg?v=20260717-brand-colors-v5" },
+  { id: "palantir", color: "#b877ff", logoIsMask: true, logoColor: "#101820", optionLogoFit: "symbol", logoPath: "assets/logos/palantir.svg?v=20260629-visible-area-v4" },
+  { id: "cisco", color: "#4fb6c2", logoIsMask: true, logoColor: "#1ba0d7", optionLogoFit: "wide-symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/cisco.svg?v=20260830-compact-marks", logoPath: "assets/logos/cisco.svg?v=20260629-visible-area-v4" },
+  { id: "abbvie", color: "#7f78d2", logoIsMask: true, logoColor: "#071d49", logoPath: "assets/logos/abbvie.svg?v=20260629-visible-area-v4" },
+  { id: "homedepot", color: "#f97316", logoIsMask: true, logoColor: "#f96302", optionLogoFit: "symbol", logoPath: "assets/logos/homedepot.svg?v=20260629-visible-area-v4" },
+  { id: "ibm", color: "#648fff", logoIsMask: true, logoColor: "#0f62fe", logoPath: "assets/logos/ibm.svg?v=20260629-visible-area-v4" },
+  { id: "sap", color: "#00b8f1", logoIsMask: true, logoColor: "#008fd3", logoPath: "assets/logos/sap.svg?v=20260629-visible-area-v4" },
+  { id: "crowdstrike", color: "#ff5a67", logoIsMask: true, logoColor: "#fc0000", optionLogoFit: "wide-symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/crowdstrike.svg?v=20260830-compact-marks", logoPath: "assets/logos/crowdstrike.svg?v=20260629-visible-area-v4" },
+  { id: "salesforce", color: "#1fb6ff", logoIsMask: true, logoColor: "#00a1e0", optionLogoFit: "wide-symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/salesforce.svg?v=20260830-compact-marks", logoPath: "assets/logos/salesforce.svg?v=20260629-visible-area-v4" },
+  { id: "servicenow", color: "#7ee787", logoIsMask: true, logoColor: "#3a7d44", optionLogoColor: "#62d84e", optionLogoFit: "symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/servicenow.svg?v=20260830-compact-marks", logoPath: "assets/logos/servicenow.svg?v=20260629-visible-area-v4" },
+  { id: "datadog", color: "#9b87f5", logoIsMask: true, logoColor: "#632ca6", optionLogoFit: "symbol", logoPath: "assets/logos/datadog.svg?v=20260629-visible-area-v4" },
+  { id: "snowflake", color: "#29b5e8", logoIsMask: true, logoColor: "#29b5e8", optionLogoFit: "symbol", logoPath: "assets/logos/snowflake.svg?v=20260629-visible-area-v4" },
+  { id: "cloudflare", color: "#f48120", logoColor: "#f48120", optionLogoFit: "wide-symbol", preserveOptionLogoColors: true, logoPath: "assets/logos/cloudflare.svg?v=20260717-brand-colors-v5" },
+  { id: "adobe", color: "#ff3366", logoColor: "#eb1000", optionLogoFit: "symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/adobe.svg?v=20260830-compact-marks", logoPath: "assets/logos/adobe.svg?v=20260629-visible-area-v4" },
+  { id: "zoom", color: "#6b8cff", logoIsMask: true, logoColor: "#2d8cff", optionLogoFit: "wide-symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/zoom.svg?v=20260830-compact-marks", logoPath: "assets/logos/zoom.svg?v=20260629-visible-area-v4" },
+  { id: "coreweave", color: "#01d1ff", logoIsMask: true, logoColor: "#000000", optionLogoDeepColor: "#f5f7fa", optionLogoFit: "symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/coreweave.svg?v=20260830-compact-marks", logoPath: "assets/logos/coreweave.svg?v=20260629-visible-area-v4" },
+  { id: "nebius", color: "#b9ff38", logoIsMask: true, logoColor: "#000000", optionLogoColor: "#b9ff38", optionLogoFit: "symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/nebius.svg?v=20260830-compact-marks", logoPath: "assets/logos/nebius.svg?v=20260629-visible-area-v4" },
+  { id: "chronoscale", color: "#768cff", logoIsMask: true, logoColor: "#4f46e5", optionLogoFit: "symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/chronoscale.svg?v=20260830-compact-marks", logoPath: "assets/logos/chronoscale.svg?v=20260629-visible-area-v4" },
+  { id: "spacex", color: "#a8b5c8", logoIsMask: true, logoColor: "#005288", optionLogoFit: "wide-symbol", logoPath: "assets/logos/spacex.svg?v=20261101-cash-flow" },
+  { id: "sharonai", color: "#ffbd3f", logoIsMask: true, logoColor: "#d97706", optionLogoFit: "symbol", optionLogoIsMask: true, optionLogoPath: "assets/logos/options/sharonai.svg?v=20260830-compact-marks", logoPath: "assets/logos/sharonai.svg?v=20260629-visible-area-v4" },
 ];
+const COMPANIES = (window.CompanyRegistry?.COMPANY_SOURCES ?? []).map(({ id, name, ticker }) => ({
+  id, name, ticker, ...COMPANY_STYLES.find(style => style.id === id),
+}));
 const COMPANY_ENGLISH_NAMES = {
   iren: "IREN",
   nvidia: "NVIDIA",
@@ -404,6 +407,7 @@ const {
   shouldResetRangeAfterApplyingCompanies,
   getDisplayPeriodStart,
   findLongestContiguousDataRange,
+  getCompanySumRange,
   extendRangeEndToLatestAvailablePeriod,
 } = window.CompanySelectionUtils;
 
@@ -659,6 +663,7 @@ const rightTickerLabelsPlugin = {
     }
 
     const labels = [];
+    const active = new Set(chart.getActiveElements().map(item => item.datasetIndex));
 
     chart.data.datasets.forEach((dataset, datasetIndex) => {
       if (dataset.hidden) return;
@@ -682,16 +687,33 @@ const rightTickerLabelsPlugin = {
 
       labels.push({
         ticker: company.ticker,
-        y: endPoint.y,
+        x: endPoint.x, y: endPoint.y, anchorY: endPoint.y,
+        color: dataset.borderColor, active: active.has(datasetIndex),
       });
     });
 
     if (labels.length === 0) return;
 
-    labels.sort((a, b) => a.y - b.y);
     const minGap = 13;
     const topBound = chartArea.top + 8;
     const bottomBound = chartArea.bottom - 8;
+    // Prioritize the user's current series and distribute the remaining
+    // labels over the chart. The complete roster stays in the data table.
+    const compact = chart.width <= COMPACT_CHART_MAX_WIDTH;
+    const capacity = Math.min(compact ? 6 : 16, Math.floor((bottomBound - topBound) / minGap) + 1);
+    if (capacity <= 0) return;
+    labels.sort((a, b) => Number(b.active) - Number(a.active) || a.y - b.y);
+    if (labels.length > capacity) {
+      const candidates = labels.splice(0);
+      labels.push(candidates.shift());
+      while (labels.length < capacity) {
+        const separation = point => Math.min(...labels.map(other => Math.abs(other.y - point.y)));
+        const next = candidates.reduce((best, candidate) => separation(candidate) > separation(best) ? candidate : best);
+        labels.push(next);
+        candidates.splice(candidates.indexOf(next), 1);
+      }
+    }
+    labels.sort((a, b) => a.y - b.y);
 
     labels.forEach((item, index) => {
       if (index === 0) {
@@ -710,19 +732,28 @@ const rightTickerLabelsPlugin = {
     }
 
     ctx.save();
-    ctx.font = `600 11px ${chartFontFamily}`;
+    ctx.font = `600 ${compact ? 9 : 11}px ${chartFontFamily}`;
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
     ctx.lineWidth = 3;
-    const labelX = chartArea.right + 8;
+    const labelX = chartArea.right + 7;
+    const labelWidth = chart.width - labelX - 1;
 
     labels.forEach((item) => {
+      if (labelWidth < 12) return;
+      ctx.strokeStyle = item.color;
+      ctx.lineWidth = item.active ? 2 : 1;
+      ctx.beginPath();
+      ctx.moveTo(item.x, item.anchorY);
+      ctx.lineTo(labelX - 2, item.y);
+      ctx.stroke();
       if (isDeepTheme) {
+        ctx.lineWidth = 3;
         ctx.strokeStyle = tickerStroke;
-        ctx.strokeText(item.ticker, labelX, item.y);
+        ctx.strokeText(item.ticker, labelX, item.y, labelWidth);
       }
-      ctx.fillStyle = labelColor;
-      ctx.fillText(item.ticker, labelX, item.y);
+      ctx.fillStyle = item.active ? item.color : labelColor;
+      ctx.fillText(item.ticker, labelX, item.y, labelWidth);
     });
 
     ctx.restore();
@@ -1049,16 +1080,11 @@ const COMPACT_CHART_MAX_WIDTH = 520;
 const COMPACT_Y_AXIS_MIN_RESERVED_WIDTH = 58;
 const COMPACT_Y_AXIS_RESERVED_EXTRA_WIDTH = 18;
 const COMPACT_SINGLE_COMPANY_RIGHT_PADDING = 4;
-const COMPACT_MULTI_COMPANY_RIGHT_PADDING = 22;
+const COMPACT_MULTI_COMPANY_RIGHT_PADDING = 42;
 const SINGLE_COMPANY_WATERMARK_MIN_FONT_SIZE = 64;
 const COMPACT_SINGLE_COMPANY_WATERMARK_MIN_FONT_SIZE = 34;
 const SINGLE_COMPANY_WATERMARK_ALPHA = 0.1;
-const EXPORT_DEVICE_PIXEL_RATIO = 8;
-const SINGLE_COMPANY_BAR_MIN_THICKNESS = 6;
-const SINGLE_COMPANY_BAR_MAX_THICKNESS = 28;
-const SINGLE_COMPANY_BAR_WIDTH_RATIO = 0.56;
-const SINGLE_COMPANY_BAR_WIDTH_RESERVED_SPACE = 220;
-const SINGLE_COMPANY_BAR_FALLBACK_WIDTH = 1200;
+let exportInProgress = false;
 const GROUPED_COMPANY_BAR_MAX_THICKNESS = 18;
 const DATE_AXIS_DAY_MS = 24 * 60 * 60 * 1000;
 const BAR_TOOLTIP_VERTICAL_OFFSET = 18;
@@ -1068,132 +1094,7 @@ const BAR_TOOLTIP_FALLBACK_WIDTH = 190;
 const BAR_TOOLTIP_FALLBACK_HEIGHT = 78;
 const BAR_TOOLTIP_OTHER_BAR_MAX_PENALTY = 60;
 
-const state = {
-  chart: null,
-  metric: DEFAULT_INITIAL_VIEW.metric,
-  frequency: DEFAULT_INITIAL_VIEW.frequency,
-  chartMode: DEFAULT_INITIAL_VIEW.chartMode,
-  priceComparisonEnabled: DEFAULT_INITIAL_VIEW.priceComparisonEnabled,
-  growthOverlayEnabled: false,
-  companySumEnabled: false,
-  growthChartExtraHeight: 0,
-  baseChartPlotHeight: null,
-  chartWrapperVerticalInset: null,
-  chartPlotVerticalInset: null,
-  baseWatermarkLayout: null,
-  pendingGrowthOverlayLayout: null,
-  lastPriceOverlayPointCount: 0,
-  visibleCompanies: new Set(DEFAULT_VISIBLE_COMPANIES),
-  pendingCompanies: new Set(DEFAULT_VISIBLE_COMPANIES),
-  rangeStart: 0,
-  rangeEnd: 0,
-  generatedAtIso: null,
-  generatedAtLabel: "-",
-  loadSummary: null,
-  loadedStatusText: "",
-  loadedStatusIsError: false,
-  pendingVisibilityRefreshId: null,
-  dataByFrequency: {
-    quarterly: {
-      revenue: new Map(),
-      netIncome: new Map(),
-      operatingIncome: new Map(),
-      freeCashFlow: new Map(),
-      capex: new Map(),
-      operatingCashFlow: new Map(),
-      grossMargin: new Map(),
-      pe: new Map(),
-      roe: new Map(),
-      revenueGrowth: new Map(),
-      profitGrowth: new Map(),
-    },
-    annual: {
-      revenue: new Map(),
-      netIncome: new Map(),
-      operatingIncome: new Map(),
-      freeCashFlow: new Map(),
-      capex: new Map(),
-      operatingCashFlow: new Map(),
-      grossMargin: new Map(),
-      pe: new Map(),
-      roe: new Map(),
-      revenueGrowth: new Map(),
-      profitGrowth: new Map(),
-    },
-    rollingAnnual: {
-      revenue: new Map(),
-      netIncome: new Map(),
-      operatingIncome: new Map(),
-      freeCashFlow: new Map(),
-      capex: new Map(),
-      operatingCashFlow: new Map(),
-      grossMargin: new Map(),
-      pe: new Map(),
-      roe: new Map(),
-      revenueGrowth: new Map(),
-      profitGrowth: new Map(),
-    },
-  },
-  periodEndDatesByCompany: new Map(),
-  reportDatesByCompany: new Map(),
-  forecastFlagsByFrequency: {
-    quarterly: {
-      revenue: new Map(),
-      netIncome: new Map(),
-      operatingIncome: new Map(),
-      freeCashFlow: new Map(),
-      capex: new Map(),
-      operatingCashFlow: new Map(),
-      grossMargin: new Map(),
-      pe: new Map(),
-      roe: new Map(),
-      revenueGrowth: new Map(),
-      profitGrowth: new Map(),
-    },
-    annual: {
-      revenue: new Map(),
-      netIncome: new Map(),
-      operatingIncome: new Map(),
-      freeCashFlow: new Map(),
-      capex: new Map(),
-      operatingCashFlow: new Map(),
-      grossMargin: new Map(),
-      pe: new Map(),
-      roe: new Map(),
-      revenueGrowth: new Map(),
-      profitGrowth: new Map(),
-    },
-    rollingAnnual: {
-      revenue: new Map(),
-      netIncome: new Map(),
-      operatingIncome: new Map(),
-      freeCashFlow: new Map(),
-      capex: new Map(),
-      operatingCashFlow: new Map(),
-      grossMargin: new Map(),
-      pe: new Map(),
-      roe: new Map(),
-      revenueGrowth: new Map(),
-      profitGrowth: new Map(),
-    },
-  },
-};
-
-function computeSingleCompanyBarThickness(visibleLabelCount) {
-  const count = Math.max(1, Number(visibleLabelCount) || 1);
-  const containerWidth =
-    chartEl?.parentElement?.clientWidth ||
-    chartEl?.clientWidth ||
-    SINGLE_COMPANY_BAR_FALLBACK_WIDTH;
-  const usableWidth = Math.max(320, containerWidth - SINGLE_COMPANY_BAR_WIDTH_RESERVED_SPACE);
-  const slotWidth = usableWidth / count;
-  const nextThickness = slotWidth * SINGLE_COMPANY_BAR_WIDTH_RATIO;
-
-  return Math.max(
-    SINGLE_COMPANY_BAR_MIN_THICKNESS,
-    Math.min(SINGLE_COMPANY_BAR_MAX_THICKNESS, nextThickness),
-  );
-}
+const state = createDashboardState();
 
 function getChartContainerWidth() {
   return chartEl?.parentElement?.clientWidth || chartEl?.clientWidth || window.innerWidth || 0;
@@ -1261,7 +1162,6 @@ function refreshLoadedStatusText() {
     stamp: state.generatedAtLabel,
     count: COMPANIES.length,
     loadedCount: summary.loadedCount,
-    forecastCount: summary.forecastCount,
     warningCount: summary.warningCount,
   };
   state.loadedStatusText = summary.warningCount > 0
@@ -1791,7 +1691,7 @@ function findNonOverlappingTooltipPosition({ chart, activeElement, preferredX, p
   if (!chartArea) return { x: preferredX, y: preferredY };
 
   const tooltipSize = getTooltipBoxSize(tooltip);
-  const activeWidth = Math.max(Number(activeElement?.width) || 0, SINGLE_COMPANY_BAR_MIN_THICKNESS);
+  const activeWidth = Math.max(Number(activeElement?.width) || 0, 1);
   const activeLeft = preferredX - activeWidth / 2;
   const activeRight = preferredX + activeWidth / 2;
   const activeBarRect = getBarRectFromElement(activeElement);
@@ -1900,6 +1800,8 @@ function registerInteractionModes() {
 
   Chart.Interaction.modes.barPriority = function barPriorityInteraction(chart, eventPosition, options, useFinalPosition) {
     const barItem = findVisibleBarInteractionItem(chart, eventPosition, useFinalPosition);
+    const priceItem = findPriceInteractionItem(chart, eventPosition);
+    if (priceItem) return barItem ? [barItem, priceItem] : [priceItem];
     if (barItem) {
       const growthItems = collectGrowthInteractionItemsAtIndex(chart, barItem.index);
       return [barItem, ...growthItems];
@@ -1914,6 +1816,99 @@ function registerInteractionModes() {
 
     return [];
   };
+}
+
+function findPriceInteractionItem(chart, { x, y }) {
+  const meta = chart.getSortedVisibleDatasetMetas().find(item => chart.data.datasets[item.index]?.priceOverlay);
+  if (!meta || !Number.isFinite(x) || !Number.isFinite(y)) return null;
+  const points = meta.data;
+  const tolerance = 7;
+  // Prices have thousands of points. Only inspect the nearby trading days
+  // and the segments entering the pointer's hit radius.
+  let lo = 0, hi = points.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if (points[mid].x < x - tolerance) lo = mid + 1;
+    else hi = mid;
+  }
+  let bestIndex = -1, bestDistance = Infinity;
+  for (let i = Math.max(0, lo - 1); i < points.length; i++) {
+    const point = points[i], next = points[i + 1];
+    if (!point.skip && Number.isFinite(point.y)) {
+      const distance = Math.hypot(x - point.x, y - point.y);
+      if (distance <= tolerance && distance < bestDistance) {
+        bestIndex = i;
+        bestDistance = distance;
+      }
+      if (next && !next.skip && Number.isFinite(next.y)) {
+        const segment = distanceToLineSegment({ x, y }, point, next);
+        if (segment <= tolerance && segment < bestDistance) {
+          bestIndex = distance <= Math.hypot(x - next.x, y - next.y) ? i : i + 1;
+          bestDistance = segment;
+        }
+      }
+    }
+    if (point.x > x + tolerance) break;
+  }
+  return bestIndex < 0 ? null : { element: points[bestIndex], datasetIndex: meta.index, index: bestIndex };
+}
+
+const keyboardReadingPlugin = {
+  id: "keyboardReading",
+  beforeEvent(chart, { event }) {
+    if (!chart.keyboardReading) return;
+    // Chromium may deliver the synthetic mouseout of an earlier tap after
+    // the first keystroke. Keep keyboard focus until a new pointer action.
+    if (event.type === "mouseout" && document.activeElement === chart.canvas) return false;
+    chart.keyboardReading = false;
+  },
+};
+
+function navigateChart(event) {
+  const chart = state.chart;
+  const { key } = event;
+  if (!chart || event.altKey || event.ctrlKey || event.metaKey ||
+      !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "Escape"].includes(key)) return;
+  event.preventDefault();
+  const live = document.getElementById("chartReading");
+  const show = (items, anchor) => {
+    chart.keyboardReading = items.length > 0;
+    chart.setActiveElements(items);
+    chart.tooltip.setActiveElements(items, anchor);
+    chart.draw();
+    if (live) live.textContent = items.length
+      ? [ ...chart.tooltip.title, ...chart.tooltip.body.flatMap(item => item.lines), ...chart.tooltip.footer ].join(" ")
+      : "";
+  };
+  if (key === "Escape") {
+    show([], { x: 0, y: 0 });
+    return;
+  }
+  const current = chart.tooltip.getActiveElements()[0];
+  const series = chart.data.datasets.map((dataset, datasetIndex) => {
+    if (!chart.isDatasetVisible(datasetIndex)) return null;
+    const points = chart.getDatasetMeta(datasetIndex).data;
+    const indices = points.flatMap((point, i) => {
+      const raw = dataset.data[i];
+      return !point.skip && isFiniteNumber(raw?.y ?? raw) ? [i] : [];
+    });
+    return indices.length ? { datasetIndex, points, indices } : null;
+  }).filter(Boolean);
+  if (!series.length) return;
+  const active = Math.max(0, series.findIndex(item => item.datasetIndex === current?.datasetIndex));
+  const direction = key === "ArrowUp" ? -1 : key === "ArrowDown" ? 1 : 0;
+  const { datasetIndex, points, indices } = series[(active + direction + series.length) % series.length];
+  let index;
+  if (key === "Home") index = indices[0];
+  else if (key === "End" || !current) index = indices.at(-1);
+  else if (direction) {
+    const x = current.element.x;
+    index = indices.reduce((a, b) => Math.abs(points[a].x - x) <= Math.abs(points[b].x - x) ? a : b);
+  } else {
+    const offset = key === "ArrowLeft" ? -1 : 1;
+    index = indices[clampNumber(indices.indexOf(current.index) + offset, 0, indices.length - 1)];
+  }
+  show([{ datasetIndex, index }], { x: points[index].x, y: points[index].y });
 }
 
 function registerTooltipPositioners() {
@@ -2010,6 +2005,10 @@ function getVisibleDataBounds(frequency = state.frequency, metric = state.metric
     return allFundamentalsPresent || pricePeriods.has(label);
   });
 
+  if (state.companySumEnabled && FinancialMetricsUtils.canSumCompanies(metric, visibleCompanyIds.length)) {
+    return getCompanySumRange(sharedPeriods, displayStartIndex);
+  }
+
   const availablePeriods = labels.map((label, index) => {
     if (index < displayStartIndex) return false;
     const anyFundamentalPresent = visibleCompanyIds.some((companyId) => (
@@ -2027,6 +2026,19 @@ function getVisibleDataBounds(frequency = state.frequency, metric = state.metric
 }
 
 function setRangeToVisibleDataBounds(frequency = state.frequency, metric = state.metric) {
+  state.rangeManual = false;
+  // Add a new trading quarter to the slider itself, not just the rendered
+  // chart. The financial data may still end in the preceding quarter.
+  if (state.priceComparisonEnabled && canEnablePriceComparisonForCurrentView()) {
+    const extended = PriceComparisonUtils.extendVisibleLabelsThroughLatestPrice({
+      visibleLabels: QUARTER_LABELS, allLabels: QUARTER_LABELS,
+      priceDates: getPriceCoverageDates(), frequency: "quarterly",
+    });
+    for (const label of extended.slice(QUARTER_LABELS.length)) {
+      QUARTER_LABELS.push(label);
+      if (!ANNUAL_LABELS.includes(label.slice(0, 4))) ANNUAL_LABELS.push(label.slice(0, 4));
+    }
+  }
   const labels = getLabelsForFrequency(frequency);
   const displayStartIndex = getDisplayStartIndex(frequency);
   if (!labels.length) {
@@ -2043,6 +2055,12 @@ function setRangeToVisibleDataBounds(frequency = state.frequency, metric = state
 
 function setDefaultRangeForFrequency(frequency) {
   setRangeToVisibleDataBounds(frequency, state.metric);
+}
+
+function syncAutomaticRange() {
+  if (state.rangeManual) return;
+  setRangeToVisibleDataBounds();
+  syncRangeControls();
 }
 
 function setsMatch(currentSet, expectedItems) {
@@ -2176,6 +2194,7 @@ function setPriceComparisonEnabled(enabled) {
     syncGrowthOverlayControl();
   }
   state.priceComparisonEnabled = nextEnabled;
+  syncAutomaticRange();
   if (priceComparisonToggleEl) {
     priceComparisonToggleEl.checked = nextEnabled;
   }
@@ -2200,6 +2219,7 @@ function setGrowthOverlayEnabled(enabled) {
     if (priceComparisonToggleEl) priceComparisonToggleEl.checked = false;
   }
 
+  syncAutomaticRange();
   syncGrowthOverlayControl();
   refreshChart("none");
 }
@@ -2225,158 +2245,6 @@ function updateViewSummary() {
   syncPriceComparisonControl();
   syncGrowthOverlayControl();
   syncPresetButtons();
-}
-
-function emptySeries(labels) {
-  const map = new Map();
-  labels.forEach((label) => map.set(label, null));
-  return map;
-}
-
-function objectToSeries(labels, sourceObj) {
-  const series = emptySeries(labels);
-  if (!sourceObj || typeof sourceObj !== "object") return series;
-
-  labels.forEach((label) => {
-    const raw = sourceObj[label];
-    if (raw == null || raw === "") {
-      series.set(label, null);
-      return;
-    }
-
-    const value = typeof raw === "number" ? raw : Number(raw);
-    series.set(label, Number.isFinite(value) ? value : null);
-  });
-
-  return series;
-}
-
-function aggregateFlowAnnual(quarterSeries) {
-  const annual = emptySeries(ANNUAL_LABELS);
-
-  ANNUAL_LABELS.forEach((year) => {
-    const keys = [`${year}Q1`, `${year}Q2`, `${year}Q3`, `${year}Q4`];
-    const values = keys.map((k) => quarterSeries.get(k));
-    if (values.every((v) => isFiniteNumber(v))) {
-      annual.set(year, values.reduce((sum, v) => sum + v, 0));
-    } else {
-      annual.set(year, null);
-    }
-  });
-
-  return annual;
-}
-
-function aggregatePointAnnual(quarterSeries) {
-  const annual = emptySeries(ANNUAL_LABELS);
-
-  ANNUAL_LABELS.forEach((year) => {
-    const q4 = quarterSeries.get(`${year}Q4`);
-    annual.set(year, isFiniteNumber(q4) ? q4 : null);
-  });
-
-  return annual;
-}
-
-function aggregateFlowRollingAnnual(quarterSeries) {
-  const rolling = emptySeries(QUARTER_LABELS);
-  const entries = QUARTER_LABELS.map((label) => [label, quarterSeries.get(label)]);
-
-  PriceComparisonUtils.aggregateFlowRollingAnnualEntries(entries).forEach(([label, value]) => {
-    rolling.set(label, isFiniteNumber(value) ? value : null);
-  });
-
-  return rolling;
-}
-
-function aggregatePointRollingAverage(quarterSeries) {
-  const rolling = emptySeries(QUARTER_LABELS);
-  const entries = QUARTER_LABELS.map((label) => [label, quarterSeries.get(label)]);
-
-  PriceComparisonUtils.aggregatePointRollingAverageEntries(entries).forEach(([label, value]) => {
-    rolling.set(label, isFiniteNumber(value) ? value : null);
-  });
-
-  return rolling;
-}
-
-function aggregateMarginAnnual(quarterMarginSeries, quarterRevenueSeries) {
-  const annual = emptySeries(ANNUAL_LABELS);
-
-  ANNUAL_LABELS.forEach((year) => {
-    const keys = [`${year}Q1`, `${year}Q2`, `${year}Q3`, `${year}Q4`];
-    const pairs = keys.map((key) => ({
-      margin: quarterMarginSeries.get(key),
-      revenue: quarterRevenueSeries.get(key),
-    }));
-
-    if (!pairs.every((pair) => isFiniteNumber(pair.margin) && isFiniteNumber(pair.revenue))) {
-      annual.set(year, null);
-      return;
-    }
-
-    const revenueSum = pairs.reduce((sum, pair) => sum + pair.revenue, 0);
-    if (!isFiniteNumber(revenueSum) || revenueSum === 0) {
-      annual.set(year, null);
-      return;
-    }
-
-    const grossProfitSum = pairs.reduce((sum, pair) => sum + (pair.margin / 100) * pair.revenue, 0);
-    annual.set(year, (grossProfitSum / revenueSum) * 100);
-  });
-
-  return annual;
-}
-
-function aggregateMarginRollingAnnual(quarterMarginSeries, quarterRevenueSeries) {
-  const rolling = emptySeries(QUARTER_LABELS);
-  const entries = QUARTER_LABELS.map((label) => [
-    label,
-    {
-      margin: quarterMarginSeries.get(label),
-      revenue: quarterRevenueSeries.get(label),
-    },
-  ]);
-
-  PriceComparisonUtils.aggregateMarginRollingAnnualEntries(entries).forEach(([label, value]) => {
-    rolling.set(label, isFiniteNumber(value) ? value : null);
-  });
-
-  return rolling;
-}
-
-function computeAnnualGrowth(annualFlowSeries) {
-  return FinancialMetricsUtils.computeYearOverYearGrowth(ANNUAL_LABELS, annualFlowSeries, 1);
-}
-
-function computeQuarterlyGrowth(quarterFlowSeries) {
-  return FinancialMetricsUtils.computeYearOverYearGrowth(QUARTER_LABELS, quarterFlowSeries, 4);
-}
-
-function computeRollingAnnualGrowth(rollingFlowSeries) {
-  return FinancialMetricsUtils.computeYearOverYearGrowth(QUARTER_LABELS, rollingFlowSeries, 4);
-}
-
-function annualizeForecastFlags(quarterFlagsSet) {
-  const years = new Set();
-  quarterFlagsSet.forEach((period) => {
-    if (typeof period === "string" && period.length >= 4) years.add(period.slice(0, 4));
-  });
-  return years;
-}
-
-function rollingForecastFlags(quarterFlagsSet) {
-  const rollingFlags = new Set();
-
-  QUARTER_LABELS.forEach((period, index) => {
-    const start = Math.max(0, index - 3);
-    const windowKeys = QUARTER_LABELS.slice(start, index + 1);
-    if (windowKeys.some((key) => quarterFlagsSet.has(key))) {
-      rollingFlags.add(period);
-    }
-  });
-
-  return rollingFlags;
 }
 
 function formatYAxisTick(metricKey, value) {
@@ -2449,7 +2317,8 @@ function buildYAxisTitleParts(metricKey, frequencyKey) {
   const metric = getMetricTranslation(metricKey);
   const frequency = getFrequencyLabel(frequencyKey);
   return {
-    mainText: currentLanguage === "en" ? `${frequency} ${metric.name}` : `${frequency}${metric.name}`,
+    mainText: (frequencyKey !== "quarterly" && DashboardReadings.basis(metricKey, frequencyKey, currentLanguage === "en"))
+      || (currentLanguage === "en" ? `${frequency} ${metric.name}` : `${frequency}${metric.name}`),
     detailText: metric.unit,
   };
 }
@@ -2527,47 +2396,59 @@ async function downloadCurrentChartImage() {
   const originalDevicePixelRatio = chart.options.devicePixelRatio;
   const originalAnimation = chart.options.animation;
   const originalResponsive = chart.options.responsive;
-  const targetDevicePixelRatio = Math.max(
-    EXPORT_DEVICE_PIXEL_RATIO,
-    Math.ceil(window.devicePixelRatio || 1),
-  );
-
+  if (exportInProgress) return;
+  exportInProgress = true;
+  downloadBtn.disabled = true;
+  const hd = document.getElementById("exportQuality").value === "hd";
+  const scale = DashboardReadings.exportScale(originalWidth, originalHeight, hd, isCompactChartLayout());
   try {
-    setStatus(t("exporting", { scale: targetDevicePixelRatio }), false);
-
-    chart.options.animation = false;
-    chart.options.responsive = false;
-    chart.options.devicePixelRatio = targetDevicePixelRatio;
-    chart.resize(originalWidth, originalHeight);
-    chart.update("none");
-    await waitForNextPaint();
-
-    exportCanvas.width = chart.canvas.width;
-    exportCanvas.height = chart.canvas.height;
-    exportCtx.fillStyle = backgroundColor;
-    exportCtx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
-    exportCtx.drawImage(chart.canvas, 0, 0);
-  } catch (error) {
-    console.error(error);
+    for (const ratio of [scale, scale / 2]) {
+      let blob;
+      try {
+        setStatus(t("exporting", { scale: decimalFormatter.format(ratio) }));
+        chart.options.animation = false;
+        chart.options.responsive = false;
+        chart.options.devicePixelRatio = ratio;
+        chart.resize(originalWidth, originalHeight);
+        chart.update("none");
+        exportCanvas.width = chart.canvas.width;
+        exportCanvas.height = chart.canvas.height;
+        exportCtx.fillStyle = backgroundColor;
+        exportCtx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+        exportCtx.drawImage(chart.canvas, 0, 0);
+      } catch (error) {
+        console.warn(error);
+        continue;
+      } finally {
+        chart.options.devicePixelRatio = originalDevicePixelRatio;
+        chart.options.animation = originalAnimation;
+        chart.options.responsive = originalResponsive;
+        chart.resize();
+        chart.update("none");
+      }
+      try {
+        blob = await new Promise(resolve => exportCanvas.toBlob(resolve, "image/png"));
+      } catch (error) {
+        console.warn(error);
+      }
+      if (!blob?.size) continue;
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = filename;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      setStatus(t("downloaded", { filename }));
+      return;
+    }
     setStatus(t("exportRenderFailed"), true);
-    return;
   } finally {
-    chart.options.devicePixelRatio = originalDevicePixelRatio;
-    chart.options.animation = originalAnimation;
-    chart.options.responsive = originalResponsive;
-    chart.resize();
-    chart.update("none");
+    exportCanvas.width = exportCanvas.height = 0;
+    exportInProgress = false;
+    downloadBtn.disabled = false;
   }
-
-  const url = exportCanvas.toDataURL("image/png");
-  const anchor = document.createElement("a");
-  anchor.href = url;
-  anchor.download = filename;
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
-
-  setStatus(t("downloaded", { filename }), false);
 }
 
 function syncRangeControls() {
@@ -2592,6 +2473,8 @@ function syncRangeControls() {
 
   const startLabel = labels[state.rangeStart] ?? "-";
   const endLabel = labels[state.rangeEnd] ?? "-";
+  rangeStartEl.setAttribute("aria-valuetext", startLabel);
+  rangeEndEl.setAttribute("aria-valuetext", endLabel);
   rangeLabelEl.textContent = `${startLabel} - ${endLabel}`;
   updateRangeVisual();
 }
@@ -2638,6 +2521,7 @@ function alignRangeWithChartAxis() {
 
 const priceSource = document.getElementById("priceSource");
 const pendingPrices = new Set();
+const priceManifest = window.STOCK_PRICE_SOURCE_DATA?.manifest;
 let fullPriceRequest;
 
 function getPriceCoverageDates() {
@@ -2647,7 +2531,7 @@ function getPriceCoverageDates() {
 
 function hasPriceCoverage() {
   // If the startup script failed, keep the toggle available to recover from the full file.
-  return !window.STOCK_PRICE_SOURCE_DATA || getPriceCoverageDates().length > 0;
+  return !priceManifest || getPriceCoverageDates().length > 0;
 }
 
 function loadFullPrices() {
@@ -2655,30 +2539,44 @@ function loadFullPrices() {
     fullPriceRequest = new Promise((resolve, reject) => {
       const script = document.createElement("script");
       script.src = priceSource.dataset.src;
-      script.onload = () => { script.remove(); resolve(); };
+      const cached = window.STOCK_PRICE_SOURCE_DATA;
+      script.onload = () => {
+        script.remove();
+        const full = window.STOCK_PRICE_SOURCE_DATA;
+        window.STOCK_PRICE_SOURCE_DATA = cached ?? { companies: {}, meta: full?.meta };
+        if (!full || full === cached) reject(Error("Price history unavailable"));
+        else resolve(full);
+      };
       script.onerror = () => { script.remove(); reject(new Error("Price history unavailable")); };
       document.head.append(script);
-    }).finally(() => { fullPriceRequest = null; });
+    }).catch(error => { fullPriceRequest = null; throw error; });
   }
   return fullPriceRequest;
 }
 
 async function loadDailyPrices(id) {
-  if (priceSource.hasAttribute("data-split") && window.STOCK_PRICE_SOURCE_DATA) {
+  if (priceSource.hasAttribute("data-split") && priceManifest && !fullPriceRequest) {
     try {
       const version = new URL(priceSource.dataset.src, document.baseURI).search;
       const response = await fetch(`prices/${id}.json${version}`);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const company = await response.json();
-      if (!company.daily) throw new Error("Missing daily prices");
+      await window.PriceIntegrity.verifyPrice(company, priceManifest?.[id]);
       window.STOCK_PRICE_SOURCE_DATA.companies[id] = company;
       return;
     } catch (error) {
       console.warn("Using full price history", error);
     }
   }
-  await loadFullPrices();
-  if (!window.STOCK_PRICE_SOURCE_DATA?.companies?.[id]?.daily) throw new Error("Missing daily prices");
+  const all = await loadFullPrices();
+  try {
+    await window.PriceIntegrity.verifyPrice(all?.companies?.[id], priceManifest?.[id], false);
+    window.STOCK_PRICE_SOURCE_DATA.companies[id] = all.companies[id];
+  } catch (error) {
+    fullPriceRequest = null;
+    if (window.STOCK_PRICE_SOURCE_DATA?.companies) delete window.STOCK_PRICE_SOURCE_DATA.companies[id];
+    throw error;
+  }
 }
 
 async function ensurePriceOverlay() {
@@ -2697,10 +2595,12 @@ async function ensurePriceOverlay() {
   if (id !== getSingleVisibleCompanyId() || !state.priceComparisonEnabled) return;
   if (!getSingleCompanyDailyPrices()) {
     state.priceComparisonEnabled = false;
+    syncAutomaticRange();
     refreshChart("none");
     setStatus(t("priceDataNotLoaded"), true);
     return;
   }
+  syncAutomaticRange();
   refreshChart("none");
 }
 
@@ -2798,6 +2698,20 @@ function buildGrowthOverlayDataset(visibleLabels) {
   };
 }
 
+function financialDateOptions(companyId) {
+  return {
+    frequency: state.frequency, metric: state.metric,
+    reportDates: state.reportDatesByCompany.get(companyId),
+    periodEndDates: state.periodEndDatesByCompany.get(companyId),
+    observationDates: sourceData?.companies?.[companyId]?.peObservationDates,
+    asOf: sourceData?.meta?.generatedAt?.slice(0, 10),
+  };
+}
+
+function financialPointMetadata(companyId, label) {
+  return PriceComparisonUtils.financialPointMetadata({ ...financialDateOptions(companyId), label });
+}
+
 function buildFinancialDatasetValuesForVisibleLabels(dataset, visibleLabels, useQuarterSlotPoints) {
   const values = dataset.data.slice(0, visibleLabels.length);
   if (!useQuarterSlotPoints || dataset.priceOverlay) return values;
@@ -2805,9 +2719,7 @@ function buildFinancialDatasetValuesForVisibleLabels(dataset, visibleLabels, use
   return PriceComparisonUtils.buildFinancialPeriodEndSeries({
     values,
     visibleLabels,
-    frequency: state.frequency,
-    reportDates: state.reportDatesByCompany.get(dataset.companyId),
-    periodEndDates: state.periodEndDatesByCompany.get(dataset.companyId),
+    ...financialDateOptions(dataset.companyId),
   });
 }
 
@@ -2860,8 +2772,7 @@ function buildCompanySumDatasets() {
   const companies = COMPANIES.filter(company => state.visibleCompanies.has(company.id));
   const series = companies.map(company => state.dataByFrequency[state.frequency][state.metric].get(company.id));
   const totals = FinancialMetricsUtils.sumCompanySeries(rangeLabels, series);
-  const last = rangeLabels.findLastIndex(label => isFiniteNumber(totals.get(label)));
-  const labels = rangeLabels.slice(0, Math.max(1, last + 1));
+  const labels = rangeLabels;
   const encodings = getVisibleSeriesEncodings();
   const forecasts = companies.map(company => state.forecastFlagsByFrequency[state.frequency][state.metric].get(company.id) ?? new Set());
   if (getEffectiveChartMode() === "line") {
@@ -2905,7 +2816,6 @@ function buildDatasetsForView() {
     const series = state.dataByFrequency[state.frequency][metricKey].get(company.id) ?? emptySeries(fullLabels);
     const forecasted = state.forecastFlagsByFrequency[state.frequency][metricKey].get(company.id) ?? new Set();
 
-    const fullData = fullLabels.map((label) => series.get(label) ?? null);
     const useBarDataset = useBarForFocusedCompanies;
     const seriesEncoding = visibleSeriesEncodings.get(company.id) || {
       color: getBrandSeriesColor(company),
@@ -2919,8 +2829,7 @@ function buildDatasetsForView() {
         : getCompanyName(company),
       companyId: company.id,
       order: useBarDataset ? PriceComparisonUtils.getFinancialBarDatasetOrder() : 0,
-      fullData,
-      data: fullData.slice(state.rangeStart, state.rangeEnd + 1),
+      data: rangeLabels.map((label) => series.get(label) ?? null),
       forecastedLabels: [...forecasted],
       borderColor: seriesColor,
       backgroundColor: seriesColor,
@@ -2930,11 +2839,8 @@ function buildDatasetsForView() {
       grouped: useBarDataset ? groupedCompanyBars : undefined,
       barPercentage: useBarDataset ? (groupedCompanyBars ? 0.82 : 0.72) : 0.9,
       categoryPercentage: useBarDataset ? (groupedCompanyBars ? 0.84 : 0.82) : 0.9,
-      // Grouped bars use the actual category slot on every layout/resize.
-      // Fixed pixel widths ignore percentage gaps and can overlap adjacent groups.
-      barThickness: useBarDataset && !groupedCompanyBars
-        ? computeSingleCompanyBarThickness(rangeLabels.length)
-        : undefined,
+      // Chart.js computes widths from the bar slots on each resize. Price
+      // observations belong to the line dataset and do not set those slots.
       maxBarThickness: useBarDataset ? (groupedCompanyBars ? GROUPED_COMPANY_BAR_MAX_THICKNESS : 28) : undefined,
       pointRadius: useBarDataset ? 0 : 1.4,
       pointHoverRadius: 4.2,
@@ -2945,47 +2851,11 @@ function buildDatasetsForView() {
     };
   });
 
-  let lastVisibleValueIndex = -1;
-  let latestVisibleFinancialIndex = -1;
-  datasets.forEach((dataset) => {
-    if (dataset.hidden) return;
-    for (let index = dataset.fullData.length - 1; index >= 0; index -= 1) {
-      if (!isFiniteNumber(dataset.fullData[index])) continue;
-      latestVisibleFinancialIndex = Math.max(latestVisibleFinancialIndex, index);
-      break;
-    }
-    for (let index = dataset.data.length - 1; index >= 0; index -= 1) {
-      if (!isFiniteNumber(dataset.data[index])) continue;
-      lastVisibleValueIndex = Math.max(lastVisibleValueIndex, index);
-      break;
-    }
-  });
-
-  const trimmedEndIndex = lastVisibleValueIndex >= 0 ? lastVisibleValueIndex : 0;
-  const financialVisibleLabels = rangeLabels.slice(0, trimmedEndIndex + 1);
-  const shouldReservePriceComparisonRange = canEnablePriceComparisonForCurrentView();
-  const visibleLabels = shouldReservePriceComparisonRange
-    ? PriceComparisonUtils.extendVisibleLabelsThroughLatestPrice({
-      visibleLabels: financialVisibleLabels,
-      allLabels: fullLabels,
-      priceDates: getPriceCoverageDates(),
-      frequency: state.frequency,
-      allowExtension: PriceComparisonUtils.shouldExtendPriceComparisonLabels({
-        rangeEnd: state.rangeEnd,
-        latestVisibleFinancialIndex,
-        allLabelsLength: fullLabels.length,
-      }),
-    })
-    : financialVisibleLabels;
-  const paddedDatasets = datasets.map((dataset) => ({
-    ...dataset,
-    data: [
-      ...dataset.data.slice(0, trimmedEndIndex + 1),
-      ...Array(Math.max(0, visibleLabels.length - financialVisibleLabels.length)).fill(null),
-    ],
-  }));
+  // Automatic bounds already include the available prices. Once the user
+  // moves a handle, use exactly those slots for bars, lines and exports.
+  const visibleLabels = rangeLabels;
   const shouldUseFinancialQuarterSlotPoints = useBarForFocusedCompanies;
-  const trimmedDatasets = paddedDatasets.map((dataset) => ({
+  const plottedDatasets = datasets.map((dataset) => ({
     ...dataset,
     data: buildFinancialDatasetValuesForVisibleLabels(
       dataset,
@@ -3000,7 +2870,7 @@ function buildDatasetsForView() {
   const overlayDatasets = [priceOverlayDataset, growthOverlayDataset].filter(Boolean);
   return {
     labels: visibleLabels,
-    datasets: [...trimmedDatasets, ...overlayDatasets],
+    datasets: [...plottedDatasets, ...overlayDatasets],
   };
 }
 
@@ -3055,6 +2925,7 @@ function formatXAxisTick(value, label, density = null) {
   if (usesDateXAxis()) return formatDateAxisTick(value);
   if (state.frequency === "annual") return shouldShowXAxisYear(label, density) ? label : "";
   if (typeof label !== "string") return "";
+  if (density?.shortWindow) return label;
   return label.endsWith("Q1") && shouldShowXAxisYear(label, density) ? label.slice(0, 4) : "";
 }
 
@@ -3118,11 +2989,14 @@ function buildDateAxisTicks(scale) {
 function buildXAxisScaleOptions(effectiveChartMode, themeTokens, datasets, labels = []) {
   const dateAxis = usesDateXAxis(effectiveChartMode);
   const density = buildXAxisDensity(labels);
+  density.shortWindow = labels.length <= (density.compact ? 4 : 8);
   const common = {
     border: { color: "rgba(0,0,0,0)" },
     title: {
       display: !density.compact,
-      text: (FREQUENCY_META[state.frequency] ?? FREQUENCY_META.quarterly).axisTitle,
+      text: state.frequency === "annual"
+        ? (currentLanguage === "en" ? "Grouped by calendar quarter" : "按自然季度归组")
+        : FREQUENCY_META[state.frequency].axisTitle,
       color: themeTokens.axisColor,
       font: { family: themeTokens.chartFontFamily, size: 11, weight: "600" },
     },
@@ -3178,10 +3052,8 @@ function buildXAxisScaleOptions(effectiveChartMode, themeTokens, datasets, label
 
 function buildInteractionOptions(effectiveChartMode) {
   if (isCompanySumEnabled()) return { mode: "index", intersect: false };
-  return {
-    mode: usesDateXAxis(effectiveChartMode) ? "nearest" : "barPriority",
-    intersect: false,
-  };
+  if (effectiveChartMode === "line") return { mode: "nearest", intersect: true };
+  return { mode: "barPriority", intersect: false };
 }
 
 function resolveXGridColor(themeTokens, label, tickIndex) {
@@ -3462,7 +3334,6 @@ function syncChartDatasets(nextDatasets) {
     currentDataset.grouped = nextDataset.grouped;
     currentDataset.barPercentage = nextDataset.barPercentage;
     currentDataset.categoryPercentage = nextDataset.categoryPercentage;
-    currentDataset.barThickness = nextDataset.barThickness;
     currentDataset.maxBarThickness = nextDataset.maxBarThickness;
     currentDataset.pointRadius = nextDataset.pointRadius;
     currentDataset.pointHoverRadius = nextDataset.pointHoverRadius;
@@ -3579,6 +3450,11 @@ function refreshChart(updateMode = undefined) {
 }
 
 function updateChartStatus(hasPriceOverlay = false, _hasGrowthOverlay = false) {
+  const message = refreshReadings();
+  if (message) {
+    setStatus(message, true);
+    return;
+  }
   if (isCompanySumEnabled()) {
     const hasData = collectDatasetValues(state.chart?.data.datasets ?? []).length > 0;
     setStatus(hasData ? `${state.loadedStatusText} ${t("sumStatus")}` : t("sumNoData"), !hasData);
@@ -3767,7 +3643,7 @@ function applyCompanyPreset(presetKey) {
   syncPresetButtons();
 }
 
-function generateSelectedCompanies() {
+function generateSelectedCompanies({ sumModeChanged = false } = {}) {
   const shouldResetRange = shouldResetRangeAfterApplyingCompanies({
     appliedCompanies: state.visibleCompanies,
     pendingCompanies: state.pendingCompanies,
@@ -3777,12 +3653,44 @@ function generateSelectedCompanies() {
   prepareVisibleFinancials();
   if (!FinancialMetricsUtils.canSumCompanies(state.metric, state.visibleCompanies.size)) state.companySumEnabled = false;
 
-  if (shouldResetRange) {
+  if (shouldResetRange || (sumModeChanged && !state.rangeManual)) {
     setRangeToVisibleDataBounds(state.frequency, state.metric);
     syncRangeControls();
   }
 
   rebuildChartForCurrentView();
+}
+
+function chartTooltipTitle(context) {
+  const en = currentLanguage === "en";
+  const separator = getLabelSeparator();
+  const titles = [];
+  const point = context.find(item => !item.dataset.priceOverlay);
+  if (point) {
+    const label = point.raw?.periodLabel ?? point.label;
+    const prefix = state.frequency === "annual"
+      ? (en ? "Calendar quarters" : "按自然季度归组")
+      : FREQUENCY_META[state.frequency].tooltipPrefix;
+    titles.push(`${prefix}${separator}${label}`);
+    if (!isCompanySumEnabled()) {
+      const companyId = point.dataset.companyId ?? getSingleVisibleCompanyId();
+      const { periodStartDate, periodEndDate, reportDate, observationDate } = financialPointMetadata(companyId, label);
+      if (state.metric === "pe") {
+        const asOf = observationDate || (en ? "Unavailable" : "来源未提供");
+        titles.push(`${en ? "P/E observation" : "估值观察日"}${separator}${asOf}`);
+      } else {
+        if (periodStartDate && periodEndDate) {
+          titles.push(`${periodStartDate} – ${periodEndDate}`);
+        } else if (periodEndDate) {
+          titles.push(`${en ? "Period end" : "报告期末"}${separator}${periodEndDate}`);
+        }
+        if (reportDate) titles.push(`${en ? "Reported" : "披露日"}${separator}${reportDate}`);
+      }
+    }
+  }
+  const price = context.find(item => item.dataset.priceOverlay);
+  if (price?.raw?.date) titles.push(`${en ? "Trading day" : "交易日"}${separator}${price.raw.date}`);
+  return titles;
 }
 
 function buildChart() {
@@ -3944,31 +3852,23 @@ function buildChart() {
               const total = context.find(item => isFiniteNumber(item.raw?.sumTotal))?.raw.sumTotal;
               return isFiniteNumber(total) ? `${t("sumNetTotal")}${getLabelSeparator()}${formatMetricValue(state.metric, total)}` : "";
             },
-            title(context) {
-              const separator = getLabelSeparator();
-              if (isCompanySumEnabled()) return `${(FREQUENCY_META[state.frequency] ?? FREQUENCY_META.quarterly).tooltipPrefix}${separator}${context[0].raw?.periodLabel ?? context[0].label}`;
-              const reportDateContext = context.find((item) => item.raw?.reportDate);
-              const periodEndContext = context.find((item) => item.raw?.periodEndDate);
-              const reportDate = reportDateContext?.raw?.reportDate;
-              const periodEndDate = periodEndContext?.raw?.periodEndDate;
-              if (periodEndDate && reportDate && periodEndDate !== reportDate) {
-                return [
-                  `PERIOD END${separator}${periodEndDate}`,
-                  `FILED${separator}${reportDate}`,
-                ];
+            title: chartTooltipTitle,
+            afterLabel(context) {
+              if (isCompanySumEnabled() || context.dataset.priceOverlay || context.dataset.growthOverlay) return "";
+              const label = context.raw?.periodLabel ?? context.label;
+              const note = typeof metricReadingNote === "function" && metricReadingNote(context.dataset.companyId, label);
+              if (!note) return "";
+              const width = Math.min(360, Math.max(120, context.chart.width - 65));
+              const lines = [];
+              let line = "";
+              for (const word of note.match(/[\x21-\x7e]+|./gu) ?? []) {
+                if (line && context.chart.ctx.measureText(line + word).width > width) {
+                  lines.push(line);
+                  line = "";
+                }
+                line += word;
               }
-              if (reportDate) {
-                return `DATE${separator}${reportDate}`;
-              }
-              if (periodEndContext?.raw?.periodEndDate) {
-                return `PERIOD END${separator}${periodEndContext.raw.periodEndDate}`;
-              }
-              const priceContext = context.find((item) => item.dataset.priceOverlay);
-              if (priceContext?.raw?.date) {
-                return `DATE${separator}${priceContext.raw.date}`;
-              }
-              const prefix = (FREQUENCY_META[state.frequency] ?? FREQUENCY_META.quarterly).tooltipPrefix;
-              return `${prefix}${separator}${context[0].label}`;
+              return [...lines, line];
             },
             label(context) {
               const separator = getLabelSeparator();
@@ -3990,7 +3890,7 @@ function buildChart() {
       },
     },
     // The watermark must draw before rounded stacks clip the canvas to their columns.
-    plugins: [chartWatermarkPlugin, roundedSumStacksPlugin, rightTickerLabelsPlugin, customYAxisTitlePlugin],
+    plugins: [keyboardReadingPlugin, chartWatermarkPlugin, roundedSumStacksPlugin, rightTickerLabelsPlugin, customYAxisTitlePlugin],
   });
   state.pendingGrowthOverlayLayout = null;
   rememberChartGeometry();
@@ -4011,11 +3911,12 @@ function selectMetric(input) {
 }
 
 function bindEvents() {
+  chartEl.addEventListener("keydown", navigateChart);
   generateBtn.addEventListener("click", generateSelectedCompanies);
   sumCompaniesBtn?.addEventListener("click", () => {
     if (!FinancialMetricsUtils.canSumCompanies(state.metric, state.pendingCompanies.size)) return;
     state.companySumEnabled = !isCompanySumEnabled();
-    generateSelectedCompanies();
+    generateSelectedCompanies({ sumModeChanged: true });
   });
   showAllBtn.addEventListener("click", () => setAllVisibility(true));
   hideAllBtn.addEventListener("click", () => setAllVisibility(false));
@@ -4055,6 +3956,7 @@ function bindEvents() {
         (!isCompanySumEnabled() && state.visibleCompanies.size > 3)
       ) return;
       state.chartMode = input.value;
+      syncAutomaticRange();
       refreshChart("none");
     });
   });
@@ -4079,6 +3981,7 @@ function bindEvents() {
   });
 
   rangeStartEl.addEventListener("input", () => {
+    state.rangeManual = true;
     const next = Number(rangeStartEl.value);
     const displayStartIndex = getDisplayStartIndex(state.frequency);
     state.rangeStart = Number.isFinite(next) ? Math.max(displayStartIndex, next) : state.rangeStart;
@@ -4088,6 +3991,7 @@ function bindEvents() {
   });
 
   rangeEndEl.addEventListener("input", () => {
+    state.rangeManual = true;
     const next = Number(rangeEndEl.value);
     const displayStartIndex = getDisplayStartIndex(state.frequency);
     state.rangeEnd = Number.isFinite(next) ? Math.max(displayStartIndex, next) : state.rangeEnd;
@@ -4119,136 +4023,27 @@ function formatGeneratedAt(isoString) {
   }).format(date);
 }
 
-// Compute the three frequencies once per company, on first selection.
-function prepareVisibleFinancials() {
-  COMPANIES.forEach((company) => {
-    if (!state.visibleCompanies.has(company.id) || state.dataByFrequency.quarterly.revenue.has(company.id)) return;
-    const rawCompany = sourceData.companies[company.id];
-    for (const metricKey of ["operatingCashFlow", "capex", "freeCashFlow"]) {
-      const quarterly = objectToSeries(QUARTER_LABELS, rawCompany[metricKey]);
-      state.dataByFrequency.quarterly[metricKey].set(company.id, quarterly);
-      state.dataByFrequency.annual[metricKey].set(company.id, aggregateFlowAnnual(quarterly));
-      state.dataByFrequency.rollingAnnual[metricKey].set(company.id, aggregateFlowRollingAnnual(quarterly));
-    }
-
-    const quarterRevenue = objectToSeries(QUARTER_LABELS, rawCompany.revenue);
-    const quarterNetIncome = objectToSeries(QUARTER_LABELS, rawCompany.earnings);
-    const quarterOperatingIncome = objectToSeries(QUARTER_LABELS, rawCompany.operatingIncome);
-    const quarterGrossMargin = objectToSeries(QUARTER_LABELS, rawCompany.grossMargin);
-    const quarterPe = objectToSeries(QUARTER_LABELS, rawCompany.pe);
-    const quarterRoe = objectToSeries(QUARTER_LABELS, rawCompany.roe);
-    const quarterGrowth = computeQuarterlyGrowth(quarterRevenue);
-    const quarterProfitGrowth = computeQuarterlyGrowth(quarterNetIncome);
-
-    state.dataByFrequency.quarterly.revenue.set(company.id, quarterRevenue);
-    state.dataByFrequency.quarterly.netIncome.set(company.id, quarterNetIncome);
-    state.dataByFrequency.quarterly.operatingIncome.set(company.id, quarterOperatingIncome);
-    state.dataByFrequency.quarterly.grossMargin.set(company.id, quarterGrossMargin);
-    state.dataByFrequency.quarterly.pe.set(company.id, quarterPe);
-    state.dataByFrequency.quarterly.roe.set(company.id, quarterRoe);
-    state.dataByFrequency.quarterly.revenueGrowth.set(company.id, quarterGrowth);
-    state.dataByFrequency.quarterly.profitGrowth.set(company.id, quarterProfitGrowth);
-
-    const annualRevenue = aggregateFlowAnnual(quarterRevenue);
-    const annualNetIncome = aggregateFlowAnnual(quarterNetIncome);
-    const annualOperatingIncome = aggregateFlowAnnual(quarterOperatingIncome);
-    const annualGrossMargin = aggregateMarginAnnual(quarterGrossMargin, quarterRevenue);
-    const annualPe = aggregatePointAnnual(quarterPe);
-    const annualRoe = aggregatePointAnnual(quarterRoe);
-    const annualGrowth = computeAnnualGrowth(annualRevenue);
-    const annualProfitGrowth = computeAnnualGrowth(annualNetIncome);
-
-    const rollingRevenue = aggregateFlowRollingAnnual(quarterRevenue);
-    const rollingNetIncome = aggregateFlowRollingAnnual(quarterNetIncome);
-    const rollingOperatingIncome = aggregateFlowRollingAnnual(quarterOperatingIncome);
-    const rollingGrossMargin = aggregateMarginRollingAnnual(quarterGrossMargin, quarterRevenue);
-    const rollingPe = aggregatePointRollingAverage(quarterPe);
-    const rollingRoe = aggregatePointRollingAverage(quarterRoe);
-    const rollingGrowth = computeRollingAnnualGrowth(rollingRevenue);
-    const rollingProfitGrowth = computeRollingAnnualGrowth(rollingNetIncome);
-
-    state.dataByFrequency.annual.revenue.set(company.id, annualRevenue);
-    state.dataByFrequency.annual.netIncome.set(company.id, annualNetIncome);
-    state.dataByFrequency.annual.operatingIncome.set(company.id, annualOperatingIncome);
-    state.dataByFrequency.annual.grossMargin.set(company.id, annualGrossMargin);
-    state.dataByFrequency.annual.pe.set(company.id, annualPe);
-    state.dataByFrequency.annual.roe.set(company.id, annualRoe);
-    state.dataByFrequency.annual.revenueGrowth.set(company.id, annualGrowth);
-    state.dataByFrequency.annual.profitGrowth.set(company.id, annualProfitGrowth);
-
-    state.dataByFrequency.rollingAnnual.revenue.set(company.id, rollingRevenue);
-    state.dataByFrequency.rollingAnnual.netIncome.set(company.id, rollingNetIncome);
-    state.dataByFrequency.rollingAnnual.operatingIncome.set(company.id, rollingOperatingIncome);
-    state.dataByFrequency.rollingAnnual.grossMargin.set(company.id, rollingGrossMargin);
-    state.dataByFrequency.rollingAnnual.pe.set(company.id, rollingPe);
-    state.dataByFrequency.rollingAnnual.roe.set(company.id, rollingRoe);
-    state.dataByFrequency.rollingAnnual.revenueGrowth.set(company.id, rollingGrowth);
-    state.dataByFrequency.rollingAnnual.profitGrowth.set(company.id, rollingProfitGrowth);
-  });
-}
-
-function loadFromLocalData() {
-  if (!sourceData || !sourceData.companies) {
-    throw new Error(t("localDataMissing"));
-  }
-
-  const warnings = [];
-  let loadedCount = 0;
-  let forecastCount = 0;
-
-  COMPANIES.forEach((company) => {
-    const rawCompany = sourceData.companies[company.id];
-    if (!rawCompany) {
-      warnings.push(t("companyDataMissing", { company: getCompanyName(company) }));
-      Object.keys(METRICS).forEach((metricKey) => {
-        state.dataByFrequency.quarterly[metricKey].set(company.id, emptySeries(QUARTER_LABELS));
-        state.dataByFrequency.annual[metricKey].set(company.id, emptySeries(ANNUAL_LABELS));
-        state.dataByFrequency.rollingAnnual[metricKey].set(company.id, emptySeries(QUARTER_LABELS));
-        state.forecastFlagsByFrequency.quarterly[metricKey].set(company.id, new Set());
-        state.forecastFlagsByFrequency.annual[metricKey].set(company.id, new Set());
-        state.forecastFlagsByFrequency.rollingAnnual[metricKey].set(company.id, new Set());
-      });
-      return;
-    }
-
-    loadedCount += 1;
-    state.periodEndDatesByCompany.set(company.id, rawCompany.periodEndDates ?? {});
-    state.reportDatesByCompany.set(company.id, rawCompany.reportDates ?? {});
-
-    Object.keys(METRICS).forEach((metricKey) => {
-      const qFlags = metricKey === "profitGrowth"
-        ? new Set(rawCompany?.forecastFlags?.netIncome || [])
-        : new Set(rawCompany?.forecastFlags?.[metricKey] || []);
-      const aFlags = annualizeForecastFlags(qFlags);
-      const rFlags = rollingForecastFlags(qFlags);
-
-      state.forecastFlagsByFrequency.quarterly[metricKey].set(company.id, qFlags);
-      state.forecastFlagsByFrequency.annual[metricKey].set(company.id, aFlags);
-      state.forecastFlagsByFrequency.rollingAnnual[metricKey].set(company.id, rFlags);
-
-      forecastCount += qFlags.size;
-    });
-  });
-
-  return {
-    warnings,
-    loadedCount,
-    forecastCount,
-    generatedAt: sourceData.meta?.generatedAt,
-  };
-}
-
 function init() {
-  applyStaticTranslations();
-  registerInteractionModes();
-  registerTooltipPositioners();
-  syncPeriodRangeChip();
-  setupTogglePanel();
-  initTheme();
-  bindEvents();
-
   try {
-    const { warnings, loadedCount, forecastCount, generatedAt } = loadFromLocalData();
+    applyStaticTranslations();
+    const required = [["chart.umd.js", window.Chart], ["financial-metrics.js", FinancialMetricsUtils],
+      ["price-integrity.js", window.PriceIntegrity], ["price-comparison.js", window.PriceComparisonUtils],
+      ["dashboard-readings.js", window.DashboardReadings], ["company-registry.js", window.CompanyRegistry]];
+    for (const [name, dependency] of required) {
+      if (!dependency) throw Error(name);
+    }
+    if (!sourceData?.companies || !Array.isArray(sourceData.periods) || !sourceData.periods.length || !COMPANIES.length ||
+        sourceData.periods.some((p,i) => typeof p !== "string" || !/^\d{4}Q[1-4]$/.test(p) || (i && p <= sourceData.periods[i-1])))
+      throw Error(t("localDataMissing"));
+    document.getElementById("readingDetails").addEventListener("toggle", () => refreshReadings());
+    registerInteractionModes();
+    registerTooltipPositioners();
+    syncPeriodRangeChip();
+    setupTogglePanel();
+    initTheme();
+    bindEvents();
+
+    const { warnings, loadedCount, generatedAt } = loadFromLocalData();
 
     if (loadedCount === 0) {
       throw new Error(t("localDataEmpty"));
@@ -4258,7 +4053,6 @@ function init() {
     state.generatedAtIso = generatedAt;
     state.loadSummary = {
       loadedCount,
-      forecastCount,
       warningCount: warnings.length,
     };
     refreshLoadedStatusText();
@@ -4269,11 +4063,13 @@ function init() {
     updateRangeVisual();
     updateViewSummary();
 
-    if (pendingPrices.size) updateChartStatus();
-    else setStatus(state.loadedStatusText, state.loadedStatusIsError);
+    updateChartStatus(state.chart.data.datasets.some(d => d.priceOverlay));
+    statusEl.dataset.initialized = "true";
   } catch (error) {
     console.error(error);
     setStatus(t("loadFailed", { message: error.message }), true);
+    statusEl.dataset.initialized = "error";
+    document.getElementById("retryData").hidden = false;
   }
 }
 

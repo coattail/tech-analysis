@@ -82,7 +82,7 @@ test('SpaceX bridges Q4 from official annual totals and reconciles nine-month fi
 });
 
 test('annual and TTM cash flows require four quarters and preserve negative FCF', () => {
-  const source = fs.readFileSync(path.join(root, 'script.js'), 'utf8');
+  const source = fs.readFileSync(path.join(root, 'dashboard-state.js'), 'utf8');
   const annualFn = source.slice(source.indexOf('function aggregateFlowAnnual('), source.indexOf('function aggregatePointAnnual('));
   const context = { ANNUAL_LABELS: ['2025', '2026'], emptySeries: labels => new Map(labels.map(l => [l, null])), isFiniteNumber: Number.isFinite };
   vm.runInNewContext(annualFn, context);

@@ -7,6 +7,7 @@ const assert = require("node:assert/strict");
 const root = path.join(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const script = fs.readFileSync(path.join(root, "script.js"), "utf8");
+const model = fs.readFileSync(path.join(root, "dashboard-state.js"), "utf8");
 const updater = fs.readFileSync(path.join(root, "scripts", "auto-refresh-data.mjs"), "utf8");
 const historyBackfiller = fs.readFileSync(
   path.join(root, "scripts", "backfill-operating-income-history.mjs"),
@@ -25,8 +26,8 @@ test("offers operating income as a bilingual flow metric", () => {
   assert.match(html, /data-i18n="operatingIncome">营业利润/);
   assert.match(script, /operatingIncome:\s*\{\s*label: "营业利润（美元）"/);
   assert.match(script, /en: \{ label: "Operating Income \(USD\)"/);
-  assert.match(script, /const annualOperatingIncome = aggregateFlowAnnual\(quarterOperatingIncome\)/);
-  assert.match(script, /const rollingOperatingIncome = aggregateFlowRollingAnnual\(quarterOperatingIncome\)/);
+  assert.match(model, /const annualOperatingIncome = aggregateFlowAnnual\(quarterOperatingIncome\)/);
+  assert.match(model, /const rollingOperatingIncome = aggregateFlowRollingAnnual\(quarterOperatingIncome\)/);
 });
 
 test("keeps operating income in the SEC and StockAnalysis refresh pipeline", () => {
@@ -98,7 +99,7 @@ test("allows one to three companies and sizes grouped bars from responsive categ
   assert.match(script, /const groupedCompanyBars = useBarForFocusedCompanies && visibleCompanyCount > 1/);
   assert.match(script, /visibleCompanyCount <= 3/);
   assert.match(script, /grouped: useBarDataset \? groupedCompanyBars : undefined/);
-  assert.match(script, /barThickness: useBarDataset && !groupedCompanyBars/);
+  assert.doesNotMatch(script, /SINGLE_COMPANY_BAR_MIN_THICKNESS/);
   assert.doesNotMatch(script, /computeDualCompanyBarThickness|DUAL_COMPANY_BAR_MIN_THICKNESS/);
   assert.match(script, /groupedCompanyBars \? 0\.82 : 0\.72/);
   assert.match(script, /groupedCompanyBars \? 0\.84 : 0\.82/);

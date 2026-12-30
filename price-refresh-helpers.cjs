@@ -17,7 +17,7 @@ function normalizeAdjustedCloseRows(rows) {
   );
 }
 
-function normalizeYahooChartPayload(payload) {
+function normalizeYahooChartPayload(payload, { strict = false } = {}) {
   const result = payload?.chart?.result?.[0];
   const timestamps = result?.timestamp;
   const adjustedCloses = result?.indicators?.adjclose?.[0]?.adjclose;
@@ -28,7 +28,11 @@ function normalizeYahooChartPayload(payload) {
     adjustedClose: adjustedCloses[index],
   }));
 
-  return normalizeAdjustedCloseRows(rows);
+  const daily = normalizeAdjustedCloseRows(rows);
+  if (strict && (Object.keys(daily).length !== rows.length || timestamps.length !== adjustedCloses.length)) {
+    throw new PriceHistoryError("Yahoo adjusted prices contain duplicate or missing observations");
+  }
+  return daily;
 }
 
 const DAY_MS = 86_400_000;
@@ -191,7 +195,50 @@ function verifyLatestClose(daily, date, officialClose) {
   return daily;
 }
 
+class PriceHistoryError extends Error {}
+
+// Repricing historical dates is expected after splits and distributions.
+// Keep the trading-date set, not the previous dollar values. A new corporate
+// action affects the old history together, not one isolated observation.
+function assertPriceHistory(daily, previousDaily = {}, expectedDate, minDate = "2005-01-01") {
+  const dates = Object.keys(daily ?? {}).sort();
+  if (!dates.length || dates.at(-1) !== expectedDate || dates[0] < minDate ||
+      (dates.length === 1 && minDate !== expectedDate)) {
+    throw new PriceHistoryError("Adjusted history has invalid first/last dates or length");
+  }
+  for (const date of dates) {
+    const time = Date.parse(date);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(time)
+      || new Date(time).toISOString().slice(0, 10) !== date || [0, 6].includes(new Date(time).getUTCDay())
+      || !Number.isFinite(daily[date]) || daily[date] <= 0) {
+      throw new PriceHistoryError("Invalid adjusted price observation: " + date);
+    }
+  }
+  const published = Object.keys(previousDaily ?? {}).filter(day => day >= minDate).sort();
+  let lastFactor;
+  for (const day of published) {
+    if (!Object.hasOwn(daily, day)) throw new PriceHistoryError("Missing published trading day: " + day);
+    const factor = daily[day] / previousDaily[day];
+    if (lastFactor && Math.abs(factor / lastFactor - 1) > .25) {
+      throw new PriceHistoryError("Inconsistent adjustment across adjacent observations: " + day);
+    }
+    lastFactor = factor;
+  }
+  // A retry after an outage must also fill any new sessions between snapshots.
+  const lastDay = published.at(-1);
+  for (let time = Date.parse(lastDay) + DAY_MS; time < Date.parse(expectedDate); time += DAY_MS) {
+    const date = new Date(time);
+    if (![0, 6].includes(date.getUTCDay()) && !isMarketHoliday(date)
+        && !Object.hasOwn(daily, date.toISOString().slice(0, 10))) {
+      throw new PriceHistoryError("Missing new trading day: " + date.toISOString().slice(0, 10));
+    }
+  }
+  return daily;
+}
+
 module.exports = {
+  PriceHistoryError,
+  assertPriceHistory,
   assessYahooChartFreshness,
   formatUnixDateInTimeZone,
   getLatestCompletedMarketDate,

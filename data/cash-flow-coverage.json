@@ -843,12 +843,18 @@
           "missing": []
         },
         "capex": {
-          "present": 59,
-          "missing": []
+          "present": 58,
+          "missing": [
+            "2012Q3"
+          ],
+          "reason": "2012Q3 gross PP&E purchases withheld. Comparative H1 and nine-month totals are USD 256 million and 238 million. No verified standalone quarter."
         },
         "freeCashFlow": {
-          "present": 59,
-          "missing": []
+          "present": 58,
+          "missing": [
+            "2012Q3"
+          ],
+          "reason": "2012Q3 gross PP&E purchases withheld. Comparative H1 and nine-month totals are USD 256 million and 238 million. No verified standalone quarter."
         }
       }
     },

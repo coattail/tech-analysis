@@ -16,23 +16,31 @@ on:
     - cron: "15 10 * * *"
 
 permissions:
-  contents: write
-  actions: write
+  contents: read
 
 concurrency:
   group: auto-refresh-data
   cancel-in-progress: false
 
 jobs:
-  refresh-data:
+  collect:
     runs-on: ubuntu-latest
+    timeout-minutes: 50
+    outputs:
+      base: ${{ steps.base.outputs.sha }}
+      results: ${{ steps.status.outputs.results }}
     env:
+      REFRESH_REPORT_DIR: output/refresh-reports
+      SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
       PRICE_ONLY: ${{ inputs.prices_only || github.event.schedule == '25 22 * * 1-5' || github.event.schedule == '15 1 * * 2-6' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
         with:
+          persist-credentials: false
           ref: ${{ github.ref_name }}
+      - id: base
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Setup Node
         uses: actions/setup-node@v5
@@ -78,53 +86,39 @@ jobs:
           args=(--allow-partial --defer-pending-close)
           if [ "$RETRY_UNVERIFIED" = true ]; then args+=(--only-unverified); fi
           node scripts/auto-refresh-price-data.mjs "${args[@]}"
-
-      - name: Commit changes if data updated
-        if: github.ref == 'refs/heads/main'
+      - name: Record collection outcomes
+        id: status
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if git diff --quiet -- data.js price-data.js data/cash-flow-history.json data/cash-flow-coverage.json; then
-            echo "No data update."
-            exit 0
-          fi
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          node scripts/version-pages-data.mjs .
-          git add data.js price-data.js price-start.js data/cash-flow-history.json data/cash-flow-coverage.json index.html
-          git commit -m "chore(data): auto refresh dashboard datasets"
-          git push
-          # Explicitly publish bot commits; token pushes do not trigger Actions.
-          gh workflow run pages.yml --ref main
-
-      - name: Surface incomplete refreshes after publishing valid data
-        if: always()
-        env:
+          EARNINGS: ${{ steps.earnings_recovery.outcome }}
           FINANCIALS: ${{ steps.financials.outcome }}
-          MARKETCAPS: ${{ steps.marketcaps.outcome }}
           CASHFLOW: ${{ steps.cashflow.outcome }}
-          COVERAGE: ${{ steps.coverage_probe.outcome }}
-          EARNINGS_RECOVERY: ${{ steps.earnings_recovery.outcome }}
+          MARKETCAPS: ${{ steps.marketcaps.outcome }}
           PRICES: ${{ steps.prices.outcome }}
-          PENDING_PRICES: ${{ steps.prices.outputs.pending }}
-          DEFERRED_PRICES: ${{ steps.prices.outputs.deferred }}
         run: |
-          echo "Financials: $FINANCIALS; market caps: $MARKETCAPS; cash flow: $CASHFLOW; initial coverage: $COVERAGE; earnings recovery: $EARNINGS_RECOVERY; prices: $PRICES" >> "$GITHUB_STEP_SUMMARY"
-          test "$FINANCIALS" = success || test "$FINANCIALS" = skipped
-          test "$MARKETCAPS" = success || test "$MARKETCAPS" = skipped
-          test "$CASHFLOW" = success || test "$CASHFLOW" = skipped
-          if [ "$COVERAGE" = failure ]; then
-            test "$EARNINGS_RECOVERY" = success
-            node scripts/earnings-watch.mjs --verify-coverage
-          fi
-          test "$PRICES" = success
-          if [ -n "$PENDING_PRICES" ]; then
-            echo "Pending verified closes: $PENDING_PRICES" >> "$GITHUB_STEP_SUMMARY"
-            if [ "$DEFERRED_PRICES" = true ]; then
-              echo '::warning::Nasdaq close publication is pending. The next recovery run retries missing closes.'
-            else
-              echo '::error::Closing prices remain unverified after the recovery window.'
-              exit 1
-            fi
-          fi
+          node --input-type=module <<'JS' >> "$GITHUB_OUTPUT"
+          const { EARNINGS, FINANCIALS, CASHFLOW, MARKETCAPS, PRICES } = process.env;
+          const results = { prices:PRICES, financials:FINANCIALS, cashflow:CASHFLOW, marketcaps:MARKETCAPS };
+          if (EARNINGS && EARNINGS !== "skipped") results.earnings = EARNINGS;
+          console.log("results=" + JSON.stringify(results));
+          JS
+      - uses: actions/upload-artifact@v7
+        with:
+          name: candidate-${{ github.run_id }}
+          overwrite: true
+          retention-days: 3
+          if-no-files-found: error
+          path: |
+            data.js
+            price-data.js
+            data/cash-flow-history.json
+            output/refresh-reports/*.json
+
+  promote:
+    needs: collect
+    permissions:
+      actions: write
+      contents: write
+    uses: ./.github/workflows/publish-data.yml
+    with:
+      base: ${{ needs.collect.outputs.base }}
+      results: ${{ needs.collect.outputs.results }}

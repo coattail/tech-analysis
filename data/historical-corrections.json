@@ -1,0 +1,2355 @@
+{
+  "method": "Original currency amounts in whole units. End dates follow actual issuer periods; fiscal week endings falling on days 1–7 of Jan/Apr/Jul/Oct belong to the preceding calendar quarter. Start dates follow the prior quarter-end. Restated comparative quarters are preferred where indicated. As-reported FY2005 Apple earnings are retained for consistency with the original filing. Market caps use the last observation on or before calendar year end and only reprice the affected TTM P/E.",
+  "fxSource": "https://fred.stlouisfed.org/series/DEXUSEU",
+  "fxMethod": "Mean of available daily USD per EUR observations in the calendar quarter, converted once at full precision. No rate is inferred from other companies.",
+  "sources": {
+    "CVX07": {
+      "url": "https://www.sec.gov/Archives/edgar/data/93410/000095013409001488/f51310exv99w1.htm",
+      "table": "Earnings Summary, Net Income, fourth quarter and year 2007 (USD millions)",
+      "currency": "USD"
+    },
+    "LLY06": {
+      "url": "https://www.sec.gov/Archives/edgar/data/59478/000095012407000555/c11835exv99.htm",
+      "table": "Consolidated Statements of Income, Net income, fourth quarter and full year (USD millions)",
+      "currency": "USD"
+    },
+    "AAPL05": {
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000110465905058421/a05-20674_110k.htm",
+      "table": "FY2005 10-K Note 13, quarterly financial information (USD millions, original)",
+      "currency": "USD",
+      "restatement": {
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000110465906084288/a06-25759_210k.htm",
+        "table": "FY2006 Form 10-K restatement of quarter ended March 26, 2005 and subsequent quarters. Alternative CY Q1/Q2/Q3 net income in USD millions.",
+        "earningsMillions": [
+          288,
+          319,
+          428
+        ]
+      }
+    },
+    "AAPL07": {
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000104746907009340/a2181030z10-k.htm",
+      "table": "FY2007 10-K Note 11, quarterly financial information for FY2006–07 (USD millions)",
+      "currency": "USD"
+    },
+    "AAPL08": {
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000119312508224958/d10k.htm",
+      "table": "FY2008 10-K Note 11, first fiscal quarter (USD millions)",
+      "currency": "USD"
+    },
+    "AMZN05": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000119312506034166/d10k.htm",
+      "table": "2005 Form 10-K, quarterly results, net sales, gross profit, net income after change in accounting principle (USD millions)",
+      "currency": "USD"
+    },
+    "AMZN07": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000119312508024707/d10k.htm",
+      "table": "2007 10-K, quarterly results, 2006–07 (USD millions)",
+      "currency": "USD"
+    },
+    "MSFT06": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312506180008/d10k.htm",
+      "table": "Form 10-K, Quarterly Information FY2005–06 (USD millions)",
+      "currency": "USD"
+    },
+    "MSFT08": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312508162768/d10k.htm",
+      "table": "Form 10-K, Quarterly Information FY2007 (USD millions)",
+      "currency": "USD"
+    },
+    "META12": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312512240111/d287954d424b4.htm",
+      "table": "IPO prospectus, quarterly results, consolidated income, gross profit = total revenue minus cost of revenue (USD millions)",
+      "currency": "USD"
+    },
+    "NVDA05": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581005000008/annualreport.htm",
+      "table": "FY2005 Form 10-K Note 16, quarterly summary (USD thousands)",
+      "currency": "USD"
+    },
+    "NVDA07": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581007000008/fy2007annualreportonform10-k.htm",
+      "table": "FY2007 Form 10-K, quarterly summary of FY2006 and FY2007 (USD thousands)",
+      "currency": "USD"
+    },
+    "NVDA08": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581008000011/fy2008annualreportonform10k.htm",
+      "table": "FY2008 Form 10-K, quarterly summary (USD thousands)",
+      "currency": "USD"
+    },
+    "NVDA09Q1": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581008000016/q109form10q.htm",
+      "table": "FY2009 Q1 Form 10-Q, statements of income (USD thousands), 2008 and 2007",
+      "currency": "USD"
+    },
+    "NVDA09Q2": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581008000020/q209form10q.htm",
+      "table": "FY2009 Q2 Form 10-Q, statements of operations (USD thousands), 2008 and 2007",
+      "currency": "USD"
+    },
+    "WMT08": {
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000119312508130418/d10q.htm",
+      "table": "2008-04-30 Form 10-Q, total revenues including membership and other income less cost of sales (USD millions)",
+      "currency": "USD"
+    },
+    "HD08": {
+      "url": "https://www.sec.gov/Archives/edgar/data/354950/000110465908037776/a08-11847_110q.htm",
+      "table": "2008-05-04 Form 10-Q, earnings statement (USD millions)",
+      "currency": "USD"
+    },
+    "JNJ18": {
+      "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040618000041/a2q10q07-01x18.htm",
+      "table": "2018-07-01 Form 10-Q, sales to customers and net earnings (USD millions)",
+      "currency": "USD"
+    },
+    "ASMLH1": {
+      "url": "https://www.sec.gov/Archives/edgar/data/937966/000115697308000702/u56072exv99w2.htm",
+      "table": "2008 Q2, U.S. GAAP comparative income statements (EUR thousands). 2007 Q1 computed as H1 less Q2. Use Total net sales, not net system sales.",
+      "currency": "EUR"
+    },
+    "ASMLQ3": {
+      "url": "https://www.sec.gov/Archives/edgar/data/937966/000115697308000868/u56735exv99w2.htm",
+      "table": "2008 Q3, U.S. GAAP comparative income statement (EUR thousands)",
+      "currency": "EUR"
+    },
+    "ASMLQ4": {
+      "url": "https://www.sec.gov/Archives/edgar/data/937966/000115697309000018/u06089exv99w3.htm",
+      "table": "2008 Q4, U.S. GAAP comparative income statement (EUR thousands). Restated 2007 Q4 operating margin 21.3%, originally 21.6%.",
+      "currency": "EUR",
+      "original": "https://www.sec.gov/Archives/edgar/data/937966/000115697308000056/u54615exv99w2.htm"
+    },
+    "HD06": {
+      "url": "https://www.sec.gov/Archives/edgar/data/354950/000104746906004211/a2168212z10-k.htm",
+      "table": "Quarter end dates per fiscal calendar or comparative period headings",
+      "currency": "USD"
+    },
+    "HD07": {
+      "url": "https://www.sec.gov/Archives/edgar/data/354950/000104746908004077/a2183971z10-k.htm",
+      "table": "Quarter end dates per fiscal calendar or comparative period headings",
+      "currency": "USD"
+    },
+    "COST05": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000119312505126488/d10q.htm",
+      "table": "Quarter end dates per fiscal calendar or comparative period headings",
+      "currency": "USD"
+    },
+    "COST06": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000119312506131310/d10q.htm",
+      "table": "Quarter end dates per fiscal calendar or comparative period headings",
+      "currency": "USD"
+    },
+    "CSCO04": {
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000119312505115907/d10q.htm",
+      "table": "Quarter end dates per fiscal calendar or comparative period headings",
+      "currency": "USD"
+    },
+    "CSCO05": {
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000119312505231378/d10q.htm",
+      "table": "Quarter end dates per fiscal calendar or comparative period headings",
+      "currency": "USD"
+    },
+    "CSCO06": {
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000119312506035213/d10q.htm",
+      "table": "Quarter end dates per fiscal calendar or comparative period headings",
+      "currency": "USD"
+    },
+    "CSCO07": {
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000119312507122037/d10q.htm",
+      "table": "Quarter end dates per fiscal calendar or comparative period headings",
+      "currency": "USD"
+    },
+    "CSCO08": {
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000119312507250673/d10q.htm",
+      "table": "Quarter end dates per fiscal calendar or comparative period headings",
+      "currency": "USD"
+    },
+    "CSCO09": {
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000119312508033075/d10q.htm",
+      "table": "Quarter end dates per fiscal calendar or comparative period headings",
+      "currency": "USD"
+    },
+    "CSCO10": {
+      "url": "https://www.sec.gov/Archives/edgar/data/858877/000119312508120371/d10q.htm",
+      "table": "Quarter end dates per fiscal calendar or comparative period headings",
+      "currency": "USD"
+    },
+    "AVGO10": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1441634/000119312510132134/d10q.htm",
+      "table": "Quarter end dates per fiscal calendar or comparative period headings",
+      "currency": "USD"
+    },
+    "AVGO2010Q1": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001441634.json",
+      "table": "Original fiscal end on the matching cash-flow statement, see data/cash-flow-history.json",
+      "currency": "USD",
+      "accession": "0000950123-11-023882"
+    },
+    "AVGO2010Q3": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001441634.json",
+      "table": "Original fiscal end on the matching cash-flow statement, see data/cash-flow-history.json",
+      "currency": "USD",
+      "accession": "0000950123-11-083475"
+    },
+    "AVGO2010Q4": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001441634.json",
+      "table": "Original fiscal end on the matching cash-flow statement, see data/cash-flow-history.json",
+      "currency": "USD",
+      "accession": "0001441634-12-000010"
+    },
+    "AVGO2011Q1": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001441634.json",
+      "table": "Original fiscal end on the matching cash-flow statement, see data/cash-flow-history.json",
+      "currency": "USD",
+      "accession": "0001445305-12-000606"
+    },
+    "AVGO2011Q2": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001441634.json",
+      "table": "Original fiscal end on the matching cash-flow statement, see data/cash-flow-history.json",
+      "currency": "USD",
+      "accession": "0001441634-12-000004"
+    },
+    "AVGO2011Q3": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001441634.json",
+      "table": "Original fiscal end on the matching cash-flow statement, see data/cash-flow-history.json",
+      "currency": "USD",
+      "accession": "0001441634-12-000007"
+    },
+    "AVGO2011Q4": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001441634.json",
+      "table": "Original fiscal end on the matching cash-flow statement, see data/cash-flow-history.json",
+      "currency": "USD",
+      "accession": "0001441634-12-000010"
+    },
+    "AVGO2012Q1": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001441634.json",
+      "table": "Original fiscal end on the matching cash-flow statement, see data/cash-flow-history.json",
+      "currency": "USD",
+      "accession": "0001441634-13-000003"
+    },
+    "AVGO2012Q2": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001441634.json",
+      "table": "Original fiscal end on the matching cash-flow statement, see data/cash-flow-history.json",
+      "currency": "USD",
+      "accession": "0001441634-13-000005"
+    },
+    "AVGO2012Q3": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001441634.json",
+      "table": "Original fiscal end on the matching cash-flow statement, see data/cash-flow-history.json",
+      "currency": "USD",
+      "accession": "0001441634-13-000007"
+    },
+    "AVGO2012Q4": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001441634.json",
+      "table": "Original fiscal end on the matching cash-flow statement, see data/cash-flow-history.json",
+      "currency": "USD",
+      "accession": "0001441634-14-000049"
+    },
+    "AVGO2013Q1": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001441634.json",
+      "table": "Original fiscal end on the matching cash-flow statement, see data/cash-flow-history.json",
+      "currency": "USD",
+      "accession": "0001441634-13-000003"
+    },
+    "AVGO2013Q2": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001441634.json",
+      "table": "Original fiscal end on the matching cash-flow statement, see data/cash-flow-history.json",
+      "currency": "USD",
+      "accession": "0001441634-13-000005"
+    },
+    "AVGO2013Q3": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001441634.json",
+      "table": "Original fiscal end on the matching cash-flow statement, see data/cash-flow-history.json",
+      "currency": "USD",
+      "accession": "0001441634-14-000047"
+    },
+    "AVGO2013Q4": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001441634.json",
+      "table": "Original fiscal end on the matching cash-flow statement, see data/cash-flow-history.json",
+      "currency": "USD",
+      "accession": "0001441634-15-000089"
+    },
+    "AVGO2014Q1": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001441634.json",
+      "table": "Original fiscal end on the matching cash-flow statement, see data/cash-flow-history.json",
+      "currency": "USD",
+      "accession": "0001441634-15-000002"
+    },
+    "AVGO2014Q2": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001441634.json",
+      "table": "Original fiscal end on the matching cash-flow statement, see data/cash-flow-history.json",
+      "currency": "USD",
+      "accession": "0001441634-15-000023"
+    },
+    "AVGO2014Q3": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001441634.json",
+      "table": "Original fiscal end on the matching cash-flow statement, see data/cash-flow-history.json",
+      "currency": "USD",
+      "accession": "0001441634-15-000048"
+    },
+    "AVGO2014Q4": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001441634.json",
+      "table": "Original fiscal end on the matching cash-flow statement, see data/cash-flow-history.json",
+      "currency": "USD",
+      "accession": "0001441634-15-000089"
+    },
+    "AVGO2015Q1": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649338.json",
+      "table": "Original fiscal end on the matching cash-flow statement, see data/cash-flow-history.json",
+      "currency": "USD",
+      "accession": "0001649338-16-000019"
+    },
+    "AVGO2015Q2": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649338.json",
+      "table": "Original fiscal end on the matching cash-flow statement, see data/cash-flow-history.json",
+      "currency": "USD",
+      "accession": "0001649338-16-000088"
+    },
+    "AVGO2015Q3": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649338.json",
+      "table": "Original fiscal end on the matching cash-flow statement, see data/cash-flow-history.json",
+      "currency": "USD",
+      "accession": "0001649338-16-000104"
+    },
+    "AVGO2016Q1": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649338.json",
+      "table": "Original fiscal end on the matching cash-flow statement, see data/cash-flow-history.json",
+      "currency": "USD",
+      "accession": "0001649338-17-000027"
+    },
+    "AVGO2016Q2": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649338.json",
+      "table": "Original fiscal end on the matching cash-flow statement, see data/cash-flow-history.json",
+      "currency": "USD",
+      "accession": "0001649338-17-000093"
+    },
+    "AVGO2016Q3": {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001649338.json",
+      "table": "Original fiscal end on the matching cash-flow statement, see data/cash-flow-history.json",
+      "currency": "USD",
+      "accession": "0001649338-17-000107"
+    },
+    "SNOW19": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1640147/000162827920000112/filename1.htm",
+      "table": "Original fiscal end on the matching cash-flow statement, see data/cash-flow-history.json",
+      "currency": "USD"
+    },
+    "WMT07": {
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000119312508071085/dex13.htm",
+      "table": "Note 12 quarterly financial data, fiscal calendar Apr 30 / Jul 31 / Oct 31 / Jan 31; cross-checked to month-level cash-flow sources.",
+      "currency": "USD",
+      "earlierCalendar": "https://www.sec.gov/Archives/edgar/vprr/0505/05051289.pdf#page=51"
+    },
+    "BRK05": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000095012906002521/a18139e10vk.htm",
+      "table": "2005 Form 10-K Note 21, Quarterly data (USD millions). Consolidated revenues and net earnings including investment and derivative results. No consolidated gross profit line; the prior margin only covered sales and service.",
+      "currency": "USD"
+    },
+    "BRK06": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000095013407004573/a27718e10vk.htm",
+      "table": "2006 Form 10-K Note 22, Quarterly data (USD millions). Consolidated revenues and net earnings including investment and derivative results. No consolidated gross profit line; the prior margin only covered sales and service.",
+      "currency": "USD"
+    },
+    "BRK08": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312509042455/dex991.htm",
+      "table": "2008 Annual Report Note 22, Quarterly data (USD millions). Consolidated revenues and net earnings including investment and derivative results. No consolidated gross profit line; the prior margin only covered sales and service.",
+      "currency": "USD"
+    },
+    "SAP09Q3": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000095012309055334/f03190exv99w1.htm",
+      "table": "Q3 2009 consolidated income statement, EUR millions. US GAAP, as presented including comparative periods. Total revenue less the two reported cost lines, net income and operating income. Software and related services, professional and other services.",
+      "currency": "EUR"
+    },
+    "SAP09Q4": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000095012310005937/f03245exv99w1.htm",
+      "table": "Q4 2009 consolidated income statement, EUR millions. US GAAP, as presented including comparative periods. Total revenue less the two reported cost lines, net income and operating income. Software and related services, professional and other services.",
+      "currency": "EUR"
+    },
+    "SAP12Q1": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000119312512183695/d340440dex991.htm",
+      "table": "Q1 2012 and comparative 2011 IFRS consolidated income statements (EUR millions). Use group gross profit and profit after tax, not segment margin or non-IFRS results.",
+      "currency": "EUR"
+    },
+    "SAP12Q2": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000119312512313305/d384126dex991.htm",
+      "table": "Q2 2012 and comparative 2011 IFRS consolidated income statements (EUR millions). Use group gross profit and profit after tax, not segment margin or non-IFRS results.",
+      "currency": "EUR"
+    },
+    "SAP12Q3": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000119312512436556/d430207dex991.htm",
+      "table": "Q3 2012 and comparative 2011 IFRS consolidated income statements (EUR millions). Use group gross profit and profit after tax, not segment margin or non-IFRS results.",
+      "currency": "EUR"
+    },
+    "SAP12Q4": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000119312513021397/d472202dex991.htm",
+      "table": "Q4 2012 and comparative 2011 IFRS consolidated income statements (EUR millions). Use group gross profit and profit after tax, not segment margin or non-IFRS results.",
+      "currency": "EUR"
+    },
+    "AMD09": {
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000119312510009806/dex991.htm",
+      "table": "Q4 2009 consolidated statements of operations and comparative 2008 Q4 (USD millions). Operating income exceeds gross profit due to USD 1,242 million legal settlement with Intel.",
+      "currency": "USD"
+    },
+    "SAP05Q1": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000115697305000511/f00958exv99w1.htm",
+      "table": "Q1 2005 consolidated income statement, EUR millions. US GAAP, as presented including comparative periods. Total revenue less the two reported cost lines, net income and operating income. Cost of product and cost of service.",
+      "currency": "EUR"
+    },
+    "SAP05Q2": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000132693205000070/f01032exv99w1.htm",
+      "table": "Q2 2005 consolidated income statement, EUR millions. US GAAP, as presented including comparative periods. Total revenue less the two reported cost lines, net income and operating income. Cost of product and cost of service.",
+      "currency": "EUR"
+    },
+    "SAP05Q3": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000132693205000130/f01122exv99w1.htm",
+      "table": "Q3 2005 consolidated income statement, EUR millions. US GAAP, as presented including comparative periods. Total revenue less the two reported cost lines, net income and operating income. Cost of product and cost of service.",
+      "currency": "EUR"
+    },
+    "SAP05Q4": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000132693206000024/f01165exv99w1.htm",
+      "table": "Q4 2005 consolidated income statement, EUR millions. US GAAP, as presented including comparative periods. Total revenue less the two reported cost lines, net income and operating income. Cost of product and cost of service.",
+      "currency": "EUR"
+    },
+    "SAP07Q1": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000132693207000178/f01617exv99w1.htm",
+      "table": "Q1 2007 consolidated income statement, EUR millions. US GAAP, as presented including comparative periods. Total revenue less the two reported cost lines, net income and operating income. Software and related services, professional and other services. Quarterly presentations include changes in classification of discontinued operations and may differ from full-year presentation.",
+      "currency": "EUR"
+    },
+    "SAP07Q2": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000132693207000315/f01721exhibit99w1.htm",
+      "table": "Q2 2007 consolidated income statement, EUR millions. US GAAP, as presented including comparative periods. Total revenue less the two reported cost lines, net income and operating income. Software and related services, professional and other services. Quarterly presentations include changes in classification of discontinued operations and may differ from full-year presentation.",
+      "currency": "EUR"
+    },
+    "SAP07Q3": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000132693207000478/f01853exv99w1.htm",
+      "table": "Q3 2007 consolidated income statement, EUR millions. US GAAP, as presented including comparative periods. Total revenue less the two reported cost lines, net income and operating income. Software and related services, professional and other services. Quarterly presentations include changes in classification of discontinued operations and may differ from full-year presentation.",
+      "currency": "EUR"
+    },
+    "SAP07Q4": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000132693208000028/f01894e6vk.htm",
+      "table": "Q4 2007 consolidated income statement, EUR millions. US GAAP, as presented including comparative periods. Total revenue less the two reported cost lines, net income and operating income. Software and related services, professional and other services. Quarterly presentations include changes in classification of discontinued operations and may differ from full-year presentation.",
+      "currency": "EUR"
+    },
+    "SAP09Q1": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000132693209000100/f03080exv99w1.htm",
+      "table": "Q1 2009 consolidated income statement, EUR millions. US GAAP, as presented including comparative periods. Total revenue less the two reported cost lines, net income and operating income. Software and related services, professional and other services.",
+      "currency": "EUR"
+    },
+    "SAP09Q2": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000095012309035162/f03144exhibit99w1.htm",
+      "table": "Q2 2009 consolidated income statement, EUR millions. US GAAP, as presented including comparative periods. Total revenue less the two reported cost lines, net income and operating income. Software and related services, professional and other services.",
+      "currency": "EUR"
+    },
+    "SAP11Q1": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000095012311041327/f03705exv99w1.htm",
+      "table": "Q1 2011 consolidated income statement, EUR millions. IFRS 2010 comparison. Gross profit deducts the costs of software and related services and of professional and other services. Uses profit after tax and operating profit.",
+      "currency": "EUR"
+    },
+    "SAP11Q2": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000095012311069213/f03788exv99w3.htm",
+      "table": "Q2 2011 consolidated income statement, EUR millions. IFRS 2010 comparison. Gross profit deducts the costs of software and related services and of professional and other services. Uses profit after tax and operating profit.",
+      "currency": "EUR"
+    },
+    "SAP11Q3": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000119312511283536/d247917dex992.htm",
+      "table": "Q3 2011 consolidated income statement, EUR millions. IFRS 2010 comparison. Gross profit deducts the costs of software and related services and of professional and other services. Uses profit after tax and operating profit.",
+      "currency": "EUR"
+    },
+    "SAP11Q4": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000119312512024274/d290278dex991.htm",
+      "table": "Q4 2011 consolidated income statement, EUR millions. IFRS 2010 comparison. Gross profit deducts the costs of software and related services and of professional and other services. Uses profit after tax and operating profit.",
+      "currency": "EUR"
+    },
+    "SAP14Q1": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000119312514153736/d714571dex991.htm",
+      "table": "Q1 2014 consolidated income statement, EUR millions. IFRS, consolidated gross profit, profit after tax and operating profit, including comparatives as presented. Excludes segment data and non-IFRS adjustments.",
+      "currency": "EUR"
+    },
+    "SAP14Q2": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000119312514273411/d761205dex991.htm",
+      "table": "Q2 2014 consolidated income statement, EUR millions. IFRS, consolidated gross profit, profit after tax and operating profit, including comparatives as presented. Excludes segment data and non-IFRS adjustments.",
+      "currency": "EUR"
+    },
+    "SAP14Q3": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000119312514379581/d809535dex991.htm",
+      "table": "Q3 2014 consolidated income statement, EUR millions. IFRS, consolidated gross profit, profit after tax and operating profit, including comparatives as presented. Excludes segment data and non-IFRS adjustments.",
+      "currency": "EUR"
+    },
+    "SAP14Q4": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000119312515015559/d854663dex991.htm",
+      "table": "Q4 2014 consolidated income statement, EUR millions. IFRS, consolidated gross profit, profit after tax and operating profit, including comparatives as presented. Excludes segment data and non-IFRS adjustments.",
+      "currency": "EUR"
+    },
+    "SAP16Q1": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000119312516549515/d178710dex991.htm",
+      "table": "Q1 2016 consolidated income statement, EUR millions. IFRS, consolidated gross profit, profit after tax and operating profit, including comparatives as presented. Excludes segment data and non-IFRS adjustments.",
+      "currency": "EUR",
+      "original": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1000184/000119312515143490/d913578dex991.htm",
+        "note": "2015 Q1 gross profit originally EUR 2,937 million. The 2016 comparative of EUR 2,908 million is used consistently with the remaining 2015 quarters."
+      }
+    },
+    "SAP16Q2": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000119312516657477/d227291dex991.htm",
+      "table": "Q2 2016 consolidated income statement, EUR millions. IFRS, consolidated gross profit, profit after tax and operating profit, including comparatives as presented. Excludes segment data and non-IFRS adjustments.",
+      "currency": "EUR"
+    },
+    "SAP16Q3": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000119312516745973/d271302dex991.htm",
+      "table": "Q3 2016 consolidated income statement, EUR millions. IFRS, consolidated gross profit, profit after tax and operating profit, including comparatives as presented. Excludes segment data and non-IFRS adjustments.",
+      "currency": "EUR"
+    },
+    "SAP16Q4": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000119312517017387/d296734dex991.htm",
+      "table": "Q4 2016 consolidated income statement, EUR millions. IFRS, consolidated gross profit, profit after tax and operating profit, including comparatives as presented. Excludes segment data and non-IFRS adjustments.",
+      "currency": "EUR"
+    },
+    "SAP17Q1": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000119312517137802/d359960dex991.htm",
+      "table": "Q1 2017 consolidated income statement, EUR millions. IFRS, consolidated gross profit, profit after tax and operating profit, including comparatives as presented. Excludes segment data and non-IFRS adjustments.",
+      "currency": "EUR"
+    },
+    "SAP17Q2": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000119312517235721/d415554dex991.htm",
+      "table": "Q2 2017 consolidated income statement, EUR millions. IFRS, consolidated gross profit, profit after tax and operating profit, including comparatives as presented. Excludes segment data and non-IFRS adjustments.",
+      "currency": "EUR"
+    },
+    "SAP17Q3": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000119312517316057/d336810dex991.htm",
+      "table": "Q3 2017 consolidated income statement, EUR millions. IFRS, consolidated gross profit, profit after tax and operating profit, including comparatives as presented. Excludes segment data and non-IFRS adjustments.",
+      "currency": "EUR"
+    },
+    "SAP17Q4": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465918005283/a18-5006_1ex99d1.htm",
+      "table": "Q4 2017 consolidated income statement, EUR millions. IFRS, consolidated gross profit, profit after tax and operating profit, including comparatives as presented. Excludes segment data and non-IFRS adjustments.",
+      "currency": "EUR"
+    },
+    "SAP19Q1": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465919023552/a19-8816_1ex99d1.htm",
+      "table": "Q1 2019 consolidated income statement, EUR millions. IFRS, consolidated gross profit, profit after tax and operating profit, including comparatives as presented. Excludes segment data and non-IFRS adjustments.",
+      "currency": "EUR"
+    },
+    "SAP19Q2": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465919041503/a19-13044_1ex99d1.htm",
+      "table": "Q2 2019 consolidated income statement, EUR millions. IFRS, consolidated gross profit, profit after tax and operating profit, including comparatives as presented. Excludes segment data and non-IFRS adjustments.",
+      "currency": "EUR"
+    },
+    "SAP19Q3": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465919055402/a19-20619_1ex99d1.htm",
+      "table": "Q3 2019 consolidated income statement, EUR millions. IFRS, consolidated gross profit, profit after tax and operating profit, including comparatives as presented. Excludes segment data and non-IFRS adjustments.",
+      "currency": "EUR"
+    },
+    "SAP19Q4": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465920007820/a20-6013_1ex99d1.htm",
+      "table": "Q4 2019 consolidated income statement, EUR millions. IFRS, consolidated gross profit, profit after tax and operating profit, including comparatives as presented. Excludes segment data and non-IFRS adjustments.",
+      "currency": "EUR"
+    }
+  },
+  "companies": {
+    "chevron": {
+      "2007Q4": {
+        "source": "CVX07",
+        "end": "2007-12-31",
+        "earnings": 4875000000,
+        "marketCapUsd": 195100200000,
+        "observation": "2007-12-31",
+        "marketCapSource": "https://companiesmarketcap.com/chevron/marketcap/",
+        "start": "2007-10-01"
+      }
+    },
+    "lilly": {
+      "2005Q4": {
+        "source": "LLY06",
+        "end": "2005-12-31",
+        "earnings": 700600000,
+        "marketCapUsd": 63954500000,
+        "observation": "2005-12-30",
+        "marketCapSource": "https://companiesmarketcap.com/eli-lilly/marketcap/",
+        "start": "2005-10-01"
+      },
+      "2006Q4": {
+        "source": "LLY06",
+        "end": "2006-12-31",
+        "earnings": 132300000,
+        "marketCapUsd": 58959900000,
+        "observation": "2006-12-29",
+        "marketCapSource": "https://companiesmarketcap.com/eli-lilly/marketcap/",
+        "start": "2006-10-01"
+      }
+    },
+    "apple": {
+      "2005Q1": {
+        "source": "AAPL05",
+        "end": "2005-03-26",
+        "revenue": 3243000000,
+        "grossProfit": 968000000,
+        "earnings": 290000000,
+        "start": "2004-12-26"
+      },
+      "2005Q2": {
+        "source": "AAPL05",
+        "end": "2005-06-25",
+        "revenue": 3520000000,
+        "grossProfit": 1044000000,
+        "earnings": 320000000,
+        "start": "2005-03-27"
+      },
+      "2005Q3": {
+        "source": "AAPL05",
+        "end": "2005-09-24",
+        "revenue": 3678000000,
+        "grossProfit": 1035000000,
+        "earnings": 430000000,
+        "start": "2005-06-26"
+      },
+      "2005Q4": {
+        "source": "AAPL07",
+        "end": "2005-12-31",
+        "revenue": 5749000000,
+        "grossProfit": 1564000000,
+        "earnings": 565000000,
+        "start": "2005-09-25"
+      },
+      "2006Q1": {
+        "source": "AAPL07",
+        "end": "2006-04-01",
+        "revenue": 4359000000,
+        "grossProfit": 1297000000,
+        "earnings": 410000000,
+        "start": "2006-01-01"
+      },
+      "2006Q2": {
+        "source": "AAPL07",
+        "end": "2006-07-01",
+        "revenue": 4370000000,
+        "grossProfit": 1325000000,
+        "earnings": 472000000,
+        "start": "2006-04-02"
+      },
+      "2006Q3": {
+        "source": "AAPL07",
+        "end": "2006-09-30",
+        "revenue": 4837000000,
+        "grossProfit": 1412000000,
+        "earnings": 542000000,
+        "start": "2006-07-02"
+      },
+      "2006Q4": {
+        "source": "AAPL07",
+        "end": "2006-12-30",
+        "revenue": 7115000000,
+        "grossProfit": 2220000000,
+        "earnings": 1004000000,
+        "start": "2006-10-01"
+      },
+      "2007Q1": {
+        "source": "AAPL07",
+        "end": "2007-03-31",
+        "revenue": 5264000000,
+        "grossProfit": 1849000000,
+        "earnings": 770000000,
+        "start": "2006-12-31"
+      },
+      "2007Q2": {
+        "source": "AAPL07",
+        "end": "2007-06-30",
+        "revenue": 5410000000,
+        "grossProfit": 1995000000,
+        "earnings": 818000000,
+        "start": "2007-04-01"
+      },
+      "2007Q3": {
+        "source": "AAPL07",
+        "end": "2007-09-29",
+        "revenue": 6217000000,
+        "grossProfit": 2090000000,
+        "earnings": 904000000,
+        "start": "2007-07-01"
+      },
+      "2007Q4": {
+        "source": "AAPL08",
+        "end": "2007-12-29",
+        "revenue": 9608000000,
+        "grossProfit": 3332000000,
+        "earnings": 1581000000,
+        "start": "2007-09-30"
+      }
+    },
+    "amazon": {
+      "2005Q1": {
+        "source": "AMZN05",
+        "end": "2005-03-31",
+        "revenue": 1902000000,
+        "grossProfit": 458000000,
+        "earnings": 78000000,
+        "start": "2005-01-01"
+      },
+      "2005Q2": {
+        "source": "AMZN05",
+        "end": "2005-06-30",
+        "revenue": 1753000000,
+        "grossProfit": 450000000,
+        "earnings": 52000000,
+        "start": "2005-04-01"
+      },
+      "2005Q3": {
+        "source": "AMZN05",
+        "end": "2005-09-30",
+        "revenue": 1858000000,
+        "grossProfit": 463000000,
+        "earnings": 30000000,
+        "start": "2005-07-01"
+      },
+      "2005Q4": {
+        "source": "AMZN05",
+        "end": "2005-12-31",
+        "revenue": 2977000000,
+        "grossProfit": 667000000,
+        "earnings": 199000000,
+        "start": "2005-10-01"
+      },
+      "2006Q1": {
+        "source": "AMZN07",
+        "end": "2006-03-31",
+        "revenue": 2279000000,
+        "grossProfit": 547000000,
+        "earnings": 51000000,
+        "start": "2006-01-01"
+      },
+      "2006Q2": {
+        "source": "AMZN07",
+        "end": "2006-06-30",
+        "revenue": 2139000000,
+        "grossProfit": 509000000,
+        "earnings": 22000000,
+        "start": "2006-04-01"
+      },
+      "2006Q3": {
+        "source": "AMZN07",
+        "end": "2006-09-30",
+        "revenue": 2307000000,
+        "grossProfit": 549000000,
+        "earnings": 19000000,
+        "start": "2006-07-01"
+      },
+      "2006Q4": {
+        "source": "AMZN07",
+        "end": "2006-12-31",
+        "revenue": 3986000000,
+        "grossProfit": 850000000,
+        "earnings": 98000000,
+        "start": "2006-10-01"
+      },
+      "2007Q1": {
+        "source": "AMZN07",
+        "end": "2007-03-31",
+        "revenue": 3015000000,
+        "grossProfit": 719000000,
+        "earnings": 111000000,
+        "start": "2007-01-01"
+      },
+      "2007Q2": {
+        "source": "AMZN07",
+        "end": "2007-06-30",
+        "revenue": 2886000000,
+        "grossProfit": 701000000,
+        "earnings": 78000000,
+        "start": "2007-04-01"
+      },
+      "2007Q3": {
+        "source": "AMZN07",
+        "end": "2007-09-30",
+        "revenue": 3262000000,
+        "grossProfit": 762000000,
+        "earnings": 80000000,
+        "start": "2007-07-01"
+      },
+      "2007Q4": {
+        "source": "AMZN07",
+        "end": "2007-12-31",
+        "revenue": 5673000000,
+        "grossProfit": 1170000000,
+        "earnings": 207000000,
+        "start": "2007-10-01"
+      }
+    },
+    "microsoft": {
+      "2005Q1": {
+        "source": "MSFT06",
+        "end": "2005-03-31",
+        "revenue": 9620000000,
+        "grossProfit": 8257000000,
+        "earnings": 2563000000,
+        "start": "2005-01-01"
+      },
+      "2005Q2": {
+        "source": "MSFT06",
+        "end": "2005-06-30",
+        "revenue": 10161000000,
+        "grossProfit": 8773000000,
+        "earnings": 3700000000,
+        "start": "2005-04-01"
+      },
+      "2005Q3": {
+        "source": "MSFT06",
+        "end": "2005-09-30",
+        "revenue": 9741000000,
+        "grossProfit": 8488000000,
+        "earnings": 3141000000,
+        "start": "2005-07-01"
+      },
+      "2005Q4": {
+        "source": "MSFT06",
+        "end": "2005-12-31",
+        "revenue": 11837000000,
+        "grossProfit": 9598000000,
+        "earnings": 3653000000,
+        "start": "2005-10-01"
+      },
+      "2006Q1": {
+        "source": "MSFT06",
+        "end": "2006-03-31",
+        "revenue": 10900000000,
+        "grossProfit": 8872000000,
+        "earnings": 2977000000,
+        "start": "2006-01-01"
+      },
+      "2006Q2": {
+        "source": "MSFT06",
+        "end": "2006-06-30",
+        "revenue": 11804000000,
+        "grossProfit": 9674000000,
+        "earnings": 2828000000,
+        "start": "2006-04-01"
+      },
+      "2006Q3": {
+        "source": "MSFT08",
+        "end": "2006-09-30",
+        "revenue": 10811000000,
+        "grossProfit": 9115000000,
+        "earnings": 3478000000,
+        "start": "2006-07-01"
+      },
+      "2006Q4": {
+        "source": "MSFT08",
+        "end": "2006-12-31",
+        "revenue": 12542000000,
+        "grossProfit": 8922000000,
+        "earnings": 2626000000,
+        "start": "2006-10-01"
+      }
+    },
+    "meta": {
+      "2010Q1": {
+        "source": "META12",
+        "end": "2010-03-31",
+        "revenue": 345000000,
+        "grossProfit": 245000000,
+        "earnings": 95000000,
+        "operatingIncome": 162000000,
+        "start": "2010-01-01"
+      },
+      "2010Q2": {
+        "source": "META12",
+        "end": "2010-06-30",
+        "revenue": 431000000,
+        "grossProfit": 320000000,
+        "earnings": 129000000,
+        "operatingIncome": 218000000,
+        "start": "2010-04-01"
+      },
+      "2010Q3": {
+        "source": "META12",
+        "end": "2010-09-30",
+        "revenue": 467000000,
+        "grossProfit": 336000000,
+        "earnings": 131000000,
+        "operatingIncome": 216000000,
+        "start": "2010-07-01"
+      },
+      "2010Q4": {
+        "source": "META12",
+        "end": "2010-12-31",
+        "revenue": 731000000,
+        "grossProfit": 581000000,
+        "earnings": 251000000,
+        "operatingIncome": 437000000,
+        "start": "2010-10-01"
+      },
+      "2011Q1": {
+        "source": "META12",
+        "end": "2011-03-31",
+        "revenue": 731000000,
+        "grossProfit": 564000000,
+        "earnings": 233000000,
+        "operatingIncome": 388000000,
+        "start": "2011-01-01"
+      }
+    },
+    "nvidia": {
+      "2004Q2": {
+        "source": "NVDA05",
+        "end": "2004-04-25"
+      },
+      "2004Q3": {
+        "source": "NVDA05",
+        "end": "2004-07-25"
+      },
+      "2004Q4": {
+        "source": "NVDA05",
+        "end": "2004-10-24"
+      },
+      "2005Q1": {
+        "source": "NVDA05",
+        "end": "2005-01-30",
+        "revenue": 566476000,
+        "grossProfit": 193815000,
+        "earnings": 48009000,
+        "start": "2004-10-25"
+      },
+      "2005Q2": {
+        "source": "NVDA07",
+        "end": "2005-04-30",
+        "revenue": 583846000,
+        "grossProfit": 209861000,
+        "earnings": 65522000,
+        "start": "2005-01-31"
+      },
+      "2005Q3": {
+        "source": "NVDA07",
+        "end": "2005-07-30",
+        "revenue": 574812000,
+        "grossProfit": 217375000,
+        "earnings": 73833000,
+        "start": "2005-05-01"
+      },
+      "2005Q4": {
+        "source": "NVDA07",
+        "end": "2005-10-29",
+        "revenue": 583415000,
+        "grossProfit": 227995000,
+        "earnings": 64447000,
+        "start": "2005-07-31"
+      },
+      "2006Q1": {
+        "source": "NVDA07",
+        "end": "2006-01-29",
+        "revenue": 633614000,
+        "grossProfit": 254802000,
+        "earnings": 97374000,
+        "start": "2005-10-30"
+      },
+      "2006Q2": {
+        "source": "NVDA07",
+        "end": "2006-04-30",
+        "revenue": 681807000,
+        "grossProfit": 288673000,
+        "earnings": 92064000,
+        "start": "2006-01-30"
+      },
+      "2006Q3": {
+        "source": "NVDA07",
+        "end": "2006-07-30",
+        "revenue": 687519000,
+        "grossProfit": 292128000,
+        "earnings": 86753000,
+        "start": "2006-05-01"
+      },
+      "2006Q4": {
+        "source": "NVDA07",
+        "end": "2006-10-29",
+        "revenue": 820572000,
+        "grossProfit": 333942000,
+        "earnings": 106511000,
+        "start": "2006-07-31"
+      },
+      "2007Q1": {
+        "source": "NVDA07",
+        "end": "2007-01-28",
+        "revenue": 878873000,
+        "grossProfit": 385706000,
+        "earnings": 163506000,
+        "start": "2006-10-30"
+      },
+      "2007Q2": {
+        "source": "NVDA09Q1",
+        "end": "2007-04-29",
+        "revenue": 844280000,
+        "grossProfit": 380138000,
+        "earnings": 132259000,
+        "operatingIncome": 141246000,
+        "start": "2007-01-29"
+      },
+      "2007Q3": {
+        "source": "NVDA09Q2",
+        "end": "2007-07-29",
+        "revenue": 935253000,
+        "grossProfit": 423992000,
+        "earnings": 172732000,
+        "operatingIncome": 184760000,
+        "start": "2007-04-30"
+      },
+      "2007Q4": {
+        "source": "NVDA08",
+        "end": "2007-10-28",
+        "revenue": 1115597000,
+        "grossProfit": 515553000,
+        "earnings": 235661000,
+        "start": "2007-07-30"
+      },
+      "2008Q1": {
+        "source": "NVDA08",
+        "end": "2008-01-27",
+        "revenue": 1202730000,
+        "grossProfit": 549597000,
+        "earnings": 256993000,
+        "start": "2007-10-29"
+      },
+      "2008Q2": {
+        "source": "NVDA09Q1",
+        "end": "2008-04-27",
+        "revenue": 1153388000,
+        "grossProfit": 514843000,
+        "earnings": 176805000,
+        "operatingIncome": 202979000,
+        "filed": "2008-05-22",
+        "start": "2008-01-28"
+      },
+      "2008Q3": {
+        "source": "NVDA09Q2",
+        "end": "2008-07-27",
+        "revenue": 892676000,
+        "grossProfit": 149917000,
+        "earnings": -120929000,
+        "operatingIncome": -155392000,
+        "filed": "2008-08-21",
+        "start": "2008-04-28"
+      }
+    },
+    "walmart": {
+      "2004Q2": {
+        "source": "WMT07",
+        "end": "2004-04-30"
+      },
+      "2004Q3": {
+        "source": "WMT07",
+        "end": "2004-07-31"
+      },
+      "2004Q4": {
+        "source": "WMT07",
+        "end": "2004-10-31"
+      },
+      "2005Q2": {
+        "source": "WMT07",
+        "end": "2005-04-30"
+      },
+      "2005Q3": {
+        "source": "WMT07",
+        "end": "2005-07-31"
+      },
+      "2005Q4": {
+        "source": "WMT07",
+        "end": "2005-10-31"
+      },
+      "2006Q2": {
+        "source": "WMT07",
+        "end": "2006-04-30"
+      },
+      "2006Q3": {
+        "source": "WMT07",
+        "end": "2006-07-31"
+      },
+      "2006Q4": {
+        "source": "WMT07",
+        "end": "2006-10-31"
+      },
+      "2007Q2": {
+        "source": "WMT07",
+        "end": "2007-04-30"
+      },
+      "2007Q3": {
+        "source": "WMT07",
+        "end": "2007-07-31"
+      },
+      "2007Q4": {
+        "source": "WMT07",
+        "end": "2007-10-31"
+      },
+      "2008Q2": {
+        "source": "WMT08",
+        "end": "2008-04-30",
+        "filed": "2008-06-09",
+        "revenue": 95303000000,
+        "grossProfit": 23417000000,
+        "earnings": 3022000000,
+        "operatingIncome": 5310000000,
+        "start": "2008-02-01"
+      }
+    },
+    "homedepot": {
+      "2004Q2": {
+        "source": "HD06",
+        "end": "2004-05-02"
+      },
+      "2004Q3": {
+        "source": "HD06",
+        "end": "2004-08-01"
+      },
+      "2004Q4": {
+        "source": "HD06",
+        "end": "2004-10-31"
+      },
+      "2005Q1": {
+        "source": "HD06",
+        "end": "2005-01-30"
+      },
+      "2005Q2": {
+        "source": "HD06",
+        "end": "2005-05-01"
+      },
+      "2005Q3": {
+        "source": "HD06",
+        "end": "2005-07-31"
+      },
+      "2005Q4": {
+        "source": "HD06",
+        "end": "2005-10-30"
+      },
+      "2006Q1": {
+        "source": "HD06",
+        "end": "2006-01-29"
+      },
+      "2006Q2": {
+        "source": "HD07",
+        "end": "2006-04-30"
+      },
+      "2006Q3": {
+        "source": "HD07",
+        "end": "2006-07-30"
+      },
+      "2006Q4": {
+        "source": "HD07",
+        "end": "2006-10-29"
+      },
+      "2007Q2": {
+        "source": "HD07",
+        "end": "2007-04-29"
+      },
+      "2007Q3": {
+        "source": "HD07",
+        "end": "2007-07-29"
+      },
+      "2007Q4": {
+        "source": "HD07",
+        "end": "2007-10-28"
+      },
+      "2008Q2": {
+        "source": "HD08",
+        "end": "2008-05-04",
+        "filed": "2008-06-04",
+        "revenue": 17907000000,
+        "grossProfit": 6072000000,
+        "earnings": 356000000,
+        "operatingIncome": 728000000,
+        "start": "2008-02-04"
+      }
+    },
+    "jnj": {
+      "2018Q2": {
+        "source": "JNJ18",
+        "end": "2018-07-01",
+        "filed": "2018-08-02",
+        "revenue": 20830000000,
+        "grossProfit": 13903000000,
+        "earnings": 3954000000,
+        "start": "2018-04-02"
+      }
+    },
+    "asml": {
+      "2007Q1": {
+        "source": "ASMLH1",
+        "end": "2007-04-01",
+        "revenue": 948670000,
+        "grossProfit": 391818000,
+        "earnings": 152675000,
+        "operatingIncome": 195898000,
+        "start": "2007-01-01",
+        "fxDays": 62,
+        "usdPerUnit": 1.3109467741935483
+      },
+      "2007Q2": {
+        "source": "ASMLH1",
+        "end": "2007-07-01",
+        "revenue": 930222000,
+        "grossProfit": 383266000,
+        "earnings": 159505000,
+        "operatingIncome": 206560000,
+        "start": "2007-04-02",
+        "fxDays": 64,
+        "usdPerUnit": 1.34843125
+      },
+      "2007Q3": {
+        "source": "ASMLQ3",
+        "end": "2007-09-30",
+        "revenue": 934374000,
+        "grossProfit": 384963000,
+        "earnings": 166279000,
+        "operatingIncome": 208841000,
+        "start": "2007-07-02",
+        "fxDays": 64,
+        "usdPerUnit": 1.3747625
+      },
+      "2007Q4": {
+        "source": "ASMLQ4",
+        "end": "2007-12-31",
+        "revenue": 954920000,
+        "grossProfit": 389614000,
+        "earnings": 192542000,
+        "operatingIncome": 203404000,
+        "start": "2007-10-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.4482328125
+      }
+    },
+    "sap": {
+      "2004Q2": {
+        "source": "SAP05Q2",
+        "end": "2004-06-30",
+        "revenue": 1781000000,
+        "grossProfit": 1142000000,
+        "earnings": 249000000,
+        "operatingIncome": 391000000,
+        "start": "2004-04-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.20465625,
+        "costOfRevenueMillions": [
+          200,
+          439
+        ]
+      },
+      "2004Q3": {
+        "source": "SAP05Q3",
+        "end": "2004-09-30",
+        "revenue": 1776000000,
+        "grossProfit": 1150000000,
+        "earnings": 291000000,
+        "operatingIncome": 461000000,
+        "start": "2004-07-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.222659375,
+        "costOfRevenueMillions": [
+          192,
+          434
+        ]
+      },
+      "2004Q4": {
+        "source": "SAP05Q4",
+        "end": "2004-12-31",
+        "revenue": 2401000000,
+        "grossProfit": 1661000000,
+        "earnings": 542000000,
+        "operatingIncome": 833000000,
+        "start": "2004-10-01",
+        "fxDays": 63,
+        "usdPerUnit": 1.2991126984126984,
+        "costOfRevenueMillions": [
+          230,
+          510
+        ]
+      },
+      "2005Q1": {
+        "source": "SAP05Q1",
+        "end": "2005-03-31",
+        "revenue": 1729000000,
+        "grossProfit": 1092000000,
+        "earnings": 254000000,
+        "operatingIncome": 374000000,
+        "start": "2005-01-01",
+        "fxDays": 62,
+        "usdPerUnit": 1.3112193548387097,
+        "costOfRevenueMillions": [
+          196,
+          441
+        ]
+      },
+      "2005Q2": {
+        "source": "SAP05Q2",
+        "end": "2005-06-30",
+        "revenue": 2016000000,
+        "grossProfit": 1314000000,
+        "earnings": 289000000,
+        "operatingIncome": 460000000,
+        "start": "2005-04-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.2591484375,
+        "costOfRevenueMillions": [
+          221,
+          481
+        ]
+      },
+      "2005Q3": {
+        "source": "SAP05Q3",
+        "end": "2005-09-30",
+        "revenue": 2014000000,
+        "grossProfit": 1331000000,
+        "earnings": 334000000,
+        "operatingIncome": 517000000,
+        "start": "2005-07-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.21955,
+        "costOfRevenueMillions": [
+          219,
+          464
+        ]
+      },
+      "2005Q4": {
+        "source": "SAP05Q4",
+        "end": "2005-12-31",
+        "revenue": 2754000000,
+        "grossProfit": 1941000000,
+        "earnings": 619000000,
+        "operatingIncome": 980000000,
+        "start": "2005-10-01",
+        "fxDays": 61,
+        "usdPerUnit": 1.1890213114754098,
+        "costOfRevenueMillions": [
+          274,
+          539
+        ]
+      },
+      "2006Q1": {
+        "source": "SAP07Q1",
+        "end": "2006-03-31",
+        "revenue": 2041000000,
+        "grossProfit": 1265000000,
+        "earnings": 282000000,
+        "operatingIncome": 409000000,
+        "start": "2006-01-01",
+        "fxDays": 62,
+        "usdPerUnit": 1.2032564516129032,
+        "costOfRevenueMillions": [
+          271,
+          505
+        ]
+      },
+      "2006Q2": {
+        "source": "SAP07Q2",
+        "end": "2006-06-30",
+        "revenue": 2195000000,
+        "grossProfit": 1415000000,
+        "earnings": 415000000,
+        "operatingIncome": 524000000,
+        "start": "2006-04-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.257628125,
+        "costOfRevenueMillions": [
+          266,
+          514
+        ]
+      },
+      "2006Q3": {
+        "source": "SAP07Q3",
+        "end": "2006-09-30",
+        "revenue": 2214000000,
+        "grossProfit": 1447000000,
+        "earnings": 370000000,
+        "operatingIncome": 549000000,
+        "start": "2006-07-01",
+        "fxDays": 63,
+        "usdPerUnit": 1.2741206349206349,
+        "costOfRevenueMillions": [
+          268,
+          499
+        ]
+      },
+      "2006Q4": {
+        "source": "SAP07Q4",
+        "end": "2006-12-31",
+        "revenue": 2949000000,
+        "grossProfit": 2098000000,
+        "earnings": 804000000,
+        "operatingIncome": 1087000000,
+        "start": "2006-10-01",
+        "fxDays": 62,
+        "usdPerUnit": 1.2898354838709678,
+        "costOfRevenueMillions": [
+          296,
+          555
+        ]
+      },
+      "2007Q1": {
+        "source": "SAP07Q1",
+        "end": "2007-03-31",
+        "revenue": 2166000000,
+        "grossProfit": 1369000000,
+        "earnings": 310000000,
+        "operatingIncome": 433000000,
+        "start": "2007-01-01",
+        "fxDays": 62,
+        "usdPerUnit": 1.3109467741935483,
+        "costOfRevenueMillions": [
+          292,
+          505
+        ]
+      },
+      "2007Q2": {
+        "source": "SAP07Q2",
+        "end": "2007-06-30",
+        "revenue": 2424000000,
+        "grossProfit": 1591000000,
+        "earnings": 449000000,
+        "operatingIncome": 577000000,
+        "start": "2007-04-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.34843125,
+        "costOfRevenueMillions": [
+          309,
+          524
+        ]
+      },
+      "2007Q3": {
+        "source": "SAP07Q3",
+        "end": "2007-09-30",
+        "revenue": 2422000000,
+        "grossProfit": 1586000000,
+        "earnings": 408000000,
+        "operatingIncome": 601000000,
+        "start": "2007-07-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.3747625,
+        "costOfRevenueMillions": [
+          334,
+          502
+        ]
+      },
+      "2007Q4": {
+        "source": "SAP07Q4",
+        "end": "2007-12-31",
+        "revenue": 3243000000,
+        "grossProfit": 2293000000,
+        "earnings": 756000000,
+        "operatingIncome": 1112000000,
+        "start": "2007-10-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.4482328125,
+        "costOfRevenueMillions": [
+          389,
+          561
+        ]
+      },
+      "2008Q1": {
+        "source": "SAP09Q1",
+        "end": "2008-03-31",
+        "revenue": 2460000000,
+        "grossProfit": 1526000000,
+        "earnings": 242000000,
+        "operatingIncome": 359000000,
+        "start": "2008-01-01",
+        "fxDays": 62,
+        "usdPerUnit": 1.5006516129032257,
+        "costOfRevenueMillions": [
+          367,
+          567
+        ]
+      },
+      "2008Q2": {
+        "source": "SAP09Q2",
+        "end": "2008-06-30",
+        "revenue": 2858000000,
+        "grossProfit": 1859000000,
+        "earnings": 408000000,
+        "operatingIncome": 593000000,
+        "start": "2008-04-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.5625203125,
+        "costOfRevenueMillions": [
+          418,
+          581
+        ]
+      },
+      "2008Q3": {
+        "source": "SAP09Q3",
+        "end": "2008-09-30",
+        "revenue": 2761000000,
+        "grossProfit": 1797000000,
+        "earnings": 389000000,
+        "operatingIncome": 614000000,
+        "start": "2008-07-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.5030125,
+        "costOfRevenueMillions": [
+          381,
+          583
+        ]
+      },
+      "2008Q4": {
+        "source": "SAP09Q4",
+        "end": "2008-12-31",
+        "revenue": 3487000000,
+        "grossProfit": 2442000000,
+        "earnings": 830000000,
+        "operatingIncome": 1275000000,
+        "start": "2008-10-01",
+        "fxDays": 62,
+        "usdPerUnit": 1.3201709677419353,
+        "costOfRevenueMillions": [
+          480,
+          565
+        ]
+      },
+      "2009Q1": {
+        "source": "SAP09Q1",
+        "end": "2009-03-31",
+        "revenue": 2397000000,
+        "grossProfit": 1500000000,
+        "earnings": 204000000,
+        "operatingIncome": 332000000,
+        "start": "2009-01-01",
+        "fxDays": 61,
+        "usdPerUnit": 1.3035016393442624,
+        "costOfRevenueMillions": [
+          381,
+          516
+        ]
+      },
+      "2009Q2": {
+        "source": "SAP09Q2",
+        "end": "2009-06-30",
+        "revenue": 2576000000,
+        "grossProfit": 1706000000,
+        "earnings": 423000000,
+        "operatingIncome": 647000000,
+        "start": "2009-04-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.3618921875,
+        "costOfRevenueMillions": [
+          399,
+          471
+        ]
+      },
+      "2009Q3": {
+        "source": "SAP09Q3",
+        "end": "2009-09-30",
+        "revenue": 2508000000,
+        "grossProfit": 1660000000,
+        "earnings": 435000000,
+        "operatingIncome": 606000000,
+        "start": "2009-07-01",
+        "fxDays": 65,
+        "usdPerUnit": 1.4304261538461538,
+        "costOfRevenueMillions": [
+          412,
+          436
+        ]
+      },
+      "2009Q4": {
+        "source": "SAP09Q4",
+        "end": "2009-12-31",
+        "revenue": 3189000000,
+        "grossProfit": 2293000000,
+        "earnings": 727000000,
+        "operatingIncome": 1055000000,
+        "start": "2009-10-01",
+        "fxDays": 62,
+        "usdPerUnit": 1.4761532258064518,
+        "costOfRevenueMillions": [
+          457,
+          439
+        ]
+      },
+      "2010Q1": {
+        "source": "SAP11Q1",
+        "end": "2010-03-31",
+        "revenue": 2509000000,
+        "grossProfit": 1659000000,
+        "earnings": 387000000,
+        "operatingIncome": 557000000,
+        "start": "2010-01-01",
+        "fxDays": 61,
+        "usdPerUnit": 1.3820967213114754,
+        "costOfRevenueMillions": [
+          399,
+          451
+        ]
+      },
+      "2010Q2": {
+        "source": "SAP11Q2",
+        "end": "2010-06-30",
+        "revenue": 2894000000,
+        "grossProfit": 1984000000,
+        "earnings": 491000000,
+        "operatingIncome": 774000000,
+        "start": "2010-04-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.2739796875,
+        "costOfRevenueMillions": [
+          413,
+          497
+        ]
+      },
+      "2010Q3": {
+        "source": "SAP11Q3",
+        "end": "2010-09-30",
+        "revenue": 3003000000,
+        "grossProfit": 2004000000,
+        "earnings": 501000000,
+        "operatingIncome": 716000000,
+        "start": "2010-07-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.293821875,
+        "costOfRevenueMillions": [
+          469,
+          530
+        ]
+      },
+      "2010Q4": {
+        "source": "SAP11Q4",
+        "end": "2010-12-31",
+        "revenue": 4058000000,
+        "grossProfit": 2924000000,
+        "earnings": 434000000,
+        "operatingIncome": 544000000,
+        "start": "2010-10-01",
+        "fxDays": 61,
+        "usdPerUnit": 1.3586098360655738,
+        "costOfRevenueMillions": [
+          541,
+          593
+        ]
+      },
+      "2011Q1": {
+        "source": "SAP12Q1",
+        "end": "2011-03-31",
+        "revenue": 3024000000,
+        "grossProfit": 1952000000,
+        "earnings": 403000000,
+        "operatingIncome": 597000000,
+        "start": "2011-01-01",
+        "fxDays": 62,
+        "usdPerUnit": 1.3698887096774193
+      },
+      "2011Q2": {
+        "source": "SAP12Q2",
+        "end": "2011-06-30",
+        "revenue": 3300000000,
+        "grossProfit": 2247000000,
+        "earnings": 588000000,
+        "operatingIncome": 857000000,
+        "start": "2011-04-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.4399109375
+      },
+      "2011Q3": {
+        "source": "SAP12Q3",
+        "end": "2011-09-30",
+        "revenue": 3409000000,
+        "grossProfit": 2359000000,
+        "earnings": 1251000000,
+        "operatingIncome": 1759000000,
+        "start": "2011-07-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.41225625
+      },
+      "2011Q4": {
+        "source": "SAP12Q4",
+        "end": "2011-12-31",
+        "revenue": 4499000000,
+        "grossProfit": 3319000000,
+        "earnings": 1197000000,
+        "operatingIncome": 1668000000,
+        "start": "2011-10-01",
+        "fxDays": 61,
+        "usdPerUnit": 1.3476180327868854
+      },
+      "2012Q1": {
+        "source": "SAP12Q1",
+        "end": "2012-03-31",
+        "revenue": 3350000000,
+        "grossProfit": 2188000000,
+        "earnings": 444000000,
+        "operatingIncome": 631000000,
+        "start": "2012-01-01",
+        "fxDays": 62,
+        "usdPerUnit": 1.3121435483870967
+      },
+      "2012Q2": {
+        "source": "SAP12Q2",
+        "end": "2012-06-30",
+        "revenue": 3898000000,
+        "grossProfit": 2686000000,
+        "earnings": 661000000,
+        "operatingIncome": 921000000,
+        "start": "2012-04-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.283553125
+      },
+      "2012Q3": {
+        "source": "SAP12Q3",
+        "end": "2012-09-30",
+        "revenue": 3952000000,
+        "grossProfit": 2695000000,
+        "earnings": 618000000,
+        "operatingIncome": 921000000,
+        "start": "2012-07-01",
+        "fxDays": 63,
+        "usdPerUnit": 1.2507619047619047
+      },
+      "2012Q4": {
+        "source": "SAP12Q4",
+        "end": "2012-12-31",
+        "revenue": 5022000000,
+        "grossProfit": 3655000000,
+        "earnings": 1104000000,
+        "operatingIncome": 1591000000,
+        "start": "2012-10-01",
+        "fxDays": 62,
+        "usdPerUnit": 1.2976790322580647
+      },
+      "2013Q1": {
+        "source": "SAP14Q1",
+        "end": "2013-03-31",
+        "revenue": 3601000000,
+        "grossProfit": 2391000000,
+        "earnings": 520000000,
+        "operatingIncome": 646000000,
+        "start": "2013-01-01",
+        "fxDays": 61,
+        "usdPerUnit": 1.3196491803278687
+      },
+      "2013Q2": {
+        "source": "SAP14Q2",
+        "end": "2013-06-30",
+        "revenue": 4062000000,
+        "grossProfit": 2822000000,
+        "earnings": 724000000,
+        "operatingIncome": 988000000,
+        "start": "2013-04-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.306446875
+      },
+      "2013Q3": {
+        "source": "SAP14Q3",
+        "end": "2013-09-30",
+        "revenue": 4045000000,
+        "grossProfit": 2804000000,
+        "earnings": 762000000,
+        "operatingIncome": 1043000000,
+        "start": "2013-07-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.325178125
+      },
+      "2013Q4": {
+        "source": "SAP14Q4",
+        "end": "2013-12-31",
+        "revenue": 5106000000,
+        "grossProfit": 3765000000,
+        "earnings": 1319000000,
+        "operatingIncome": 1802000000,
+        "start": "2013-10-01",
+        "fxDays": 62,
+        "usdPerUnit": 1.361941935483871
+      },
+      "2014Q1": {
+        "source": "SAP14Q1",
+        "end": "2014-03-31",
+        "revenue": 3698000000,
+        "grossProfit": 2462000000,
+        "earnings": 534000000,
+        "operatingIncome": 723000000,
+        "start": "2014-01-01",
+        "fxDays": 61,
+        "usdPerUnit": 1.3705049180327868
+      },
+      "2014Q2": {
+        "source": "SAP14Q2",
+        "end": "2014-06-30",
+        "revenue": 4151000000,
+        "grossProfit": 2862000000,
+        "earnings": 556000000,
+        "operatingIncome": 698000000,
+        "start": "2014-04-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.3716015625
+      },
+      "2014Q3": {
+        "source": "SAP14Q3",
+        "end": "2014-09-30",
+        "revenue": 4254000000,
+        "grossProfit": 2970000000,
+        "earnings": 881000000,
+        "operatingIncome": 1157000000,
+        "start": "2014-07-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.3250390625
+      },
+      "2014Q4": {
+        "source": "SAP14Q4",
+        "end": "2014-12-31",
+        "revenue": 5458000000,
+        "grossProfit": 3995000000,
+        "earnings": 1304000000,
+        "operatingIncome": 1754000000,
+        "start": "2014-10-01",
+        "fxDays": 61,
+        "usdPerUnit": 1.2497032786885245
+      },
+      "2015Q1": {
+        "source": "SAP16Q1",
+        "end": "2015-03-31",
+        "revenue": 4497000000,
+        "grossProfit": 2908000000,
+        "earnings": 413000000,
+        "operatingIncome": 638000000,
+        "start": "2015-01-01",
+        "fxDays": 61,
+        "usdPerUnit": 1.1245590163934427
+      },
+      "2015Q2": {
+        "source": "SAP16Q2",
+        "end": "2015-06-30",
+        "revenue": 4970000000,
+        "grossProfit": 3431000000,
+        "earnings": 469000000,
+        "operatingIncome": 701000000,
+        "start": "2015-04-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.1068671875
+      },
+      "2015Q3": {
+        "source": "SAP16Q3",
+        "end": "2015-09-30",
+        "revenue": 4985000000,
+        "grossProfit": 3525000000,
+        "earnings": 895000000,
+        "operatingIncome": 1214000000,
+        "start": "2015-07-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.1118765625
+      },
+      "2015Q4": {
+        "source": "SAP16Q4",
+        "end": "2015-12-31",
+        "revenue": 6342000000,
+        "grossProfit": 4591000000,
+        "earnings": 1278000000,
+        "operatingIncome": 1700000000,
+        "start": "2015-10-01",
+        "fxDays": 62,
+        "usdPerUnit": 1.095391935483871
+      },
+      "2016Q1": {
+        "source": "SAP17Q1",
+        "end": "2016-03-31",
+        "revenue": 4727000000,
+        "grossProfit": 3163000000,
+        "earnings": 570000000,
+        "operatingIncome": 813000000,
+        "start": "2016-01-01",
+        "fxDays": 62,
+        "usdPerUnit": 1.1034887096774193
+      },
+      "2016Q2": {
+        "source": "SAP17Q2",
+        "end": "2016-06-30",
+        "revenue": 5237000000,
+        "grossProfit": 3685000000,
+        "earnings": 813000000,
+        "operatingIncome": 1269000000,
+        "start": "2016-04-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.1295484375
+      },
+      "2016Q3": {
+        "source": "SAP17Q3",
+        "end": "2016-09-30",
+        "revenue": 5375000000,
+        "grossProfit": 3726000000,
+        "earnings": 725000000,
+        "operatingIncome": 1103000000,
+        "start": "2016-07-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.1162859375
+      },
+      "2016Q4": {
+        "source": "SAP17Q4",
+        "end": "2016-12-31",
+        "revenue": 6724000000,
+        "grossProfit": 4905000000,
+        "earnings": 1526000000,
+        "operatingIncome": 1950000000,
+        "start": "2016-10-01",
+        "fxDays": 61,
+        "usdPerUnit": 1.0779688524590163
+      },
+      "2017Q1": {
+        "source": "SAP17Q1",
+        "end": "2017-03-31",
+        "revenue": 5285000000,
+        "grossProfit": 3524000000,
+        "earnings": 530000000,
+        "operatingIncome": 673000000,
+        "start": "2017-01-01",
+        "fxDays": 61,
+        "usdPerUnit": 1.0660852459016394
+      },
+      "2017Q2": {
+        "source": "SAP17Q2",
+        "end": "2017-06-30",
+        "revenue": 5782000000,
+        "grossProfit": 3987000000,
+        "earnings": 666000000,
+        "operatingIncome": 926000000,
+        "start": "2017-04-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.1007796875
+      },
+      "2017Q3": {
+        "source": "SAP17Q3",
+        "end": "2017-09-30",
+        "revenue": 5590000000,
+        "grossProfit": 3917000000,
+        "earnings": 993000000,
+        "operatingIncome": 1314000000,
+        "start": "2017-07-01",
+        "fxDays": 63,
+        "usdPerUnit": 1.1755031746031745
+      },
+      "2017Q4": {
+        "source": "SAP17Q4",
+        "end": "2017-12-31",
+        "revenue": 6805000000,
+        "grossProfit": 4981000000,
+        "earnings": 1867000000,
+        "operatingIncome": 1964000000,
+        "start": "2017-10-01",
+        "fxDays": 61,
+        "usdPerUnit": 1.1777819672131147
+      },
+      "2018Q1": {
+        "source": "SAP19Q1",
+        "end": "2018-03-31",
+        "revenue": 5261000000,
+        "grossProfit": 3605000000,
+        "earnings": 708000000,
+        "operatingIncome": 1025000000,
+        "start": "2018-01-01",
+        "fxDays": 62,
+        "usdPerUnit": 1.228916129032258
+      },
+      "2018Q2": {
+        "source": "SAP19Q2",
+        "end": "2018-06-30",
+        "revenue": 5999000000,
+        "grossProfit": 4114000000,
+        "earnings": 718000000,
+        "operatingIncome": 1044000000,
+        "start": "2018-04-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.19221875
+      },
+      "2018Q3": {
+        "source": "SAP19Q3",
+        "end": "2018-09-30",
+        "revenue": 6020000000,
+        "grossProfit": 4112000000,
+        "earnings": 972000000,
+        "operatingIncome": 1236000000,
+        "start": "2018-07-01",
+        "fxDays": 63,
+        "usdPerUnit": 1.1628904761904761
+      },
+      "2018Q4": {
+        "source": "SAP19Q4",
+        "end": "2018-12-31",
+        "revenue": 7428000000,
+        "grossProfit": 5415000000,
+        "earnings": 1691000000,
+        "operatingIncome": 2399000000,
+        "start": "2018-10-01",
+        "fxDays": 60,
+        "usdPerUnit": 1.14142
+      },
+      "2019Q1": {
+        "source": "SAP19Q1",
+        "end": "2019-03-31",
+        "revenue": 6091000000,
+        "grossProfit": 4051000000,
+        "earnings": -108000000,
+        "operatingIncome": -136000000,
+        "start": "2019-01-01",
+        "fxDays": 59,
+        "usdPerUnit": 1.1353677966101696
+      },
+      "2019Q2": {
+        "source": "SAP19Q2",
+        "end": "2019-06-30",
+        "revenue": 6631000000,
+        "grossProfit": 4520000000,
+        "earnings": 582000000,
+        "operatingIncome": 827000000,
+        "start": "2019-04-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.1236921875
+      },
+      "2019Q3": {
+        "source": "SAP19Q3",
+        "end": "2019-09-30",
+        "revenue": 6791000000,
+        "grossProfit": 4773000000,
+        "earnings": 1259000000,
+        "operatingIncome": 1679000000,
+        "start": "2019-07-01",
+        "fxDays": 64,
+        "usdPerUnit": 1.1120421875
+      },
+      "2019Q4": {
+        "source": "SAP19Q4",
+        "end": "2019-12-31",
+        "revenue": 8040000000,
+        "grossProfit": 5858000000,
+        "earnings": 1654000000,
+        "operatingIncome": 2125000000,
+        "start": "2019-10-01",
+        "fxDays": 62,
+        "usdPerUnit": 1.1074645161290322
+      }
+    },
+    "costco": {
+      "2004Q2": {
+        "source": "COST05",
+        "end": "2004-05-09"
+      },
+      "2005Q2": {
+        "source": "COST05",
+        "end": "2005-05-08"
+      },
+      "2006Q2": {
+        "source": "COST06",
+        "end": "2006-05-07"
+      }
+    },
+    "cisco": {
+      "2004Q2": {
+        "source": "CSCO04",
+        "end": "2004-05-01"
+      },
+      "2004Q4": {
+        "source": "CSCO05",
+        "end": "2004-10-30"
+      },
+      "2005Q1": {
+        "source": "CSCO06",
+        "end": "2005-01-29"
+      },
+      "2005Q2": {
+        "source": "CSCO04",
+        "end": "2005-04-30"
+      },
+      "2005Q4": {
+        "source": "CSCO05",
+        "end": "2005-10-29"
+      },
+      "2006Q1": {
+        "source": "CSCO06",
+        "end": "2006-01-28"
+      },
+      "2006Q2": {
+        "source": "CSCO07",
+        "end": "2006-04-29"
+      },
+      "2006Q4": {
+        "source": "CSCO08",
+        "end": "2006-10-28"
+      },
+      "2007Q1": {
+        "source": "CSCO09",
+        "end": "2007-01-27"
+      },
+      "2007Q2": {
+        "source": "CSCO07",
+        "end": "2007-04-28"
+      },
+      "2007Q4": {
+        "source": "CSCO08",
+        "end": "2007-10-27"
+      },
+      "2008Q1": {
+        "source": "CSCO09",
+        "end": "2008-01-26"
+      },
+      "2008Q2": {
+        "source": "CSCO10",
+        "end": "2008-04-26"
+      }
+    },
+    "avgo": {
+      "2010Q1": {
+        "source": "AVGO2010Q1",
+        "end": "2010-01-31"
+      },
+      "2010Q2": {
+        "source": "AVGO10",
+        "end": "2010-05-02"
+      },
+      "2010Q3": {
+        "source": "AVGO2010Q3",
+        "end": "2010-08-01"
+      },
+      "2010Q4": {
+        "source": "AVGO2010Q4",
+        "end": "2010-10-31"
+      },
+      "2011Q1": {
+        "source": "AVGO2011Q1",
+        "end": "2011-01-30"
+      },
+      "2011Q2": {
+        "source": "AVGO2011Q2",
+        "end": "2011-05-01"
+      },
+      "2011Q3": {
+        "source": "AVGO2011Q3",
+        "end": "2011-07-31"
+      },
+      "2011Q4": {
+        "source": "AVGO2011Q4",
+        "end": "2011-10-30"
+      },
+      "2012Q1": {
+        "source": "AVGO2012Q1",
+        "end": "2012-01-29"
+      },
+      "2012Q2": {
+        "source": "AVGO2012Q2",
+        "end": "2012-04-29"
+      },
+      "2012Q3": {
+        "source": "AVGO2012Q3",
+        "end": "2012-07-29"
+      },
+      "2012Q4": {
+        "source": "AVGO2012Q4",
+        "end": "2012-10-28"
+      },
+      "2013Q1": {
+        "source": "AVGO2013Q1",
+        "end": "2013-02-03"
+      },
+      "2013Q2": {
+        "source": "AVGO2013Q2",
+        "end": "2013-05-05"
+      },
+      "2013Q3": {
+        "source": "AVGO2013Q3",
+        "end": "2013-08-04"
+      },
+      "2013Q4": {
+        "source": "AVGO2013Q4",
+        "end": "2013-11-03"
+      },
+      "2014Q1": {
+        "source": "AVGO2014Q1",
+        "end": "2014-02-02"
+      },
+      "2014Q2": {
+        "source": "AVGO2014Q2",
+        "end": "2014-05-04"
+      },
+      "2014Q3": {
+        "source": "AVGO2014Q3",
+        "end": "2014-08-03"
+      },
+      "2014Q4": {
+        "source": "AVGO2014Q4",
+        "end": "2014-11-02"
+      },
+      "2015Q1": {
+        "source": "AVGO2015Q1",
+        "end": "2015-02-01"
+      },
+      "2015Q2": {
+        "source": "AVGO2015Q2",
+        "end": "2015-05-03"
+      },
+      "2015Q3": {
+        "source": "AVGO2015Q3",
+        "end": "2015-08-02"
+      },
+      "2016Q1": {
+        "source": "AVGO2016Q1",
+        "end": "2016-01-31"
+      },
+      "2016Q2": {
+        "source": "AVGO2016Q2",
+        "end": "2016-05-01"
+      },
+      "2016Q3": {
+        "source": "AVGO2016Q3",
+        "end": "2016-07-31"
+      }
+    },
+    "snowflake": {
+      "2019Q2": {
+        "source": "SNOW19",
+        "end": "2019-04-30"
+      }
+    },
+    "berkshire": {
+      "2004Q2": {
+        "source": "BRK05",
+        "end": "2004-06-30",
+        "revenue": 17996000000,
+        "earnings": 1282000000,
+        "grossProfit": null,
+        "start": "2004-04-01"
+      },
+      "2004Q3": {
+        "source": "BRK05",
+        "end": "2004-09-30",
+        "revenue": 19172000000,
+        "earnings": 1137000000,
+        "grossProfit": null,
+        "start": "2004-07-01"
+      },
+      "2004Q4": {
+        "source": "BRK05",
+        "end": "2004-12-31",
+        "revenue": 20030000000,
+        "earnings": 3339000000,
+        "grossProfit": null,
+        "start": "2004-10-01"
+      },
+      "2005Q1": {
+        "source": "BRK06",
+        "end": "2005-03-31",
+        "revenue": 17634000000,
+        "earnings": 1363000000,
+        "grossProfit": null,
+        "start": "2005-01-01"
+      },
+      "2005Q2": {
+        "source": "BRK06",
+        "end": "2005-06-30",
+        "revenue": 18128000000,
+        "earnings": 1449000000,
+        "grossProfit": null,
+        "start": "2005-04-01"
+      },
+      "2005Q3": {
+        "source": "BRK06",
+        "end": "2005-09-30",
+        "revenue": 20533000000,
+        "earnings": 586000000,
+        "grossProfit": null,
+        "start": "2005-07-01"
+      },
+      "2005Q4": {
+        "source": "BRK06",
+        "end": "2005-12-31",
+        "revenue": 25368000000,
+        "earnings": 5130000000,
+        "grossProfit": null,
+        "start": "2005-10-01"
+      },
+      "2006Q1": {
+        "source": "BRK06",
+        "end": "2006-03-31",
+        "revenue": 22763000000,
+        "earnings": 2313000000,
+        "grossProfit": null,
+        "start": "2006-01-01"
+      },
+      "2006Q2": {
+        "source": "BRK06",
+        "end": "2006-06-30",
+        "revenue": 24185000000,
+        "earnings": 2347000000,
+        "grossProfit": null,
+        "start": "2006-04-01"
+      },
+      "2006Q3": {
+        "source": "BRK06",
+        "end": "2006-09-30",
+        "revenue": 25360000000,
+        "earnings": 2772000000,
+        "grossProfit": null,
+        "start": "2006-07-01"
+      },
+      "2006Q4": {
+        "source": "BRK06",
+        "end": "2006-12-31",
+        "revenue": 26231000000,
+        "earnings": 3583000000,
+        "grossProfit": null,
+        "start": "2006-10-01"
+      },
+      "2007Q1": {
+        "source": "BRK08",
+        "end": "2007-03-31",
+        "revenue": 32918000000,
+        "earnings": 2595000000,
+        "grossProfit": null,
+        "start": "2007-01-01"
+      },
+      "2007Q2": {
+        "source": "BRK08",
+        "end": "2007-06-30",
+        "revenue": 27347000000,
+        "earnings": 3118000000,
+        "grossProfit": null,
+        "start": "2007-04-01"
+      },
+      "2007Q3": {
+        "source": "BRK08",
+        "end": "2007-09-30",
+        "revenue": 29937000000,
+        "earnings": 4553000000,
+        "grossProfit": null,
+        "start": "2007-07-01"
+      },
+      "2007Q4": {
+        "source": "BRK08",
+        "end": "2007-12-31",
+        "revenue": 28043000000,
+        "earnings": 2947000000,
+        "grossProfit": null,
+        "start": "2007-10-01"
+      },
+      "2008Q1": {
+        "source": "BRK08",
+        "end": "2008-03-31",
+        "revenue": 25175000000,
+        "earnings": 940000000,
+        "grossProfit": null,
+        "start": "2008-01-01"
+      },
+      "2008Q2": {
+        "source": "BRK08",
+        "end": "2008-06-30",
+        "revenue": 30093000000,
+        "earnings": 2880000000,
+        "grossProfit": null,
+        "start": "2008-04-01"
+      }
+    },
+    "amd": {
+      "2008Q4": {
+        "source": "AMD09",
+        "end": "2008-12-27",
+        "revenue": 1162000000,
+        "grossProfit": 272000000,
+        "operatingIncome": -1274000000,
+        "earnings": -1430000000,
+        "start": "2008-09-28"
+      },
+      "2009Q4": {
+        "source": "AMD09",
+        "end": "2009-12-26",
+        "revenue": 1646000000,
+        "grossProfit": 735000000,
+        "operatingIncome": 1288000000,
+        "earnings": 1177000000,
+        "start": "2009-09-27"
+      }
+    }
+  }
+}

@@ -1,3 +1,4 @@
+const { COMPANY_SOURCES, PRICE_SOURCES } = require('../company-registry.js');
 const test = require('node:test');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -12,6 +13,7 @@ const {
   shouldResetRangeAfterApplyingCompanies,
   getDisplayPeriodStart,
   findLongestContiguousDataRange,
+  getCompanySumRange,
   extendRangeEndToLatestAvailablePeriod,
   DEFAULT_INITIAL_COMPANIES,
   DEFAULT_INITIAL_VIEW,
@@ -63,7 +65,7 @@ test('keeps the English status summary compact enough for the aligned desktop co
   const script = fs.readFileSync(path.join(__dirname, '..', 'script.js'), 'utf8');
 
   assert.match(script, /priceOverlayEnabled: "Price overlay: \{count\} daily points\."/);
-  assert.match(script, /loaded: "Updated \{stamp\} · \{count\} companies · \{forecastCount\} forecasts\."/);
+  assert.ok(script.includes("Financial snapshot {stamp} · {count} companies."));
   assert.match(script, /loadedWithWarnings: "Updated \{stamp\} · \{loadedCount\}\/\{count\} companies · \{warningCount\} with missing data\."/);
   assert.doesNotMatch(script, /Data updated \{stamp\}\. Loaded \{count\} companies/);
 });
@@ -86,11 +88,8 @@ test('removes the oversized header module and relocates its utility controls', (
 });
 
 test('includes the ten added enterprise software and cloud companies', () => {
-  const script = fs.readFileSync(path.join(__dirname, '..', 'script.js'), 'utf8');
   const fundamentalData = fs.readFileSync(path.join(__dirname, '..', 'data.js'), 'utf8');
   const priceData = fs.readFileSync(path.join(__dirname, '..', 'price-data.js'), 'utf8');
-  const fundamentalRefresh = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'auto-refresh-data.mjs'), 'utf8');
-  const priceRefresh = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'auto-refresh-price-data.mjs'), 'utf8');
   const expectedCompanies = [
     ['ibm', 'IBM'],
     ['sap', 'SAP'],
@@ -105,20 +104,16 @@ test('includes the ten added enterprise software and cloud companies', () => {
   ];
 
   for (const [id, ticker] of expectedCompanies) {
-    assert.match(script, new RegExp(`id: "${id}"[^\\n]+ticker: "${ticker}"`));
-    assert.match(fundamentalRefresh, new RegExp(`id: "${id}"[\\s\\S]{0,300}?ticker: "${ticker}"`));
-    assert.match(priceRefresh, new RegExp(`id: "${id}"[^\\n]+ticker: "${ticker}"`));
+    assert.equal(COMPANY_SOURCES.find(c => c.id === id)?.ticker, ticker);
+    assert.equal(PRICE_SOURCES.find(c => c.id === id)?.ticker, ticker);
     assert.match(fundamentalData, new RegExp(`    "${id}": \\{`));
     assert.match(priceData, new RegExp(`    "${id}": \\{`));
   }
 });
 
 test('includes four neocloud companies in the dashboard and both refresh pipelines', () => {
-  const script = fs.readFileSync(path.join(__dirname, '..', 'script.js'), 'utf8');
   const fundamentalData = fs.readFileSync(path.join(__dirname, '..', 'data.js'), 'utf8');
   const priceData = fs.readFileSync(path.join(__dirname, '..', 'price-data.js'), 'utf8');
-  const fundamentalRefresh = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'auto-refresh-data.mjs'), 'utf8');
-  const priceRefresh = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'auto-refresh-price-data.mjs'), 'utf8');
   const expectedCompanies = [
     ['coreweave', 'CRWV'],
     ['nebius', 'NBIS'],
@@ -127,9 +122,8 @@ test('includes four neocloud companies in the dashboard and both refresh pipelin
   ];
 
   for (const [id, ticker] of expectedCompanies) {
-    assert.match(script, new RegExp(`id: "${id}"[^\\n]+ticker: "${ticker}"`));
-    assert.match(fundamentalRefresh, new RegExp(`id: "${id}"[\\s\\S]{0,300}?ticker: "${ticker}"`));
-    assert.match(priceRefresh, new RegExp(`id: "${id}"[^\\n]+ticker: "${ticker}"`));
+    assert.equal(COMPANY_SOURCES.find(c => c.id === id)?.ticker, ticker);
+    assert.equal(PRICE_SOURCES.find(c => c.id === id)?.ticker, ticker);
     assert.match(fundamentalData, new RegExp(`    "${id}": \\{`));
     assert.match(priceData, new RegExp(`    "${id}": \\{`));
   }
@@ -169,7 +163,8 @@ test('scheduled automation refreshes and publishes both fundamental and price da
   assert.match(workflow, /cron: "25 22 \* \* 1-5"/);
   assert.match(workflow, /node scripts\/auto-refresh-data\.mjs/);
   assert.match(workflow, /node scripts\/auto-refresh-price-data\.mjs/);
-  assert.match(workflow, /git add data\.js price-data\.js/);
+  assert.match(workflow, /uses: \.\/\.github\/workflows\/publish-data\.yml/);
+  assert.match(fs.readFileSync('.github/workflows/publish-data.yml','utf8'), /git add data\.js price-data\.js/);
   assert.match(priceRefresh, /保留已有数据/);
   assert.match(priceRefresh, /failedCompanies/);
   assert.match(priceRefresh, /assessYahooChartFreshness/);
@@ -314,4 +309,11 @@ test('sorts each company group by market cap while keeping unknown values last a
   const caps={small:{value:10},large:{value:100},tie:{value:10}};
   assert.deepEqual(sortCompaniesByMarketCap(companies,caps).map(c=>c.id),['large','small','tie','unknown']);
   assert.deepEqual(companies.map(c=>c.id),['small','unknown','large','tie']);
+});
+
+test("sums cover the first and last shared slots, including gaps between them", () => {
+  assert.deepEqual(getCompanySumRange([true, false, true, false, true, true, false], 1),
+    { hasData: true, start: 2, end: 5 });
+  assert.deepEqual(getCompanySumRange([true, false, false], 1),
+    { hasData: false, start: 1, end: 1 });
 });

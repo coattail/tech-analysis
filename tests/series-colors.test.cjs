@@ -10,7 +10,7 @@ const {
 
 function loadCompanyColors() {
   const script = fs.readFileSync(path.join(__dirname, "../script.js"), "utf8");
-  return [...script.matchAll(/\{ id: "([^"]+)", name: "[^"]+", ticker: "[^"]+", color: "(#[\da-f]{6})"(?:, deepColor: "(#[\da-f]{6})")?/gi)]
+  return [...script.matchAll(/\{ id: "([^"]+)", color: "(#[\da-f]{6})"(?:, deepColor: "(#[\da-f]{6})")?/gi)]
     .map((match) => ({ id: match[1], brandColor: match[3] || match[2] }));
 }
 

@@ -3,6 +3,8 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { COMPANY_OFFICIAL_QUARTERLY_OVERRIDES } from "./auto-refresh-data.mjs";
 import process from "node:process";
+import { reportedQuarter } from "./historical-corrections.mjs";
+import registry from "../company-registry.js";
 
 const DATA_JS_PATH = new URL("../data.js", import.meta.url);
 const PRICE_DATA_JS_PATH = new URL("../price-data.js", import.meta.url);
@@ -17,54 +19,8 @@ const REQUEST_HEADERS = {
   "accept-language": "en-US,en;q=0.9",
 };
 
-const COMPANY_SOURCES = [
-  ["iren", "IREN"],
-  ["nvidia", "NVDA"],
-  ["alphabet", "GOOGL"],
-  ["apple", "AAPL"],
-  ["microsoft", "MSFT"],
-  ["amazon", "AMZN"],
-  ["avgo", "AVGO"],
-  ["meta", "META"],
-  ["tsmc", "TSM"],
-  ["tsla", "TSLA"],
-  ["walmart", "WMT"],
-  ["berkshire", "BRK.B"],
-  ["jpmorgan", "JPM"],
-  ["lilly", "LLY"],
-  ["exxon", "XOM"],
-  ["visa", "V"],
-  ["asml", "ASML"],
-  ["micron", "MU"],
-  ["skhynix", "SKHY"],
-  ["jnj", "JNJ"],
-  ["oracle", "ORCL"],
-  ["amd", "AMD"],
-  ["mastercard", "MA"],
-  ["costco", "COST"],
-  ["netflix", "NFLX"],
-  ["bankofamerica", "BAC"],
-  ["caterpillar", "CAT"],
-  ["chevron", "CVX"],
-  ["palantir", "PLTR"],
-  ["cisco", "CSCO"],
-  ["abbvie", "ABBV"],
-  ["homedepot", "HD"],
-  ["ibm", "IBM"],
-  ["sap", "SAP"],
-  ["crowdstrike", "CRWD"],
-  ["salesforce", "CRM"],
-  ["servicenow", "NOW"],
-  ["datadog", "DDOG"],
-  ["snowflake", "SNOW"],
-  ["cloudflare", "NET"],
-  ["adobe", "ADBE"],
-  ["zoom", "ZM"],
-  ["coreweave", "CRWV"],
-  ["nebius", "NBIS", "2024Q2"],
-  ["chronoscale", "CHRN", "2024Q3"],
-  ["sharonai", "SHAZ"],
-].map(([id, ticker, minPeriod]) => ({ id, ticker, minPeriod }));
+// SpaceX runs on company disclosures and has no Macrotrends baseline.
+const COMPANY_SOURCES = registry.COMPANY_SOURCES.filter(c => c.id !== "spacex");
 
 function parseArgs(argv) {
   const options = { dryRun: false, companyIds: null, importBrowserCache: false };
@@ -368,13 +324,17 @@ async function run() {
   const sourceCache = options.importBrowserCache
     ? await importBrowserSourceCache()
     : await loadSourceCache();
+  const previous = await readFile(AUDIT_PATH, "utf8").then(JSON.parse).catch(error => {
+    if (error.code === "ENOENT") return {};
+    throw error;
+  });
   const audit = {
-    generatedAt: new Date().toISOString(),
+    generatedAt: previous.generatedAt,
     source: "Macrotrends quarterly Operating Income and quarterly TTM Operating Income",
     methodology:
       "Direct quarterly USD values are used when available. Earlier quarters are reconstructed from Q[t-4] = Q[t] - (TTM[t] - TTM[t-1]). TTM values are published in USD billions and rounded to two decimals. Existing SEC, supplemental, or curated quarterly values are retained when the historical snapshot does not yet include the newest reported quarter.",
     earliestRequiredPeriod: EARLIEST_PERIOD,
-    companies: {},
+    companies: options.companyIds ? structuredClone(previous.companies ?? {}) : {},
   };
 
   let changedPoints = 0;
@@ -409,21 +369,36 @@ async function run() {
     const preservedPeriods = [];
     const officialQuarterlySources = {};
     requiredPeriods.forEach((period) => {
-      const official = COMPANY_OFFICIAL_QUARTERLY_OVERRIDES[company.id]?.[period];
+      const correction = reportedQuarter(company.id, period);
+      const official = Number.isFinite(correction?.operatingIncome)
+        ? correction : COMPANY_OFFICIAL_QUARTERLY_OVERRIDES[company.id]?.[period];
       if (Number.isFinite(official?.operatingIncome)) {
         if (companyData.operatingIncome[period] !== official.operatingIncome) changedPoints += 1;
         companyData.operatingIncome[period] = official.operatingIncome;
         directPeriods.push(period);
-        officialQuarterlySources[period] = { operatingIncome: official.operatingIncome };
+        officialQuarterlySources[period] = { operatingIncome: official.operatingIncome,
+          ...(official === correction ? { source: "data/historical-corrections.json" } : {}) };
         return;
       }
       const value = history.quarterly.get(period);
-      if (!Number.isFinite(value)) {
-        if (Number.isFinite(companyData.operatingIncome[period])) {
-          preservedPeriods.push(period);
-        }
+      // An archived provider series is a gap filler. It cannot supersede a
+      // newer issuer filing or higher precision figure already in the data.
+      const current = companyData.operatingIncome[period];
+      if (Number.isFinite(current) && current !== value) {
+        if (companyData.operatingIncomeReconstructed?.includes(period)) reconstructedPeriods.push(period);
+        else preservedPeriods.push(period);
         return;
       }
+      const revenue = companyData.revenue?.[period];
+      if (history.derivedPeriods.has(period) && Number.isFinite(value) && revenue > 0 && value > revenue) {
+        throw Error(company.id + " " + period + " reconstructed operating income exceeds revenue");
+      }
+      const grossMargin = companyData.grossMargin?.[period];
+      if (history.derivedPeriods.has(period) && revenue > 0 && Number.isFinite(grossMargin)
+          && value > revenue * grossMargin / 100) {
+        console.warn(company.id + " " + period + " reconstructed operating income exceeds gross profit; review one-time items");
+      }
+      if (!Number.isFinite(value)) return;
       if (companyData.operatingIncome[period] !== value) changedPoints += 1;
       companyData.operatingIncome[period] = value;
       if (history.directQuarterly.has(period)) {
@@ -440,6 +415,7 @@ async function run() {
     );
     companyData.forecastFlags ||= {};
     companyData.forecastFlags.operatingIncome = [];
+    companyData.operatingIncomeReconstructed = reconstructedPeriods;
 
     const missingPeriods = requiredPeriods.filter(
       (period) => !Number.isFinite(companyData.operatingIncome[period]),
@@ -467,9 +443,7 @@ async function run() {
   }
 
   data.meta ||= {};
-  data.meta.generatedAt = audit.generatedAt;
-  data.meta.source =
-    "SEC Company Facts + StockAnalysis + Macrotrends historical Operating Income/TTM reconstruction";
+  data.meta.source ??= "SEC Company Facts + StockAnalysis + Macrotrends historical Operating Income/TTM reconstruction";
   data.meta.operatingIncomeHistory = {
     earliestRequiredPeriod: EARLIEST_PERIOD,
     methodology: audit.methodology,
@@ -481,6 +455,12 @@ async function run() {
     return;
   }
 
+  if (JSON.stringify(audit) === JSON.stringify(previous) && dataRaw === formatDataJs(data)) {
+    console.log("历史与审计记录均无变更");
+    return;
+  }
+  audit.generatedAt = new Date().toISOString();
+  data.meta.generatedAt = audit.generatedAt;
   await Promise.all([
     writeFile(DATA_JS_PATH, formatDataJs(data), "utf8"),
     writeFile(AUDIT_PATH, `${JSON.stringify(audit, null, 2)}\n`, "utf8"),

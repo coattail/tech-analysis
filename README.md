@@ -38,7 +38,7 @@
 
 ## 覆盖公司
 
-截至 2026-11-06，样本覆盖 47 家美股头部市值、企业软件与云计算公司（新增 CoreWeave、Nebius、ChronoScale、SharonAI、IREN 等 Neocloud 公司）：
+[公司主表](company-registry.js)覆盖 47 家美股头部市值、企业软件与云计算公司（新增 CoreWeave、Nebius、ChronoScale、SharonAI、IREN 等 Neocloud 公司）：
 
 - NVIDIA、Alphabet、Apple、Microsoft、Amazon、Broadcom、Meta、TSMC、Tesla、Walmart
 - Berkshire Hathaway、JPMorgan Chase、Eli Lilly、Exxon Mobil、Visa、ASML、Micron、Johnson & Johnson、Oracle、AMD
@@ -50,9 +50,15 @@ IREN 归入云服务，财务指标采用公司合并口径（包含 AI Cloud �
 
 Nebius 为避免混入分拆前母公司口径，基本面仅展示 2024Q2 及之后数据，股价仅保留 2024-04-01 及之后数据。
 
-SK 海力士归入半导体，财务历史覆盖 2018Q1–2026Q3；韩元流量按 FRED DEXKOUS 季度平均汇率换算为美元，原始金额、汇率与来源保存在 `data/sk-hynix-history.json`。美股 ADR 股价从 2026-07-13 上市开始（1 ADR 对应 0.1 股韩股普通股），不拼接韩股价格；Yahoo 暂不可用时使用 StockAnalysis 复权价格。2026Q3 官方初步公告未披露的毛利率、净资产与 ROE 保持为空。
+SK 海力士归入半导体，财务历史覆盖 2018Q1–2026Q3；韩元流量按 FRED DEXKOUS 季度平均汇率换算为美元，原始金额、汇率与来源保存在 `data/sk-hynix-history.json`。美股 ADR 股价从 2026-07-13 上市开始（1 ADR 对应 0.1 股韩股普通股），不拼接韩股价格；Yahoo 暂不可用时使用 StockAnalysis 复权价格。2026Q3 的毛利率、净资产与 ROE 已补入，当前快照分别约为 85.70%、2,279.56 亿美元与 12.31%。
 
 ## 指标说明
+
+年度使用自然季度标签。跨年财报按实际期末归类，落在 1、4、7、10 月前七天的周末结账期归入前一季。年度合计可能与公司公布的财年存在差异。估值观测日、披露日和期末日各自独立，缺乏证据时留空。
+
+ROE 使用单季净利润除以期末净资产。净资产为负或小于净利润绝对值的 10% 时，逐期数据会标注风险。同比使用本期与上年同期之差除以上年同期绝对值。基数为零、盈亏跨零或绝对增幅超过 1,000% 时不连线，表格列出原因与原值。聚焦画布后用左右键切换点位，上下键切换序列，Esc 退出。
+
+[历史修正表](data/historical-corrections.json) 保存原始金额、币种、来源和说明。每家公司 `operatingIncomeReconstructed` 列出由 TTM 反推的季度。分年度和滚动查看时也会提示包含反推值的窗口。
 
 | 指标 | 数据键 | 季度口径 | 年度口径 | 滚动年度（TTM）口径 |
 | --- | --- | --- | --- | --- |
@@ -65,11 +71,11 @@ SK 海力士归入半导体，财务历史覆盖 2018Q1–2026Q3；韩元流量�
 | 毛利率 | `grossMargin` | 原始季度值 | 以营收加权重算 | 完整近四季度营收加权重算，不足四季度则为空 |
 | 市盈率 | `pe` | 原始季度值 | 取 Q4 | 完整近四季度均值，不足四季度则为空 |
 | ROE | `roe` | 原始季度值 | 取 Q4 | 完整近四季度均值，不足四季度则为空 |
-| 营收同比增速 | `revenueGrowth` | 原始季度值 | 基于年度营收同比计算 | 基于完整 TTM 营收同比计算，不足四季度则为空 |
+| 营收同比增速 | `revenueGrowth` | 前端用当季与上年同期营收重算 | 基于年度营收同比计算 | 基于完整 TTM 营收同比计算，不足四季度则为空 |
 | 利润同比增速 | 前端基于 `earnings` 派生 | 与上年同季度净利润比较 | 基于年度净利润同比计算 | 基于完整 TTM 净利润同比计算，不足四季度则为空 |
 
 营业利润自公司上市季度开始连续覆盖，最早追溯至 2005Q1。2012 年前后缺少直接单季值的区间，使用相邻 TTM 营业利润与已知单季值按
-`Q[t-4] = Q[t] - (TTM[t] - TTM[t-1])` 反推；由于历史 TTM 来源以十亿美元、两位小数发布，早期反推值精确到百万美元。银行采用数据源统一展示的营业利润口径，以保证 JPMorgan Chase 与 Bank of America 也能连续比较。
+`Q[t-4] = Q[t] - (TTM[t] - TTM[t-1])` 反推；由于历史 TTM 来源以十亿美元、两位小数发布，反推值受源数据舍入影响。银行采用数据源统一展示的营业利润口径，以保证 JPMorgan Chase 与 Bank of America 也能连续比较。
 
 现金流历史优先采用 SEC CompanyFacts 与公司财报，年内累计值按同一财年相邻累计期差分为单季，StockAnalysis 季度表与经重叠季度校验的 WallStreetNumbers 历史表补充缺口。主要来源的非美元金额按季度平均汇率换算；补充历史保留数据商的美元换算与公布精度。CapEx 包含现金购建固定资产及单独披露的资本化软件、无形资产支出，不包含企业收购和非现金融资租赁；来源分类仍可能存在差异。
 
@@ -83,7 +89,12 @@ SpaceX 使用合并口径，包含 Space、Connectivity 和 AI/SI 业务，官�
 
 - `index.html`：页面结构
 - `style.css`：布局、配色与视觉样式
-- `script.js`：数据聚合、交互逻辑、图表渲染
+- `script.js` 负责交互与图表渲染
+- `dashboard-state.js` 汇总季度、自然年度和滚动数据，并维护视图状态
+- `dashboard-readings.js` 生成统计口径、异常提示和逐期数据表
+- `company-registry.js` 统一维护公司、行情代码别名与季度映射
+- `scripts/official-statements.mjs` 保存已知财报数值，欧元与美元分开管理
+- `price-integrity.js` 核对浏览器按需加载的行情
 - `financial-metrics.js`：同比增速等可复用财务指标计算
 - `data.js`：浏览器直接加载的数据源
 - `price-data.js` 保存完整复权股价历史。单家公司数据请求失败时，浏览器会加载这个文件
@@ -163,7 +174,7 @@ window.FINANCIAL_SOURCE_DATA = {
 # 正式更新 data.js
 node scripts/auto-refresh-data.mjs
 
-# 更新所有公司的现金流（自动工作流也会执行）
+# 更新披露窗口内公司的现金流
 node scripts/auto-refresh-cash-flow.mjs
 node scripts/auto-refresh-cash-flow.mjs --dry-run --company spcx
 
@@ -211,18 +222,25 @@ node scripts/auto-refresh-price-data.mjs
 node scripts/version-pages-data.mjs .
 ```
 
-脚本会从 Yahoo Finance chart 端点拉取每日复权收盘价并写入 `price-data.js`，供单公司营收/营业利润/净利润/经营现金流/自由现金流柱状图的“股价对比”功能使用。刷新时会以行情响应中的最近常规交易时段为基准检查末日期，并自动重试；任一公司仍滞后时默认拒绝写入，避免自动任务把“请求成功但少一个交易日”的数据静默发布。仅在人工确认需要部分刷新时可使用 `--allow-partial`。
+行情先从 Yahoo Finance 或 StockAnalysis 获取，再核对 Nasdaq 收盘、交易日期、历史完整性与相邻复权比例。手动执行默认严格拒绝部分失败。定时流程使用 `--allow-partial --defer-pending-close`，待核验的公司沿用原值。仍在收盘发布窗口内的延迟会等下一次补查，其他失败会告警。
 
 ## 自动化与部署
 
-### 自动刷新数据
+### 更新日程与范围
 
-仓库内置工作流：`.github/workflows/data-auto-refresh.yml`
+以下时间均为 UTC。计划时刻可能因 GitHub 排队而延后。
 
-- 支持手动触发
-- 支持定时更新；每日任务安排在美股收盘后的次日早晨（10:15 UTC），为复权日线生成预留足够时间
-- 股价数据提交前校验每家公司的最新交易日，过期或部分失败会使任务明确失败而不是提交陈旧数据
-- 当 `data.js` 或 `price-data.js` 发生变化时自动提交到 `main`
+| 触发 | 范围 |
+| --- | --- |
+| 周一至周五 22:25 | 更新股价 |
+| 周二至周六 01:15 | 仅重试未核验的收盘 |
+| 每日 10:15 | 财报窗口内的财务与现金流、全量市值、披露覆盖检查与股价 |
+| 每小时第 4 分钟 | 比对已发布财报快照，巡检近期公告 |
+| 每小时第 19、49 分钟及相关流程结束后 | 按最近成功完成时间检查巡检是否延迟 |
+
+不带公司参数的财务与现金流脚本按 [披露窗口](scripts/earnings-windows.mjs) 选择公司。已知或预计披露日期前 14 天至后 35 天、最近 21 天有披露的公司以及缺少可用历史日期的公司都可能入选。可用 `--company` 指定公司。文件生成时间、各公司最新已披露季度和行情核验日分别显示。
+
+[发布门禁](.github/workflows/publish-data.yml) 用独立工作区读取候选文件，复核后按公司合并，保留失败公司的原数据与来源。仅同一检查阶段复核成功后清除对应标记。写入任务只接收已通过回归测试的文件。解析器版本、Python 依赖、SEC 联系方式、故障恢复与本地复测见[财报自动更新](docs/earnings-automation.md)。
 
 ### GitHub Pages 发布
 
@@ -230,7 +248,7 @@ node scripts/version-pages-data.mjs .
 
 - `main` 分支有新提交时自动触发
 - 将静态文件发布到 GitHub Pages
-- 默认发布文件：`index.html`、`style.css`、`script.js`、`data.js`
+- 发布 HTML、样式、前端模块、本地资源、完整数据文件与行情分片。发布后逐文件比对三份数据脚本和全部非默认公司的行情分片
 - Pages 运行 `node scripts/version-pages-data.mjs _site --split-prices`，在发布目录生成 `prices/<公司 ID>.json`。切换公司并启用股价对比时按需读取，当前页面内复用。直接从源代码目录启动时，首次对比其他公司会加载完整股价文件
 - 英文和数字字体随站点发布，中文使用系统字体。字体许可证位于 `assets/vendor/` 的对应目录
 
@@ -273,10 +291,9 @@ node scripts/version-pages-data.mjs .
 - 当前版本会自动裁掉尾部全空标签
 - 如仍出现异常，请检查对应公司的末尾数据是否为 `null` 或被误写入
 
-### 导出 PNG 不够清晰
+### 导出 PNG
 
-- 当前导出为高分辨率重绘
-- 若仍不满足需求，可继续上调导出倍率
+图表下方提供常规和高清两档。紧凑视图限制为 400 万像素、单边 3,072 像素，桌面为 1,200 万像素、单边 5,120 像素。异步编码失败会减半倍率再试一次。
 
 ## 免责声明
 

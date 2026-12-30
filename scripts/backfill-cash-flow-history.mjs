@@ -3,6 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { COMPANY_SOURCES, parseDataJs, formatDataJs, convertSecHistoryRowsToUsd } from './auto-refresh-data.mjs';
+import { usdRows } from './refresh-validation.mjs';
 import { applyCashFlowRows } from './auto-refresh-cash-flow.mjs';
 import { buildCashFlowFacts, parseQuarterlyHistory, buildCoverage } from './cash-flow-history.mjs';
 const DATA = new URL('../data.js', import.meta.url);
@@ -29,9 +30,10 @@ export function validateSupplement(rows, metric, company, { tolerance = 0.035, p
 async function run() {
   const args = process.argv.slice(2), index = args.indexOf('--source-dir');
   const sourceDir = index >= 0 ? path.resolve(args[index + 1]) : null;
-  const data = parseDataJs(await readFile(DATA, 'utf8'));
+  const raw = await readFile(DATA, 'utf8');
+  const data = parseDataJs(raw);
   const baselineIndex = args.indexOf("--baseline");
-  const before = baselineIndex >= 0 ? parseDataJs(await readFile(args[baselineIndex + 1], "utf8")) : structuredClone(data);
+  const before = baselineIndex >= 0 ? parseDataJs(await readFile(args[baselineIndex + 1], "utf8")) : null;
   const history = await readJson(HISTORY);
   const snapshot = JSON.parse(await optional(SNAPSHOT) ?? '{"companies":{}}');
   const periods = new Set(data.periods);
@@ -50,7 +52,7 @@ async function run() {
         const url = `https://data.sec.gov/api/xbrl/companyfacts/CIK${String(facts.cik).padStart(10, '0')}.json`;
         for (const metric of ['operatingCashFlow', 'capex']) {
           let rows = [...series[metric]].map(([period, fact]) => ({ period, dateKey: fact.endDate, [metric]: fact.value, cashFlowDetails: { [metric]: fact } }));
-          if (rows.length && currency !== 'USD') rows = (await convertSecHistoryRowsToUsd(rows, currency))?.rows ?? [];
+          if (rows.length && currency !== 'USD') rows = await usdRows(rows, currency, convertSecHistoryRowsToUsd);
           applyCashFlowRows(c, rows, { source: url, minPeriod: source.minPeriod, periods, provenance: record.points });
         }
       }
@@ -98,13 +100,15 @@ async function run() {
   history.definition.capex = 'Cash property/equipment spending plus separately disclosed capitalized software/intangibles; positive spending; excludes acquisitions and noncash leases; provider classifications may differ';
   history.definition.fxMethod = 'Primary non-USD facts use quarterly average FX; published historical supplements retain source USD conversion';
   history.definition.supplemental = 'Historical supplemental quarters retain published precision, with SEC facts preferred and no annual-average interpolation.';
-  data.meta.generatedAt = new Date().toISOString();
   data.meta.cashFlow = { ...data.meta.cashFlow,
     historyAudit: 'data/cash-flow-coverage.json',
     capexScope: 'Cash property/equipment spending plus separately disclosed capitalized software/intangibles; excludes acquisitions and noncash leases',
     supplementalPrecision: 'Historical published-quarter supplements retain source display precision and source USD conversion; primary non-USD facts use quarterly average FX',
   };
-  await writeFile(DATA, formatDataJs(data));
+  if (raw !== formatDataJs(data)) {
+    data.meta.generatedAt = new Date().toISOString();
+    await writeFile(DATA, formatDataJs(data));
+  }
   await writeFile(HISTORY, JSON.stringify(history, null, 2) + '\n');
   await writeFile(SNAPSHOT, JSON.stringify(snapshot, null, 2) + '\n');
   await writeFile(COVERAGE, JSON.stringify(coverage, null, 2) + '\n');

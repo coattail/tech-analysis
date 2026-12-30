@@ -24,6 +24,27 @@ async function verifyAsset(base, html, file, expected, fetcher) {
 async function verifyPublicAssets(base, assets, fetcher) {
   const html = await (await fetchPublic(new URL(`?verify=${Date.now()}`, base), fetcher)).text();
   await Promise.all(Object.entries(assets).map(([file, expected]) => verifyAsset(base, html, file, expected, fetcher)));
+  return html;
+}
+
+export async function verifyPriceShards(base, html, prices, startup, fetcher = fetch) {
+  if (!/<script[^>]+data-src="price-data\.js[^"]+"[^>]* data-split\b/.test(html)) throw Error("Public split prices disabled");
+  const decode = file => JSON.parse(file.toString().replace(/^window\.STOCK_PRICE_SOURCE_DATA\s*=\s*/, "").replace(/;\s*$/, ""));
+  const { companies } = decode(prices);
+  const initial = decode(startup);
+  const version = createHash("sha256").update(prices).digest("hex").slice(0, 16);
+  const queue = Object.keys(companies).filter(id => !initial.companies[id]);
+  const total = queue.length;
+  async function worker() {
+    while (queue.length) {
+      const id = queue.shift();
+      const url = new URL(`prices/${id}.json?v=${version}`, base);
+      const response = await fetchPublic(url, fetcher);
+      if (await response.text() !== JSON.stringify(companies[id])) throw Error("Invalid public shard " + id);
+    }
+  }
+  await Promise.all(Array.from({length: 5}, worker));
+  return total;
 }
 
 export function verifyPublicPriceAsset(base, expected, fetcher = fetch) {
@@ -39,8 +60,9 @@ async function main(url) {
   const [earnings, prices, startup] = await Promise.all([readFile("data.js"), readFile("price-data.js"), readFile("price-start.js")]);
   for (let attempt = 1; attempt <= 6; attempt++) {
     try {
-      await verifyPublicAssets(base, { "data.js": earnings, "price-data.js": prices, "price-start.js": startup }, fetch);
-      console.log("Verified public page references and contents for all data assets");
+      const html = await verifyPublicAssets(base, { "data.js": earnings, "price-data.js": prices, "price-start.js": startup }, fetch);
+      const count = await verifyPriceShards(base, html, prices, startup);
+      console.log("Verified all public data assets and " + count + " price shards");
       return;
     } catch (error) {
       if (attempt === 6) throw error;

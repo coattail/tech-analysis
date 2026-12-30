@@ -8,6 +8,7 @@ import { promisify } from "node:util";
 const require = createRequire(import.meta.url);
 const execFileAsync = promisify(execFile);
 const {
+  assertPriceHistory, PriceHistoryError,
   assessYahooChartFreshness,
   getLatestCompletedMarketDate,
   getLatestPriceDate,
@@ -29,57 +30,7 @@ const START_DATE_UNIX = Math.floor(Date.UTC(2005, 0, 1) / 1000);
 const FETCH_ATTEMPTS = 3;
 const RETRY_DELAYS_MS = [2_000, 5_000];
 
-const COMPANY_SOURCES = [
-  { id: "iren", ticker: "IREN", minDate: "2021-11-17" },
-  { id: "spacex", ticker: "SPCX" },
-  { id: "nvidia", ticker: "NVDA" },
-  { id: "alphabet", ticker: "GOOGL" },
-  { id: "apple", ticker: "AAPL" },
-  { id: "microsoft", ticker: "MSFT" },
-  { id: "amazon", ticker: "AMZN" },
-  { id: "avgo", ticker: "AVGO" },
-  { id: "meta", ticker: "META" },
-  { id: "tsmc", ticker: "TSM" },
-  { id: "tsla", ticker: "TSLA" },
-  { id: "walmart", ticker: "WMT" },
-  { id: "berkshire", ticker: "BRK-B", nasdaqTicker: "BRK.B" },
-  { id: "jpmorgan", ticker: "JPM" },
-  { id: "lilly", ticker: "LLY" },
-  { id: "exxon", ticker: "XOM" },
-  { id: "visa", ticker: "V" },
-  { id: "asml", ticker: "ASML" },
-  { id: "skhynix", ticker: "SKHY", minDate: "2026-07-13" },
-  { id: "micron", ticker: "MU" },
-  { id: "jnj", ticker: "JNJ" },
-  { id: "oracle", ticker: "ORCL" },
-  { id: "amd", ticker: "AMD" },
-  { id: "mastercard", ticker: "MA" },
-  { id: "costco", ticker: "COST" },
-  { id: "netflix", ticker: "NFLX" },
-  { id: "bankofamerica", ticker: "BAC" },
-  { id: "caterpillar", ticker: "CAT" },
-  { id: "chevron", ticker: "CVX" },
-  { id: "palantir", ticker: "PLTR" },
-  { id: "cisco", ticker: "CSCO" },
-  { id: "abbvie", ticker: "ABBV" },
-  { id: "homedepot", ticker: "HD" },
-  { id: "ibm", ticker: "IBM" },
-  { id: "sap", ticker: "SAP" },
-  { id: "crowdstrike", ticker: "CRWD" },
-  { id: "salesforce", ticker: "CRM" },
-  { id: "servicenow", ticker: "NOW" },
-  { id: "datadog", ticker: "DDOG" },
-  { id: "snowflake", ticker: "SNOW" },
-  { id: "cloudflare", ticker: "NET" },
-  { id: "adobe", ticker: "ADBE" },
-  { id: "zoom", ticker: "ZM" },
-  { id: "coreweave", ticker: "CRWV" },
-  { id: "nebius", ticker: "NBIS", minDate: "2024-04-01" },
-  { id: "chronoscale", ticker: "CHRN" },
-  // SEC FY2025 Form 10-K, Item 5: Nasdaq trading began on February 18, 2026.
-  // The dashboard price series starts with that listing.
-  { id: "sharonai", ticker: "SHAZ", minDate: "2026-02-18" },
-];
+const { PRICE_SOURCES: COMPANY_SOURCES } = require("../company-registry.js");
 
 function parsePriceDataJs(raw) {
   const json = raw
@@ -151,6 +102,11 @@ async function fetchNasdaqClose(company, expectedDate) {
 
 async function fetchDailyAdjustedSeries(company, expectedDate, officialClose, previousDaily) {
   let lastError;
+  const verifySeries = raw => {
+    const daily = pruneDailyPrices(raw, company.minDate ?? "2005-01-01");
+    assertPriceHistory(daily, previousDaily, expectedDate, company.minDate);
+    return verifyLatestClose(daily, expectedDate, officialClose);
+  };
 
   for (let attempt = 1; attempt <= FETCH_ATTEMPTS; attempt += 1) {
     try {
@@ -179,7 +135,11 @@ async function fetchDailyAdjustedSeries(company, expectedDate, officialClose, pr
       }
 
       const payload = await response.json();
-      const daily = keepCompletedPrices(normalizeYahooChartPayload(payload), expectedDate);
+      const meta = payload?.chart?.result?.[0]?.meta;
+      if ((meta?.symbol && meta.symbol !== company.ticker) || (meta?.currency && meta.currency !== "USD")) {
+        throw new PriceHistoryError("Unexpected instrument or currency");
+      }
+      const daily = keepCompletedPrices(normalizeYahooChartPayload(payload, { strict: true }), expectedDate);
       if (Object.keys(daily).length === 0) {
         const providerMessage = payload?.chart?.error?.description || "响应缺少日线数据";
         throw new Error(`Yahoo Finance 响应异常（${company.ticker}）：${providerMessage}`);
@@ -192,10 +152,10 @@ async function fetchDailyAdjustedSeries(company, expectedDate, officialClose, pr
         );
       }
 
-      return { daily: verifyLatestClose(daily, expectedDate, officialClose), source: "Yahoo Finance chart API" };
+      return { daily: verifySeries(daily), source: "Yahoo Finance chart API" };
     } catch (error) {
       lastError = error;
-      if (attempt >= FETCH_ATTEMPTS) break;
+      if (error instanceof PriceHistoryError || attempt >= FETCH_ATTEMPTS) break;
       const retryDelay = RETRY_DELAYS_MS[attempt - 1] || RETRY_DELAYS_MS.at(-1);
       console.warn(`${error.message}；${retryDelay / 1000} 秒后重试（${attempt}/${FETCH_ATTEMPTS}）`);
       await sleep(retryDelay);
@@ -211,13 +171,10 @@ async function fetchDailyAdjustedSeries(company, expectedDate, officialClose, pr
     const fallback = hasHistoryPage
       ? keepCompletedPrices(parseStockAnalysisPrices(stdout), expectedDate)
       : parseStockAnalysisAdjustedChart(JSON.parse(stdout), expectedDate, company.id === "iren" ? company.minDate : undefined);
-    const daily = pruneDailyPrices(fallback, company.minDate ?? "2005-01-01");
-    if (Object.keys(pruneDailyPrices(previousDaily, company.minDate) || {}).some(date => !Object.hasOwn(daily, date))) {
-      throw new Error("StockAnalysis 复权日线缺少已发布的历史交易日");
-    }
-    return { daily: verifyLatestClose(daily, expectedDate, officialClose), source };
+    return { daily: verifySeries(fallback), source };
   } catch (error) {
-    throw new Error(`${lastError.message}；备用日线：${error.message}`);
+    const Failure = lastError instanceof PriceHistoryError || error instanceof PriceHistoryError ? PriceHistoryError : Error;
+    throw new Failure(`${lastError.message}；备用日线：${error.message}`);
   }
 }
 
@@ -226,6 +183,7 @@ async function main() {
   const companies = { ...(existing.companies || {}) };
   const updatedCompanies = [];
   const failedCompanies = [];
+  const issues = [];
   const awaitingClose = [];
   const argv = process.argv.slice(2);
   const selectedCompanies = getSelectedCompanies(argv);
@@ -256,11 +214,12 @@ async function main() {
       updatedCompanies.push(company.id);
       console.log(`已刷新 ${company.ticker}，Nasdaq 收盘价 ${official.close}`);
     } catch (error) {
-      if (verifiedCurrent) {
+      if (verifiedCurrent && !(error instanceof PriceHistoryError)) {
         console.warn(`${company.ticker} 保留已核验的 ${expectedDate} 收盘价：${error.message}`);
         continue;
       }
       failedCompanies.push(company.id);
+      issues.push({ companyId: company.id, message: error.message });
       if (priorSession && error instanceof NasdaqClosePending
           && previous?.verifiedCloseDate === priorSession && lastPublishedDate === priorSession) {
         awaitingClose.push(company.id);
@@ -270,12 +229,11 @@ async function main() {
     await sleep(250);
   }
 
-  COMPANY_SOURCES.forEach((company) => {
-    if (!company.minDate || !companies[company.id]) return;
-    companies[company.id].daily = pruneDailyPrices(companies[company.id].daily, company.minDate);
-  });
-
   const deferred = failedCompanies.length > 0 && failedCompanies.length === awaitingClose.length;
+  if (process.env.REFRESH_REPORT_DIR) {
+    const { writeRefreshReport } = await import("./refresh-validation.mjs");
+    await writeRefreshReport("prices", issues, { expectedDate, updatedCompanies, deferred, checkedCompanies: selectedCompanies.map(c => c.id) });
+  }
   if (process.env.GITHUB_OUTPUT) {
     await writeFile(process.env.GITHUB_OUTPUT, `pending=${failedCompanies.join(", ")}\ndeferred=${deferred}\n`, { flag: "a" });
   }

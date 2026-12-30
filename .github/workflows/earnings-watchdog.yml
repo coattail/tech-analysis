@@ -1,7 +1,7 @@
 name: Earnings Scheduler Watchdog
 on:
   schedule:
-    - cron: "19 * * * *"
+    - cron: "19,49 * * * *"
   workflow_dispatch:
   workflow_run:
     workflows: [Watch All Company Earnings, Auto Refresh Financial Data, Deploy GitHub Pages]
@@ -19,8 +19,10 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
-      - name: Recover a missed earnings poll
+        with:
+          persist-credentials: false
+      - name: Check last successful earnings poll and recover missed schedules
         env:
           GH_TOKEN: ${{ github.token }}
           TARGET_WORKFLOW: earnings-watch.yml
-        run: python scripts/check_earnings_scheduler.py
+        run: python3 scripts/check_earnings_scheduler.py --recover

@@ -22,7 +22,7 @@ function loadFinancialSourceData() {
   return context.window.FINANCIAL_SOURCE_DATA;
 }
 
-test("ServiceNow Q3 2026 uses reported GAAP results and reconciles to nine-month totals", () => {
+test("ServiceNow Q3 2026 uses reported GAAP results and reconciles to nine-month totals", async () => {
   const company = loadFinancialSourceData().companies.servicenow;
   const period = "2026Q3";
   assert.equal(company.revenue[period], 4_106_000_000);
@@ -40,10 +40,8 @@ test("ServiceNow Q3 2026 uses reported GAAP results and reconciles to nine-month
   for (const flags of Object.values(company.forecastFlags)) assert.ok(!flags.includes(period));
 
   // The daily refresher must retain the same official observation.
-  const updater = fs.readFileSync(path.join(__dirname, "..", "scripts/auto-refresh-data.mjs"), "utf8");
-  const start = updater.indexOf("  servicenow: {", updater.indexOf("const COMPANY_OFFICIAL_QUARTERLY_OVERRIDES"));
-  const end = updater.indexOf("  salesforce: {", start);
-  const official = vm.runInNewContext("({" + updater.slice(start, end) + "})").servicenow[period];
+  const { COMPANY_OFFICIAL_QUARTERLY_OVERRIDES: overrides } = await import("../scripts/official-statements.mjs");
+  const official = overrides.servicenow[period];
   for (const metric of ["revenue", "earnings", "operatingIncome", "netAssets", "grossMargin"]) {
     assert.equal(company[metric][period], official[metric], metric);
   }
@@ -109,7 +107,7 @@ test("leaves profit growth empty when the comparison value is missing or zero", 
   assert.equal(growth.get("2026"), null);
 });
 
-test("uses reported Google quarters instead of annual totals divided by four", () => {
+test("uses reported Google quarters instead of annual totals divided by four", async () => {
   const sourceData = loadFinancialSourceData();
   const alphabet = sourceData.companies.alphabet;
   const labels = sourceData.periods.filter((period) => period >= "2005Q1" && period <= "2007Q4");
@@ -127,19 +125,19 @@ test("uses reported Google quarters instead of annual totals divided by four", (
   assert.ok(Math.abs(alphabet.revenueGrowth["2006Q4"] - growth.get("2006Q4")) < 1e-9);
   assert.ok(new Set(labels.slice(4).map((period) => growth.get(period)?.toFixed(2))).size > 4);
 
-  const updater = fs.readFileSync(path.join(__dirname, "..", "scripts", "auto-refresh-data.mjs"), "utf8");
-  const dashboard = fs.readFileSync(path.join(__dirname, "..", "script.js"), "utf8");
-  assert.match(updater, /alphabet:\s*\{[\s\S]*"2005Q1": \{ revenue: 1_256_516_000/);
+  const { COMPANY_OFFICIAL_QUARTERLY_OVERRIDES: overrides } = await import("../scripts/official-statements.mjs");
+  const dashboard = fs.readFileSync(path.join(__dirname, "..", "dashboard-state.js"), "utf8");
+  assert.equal(overrides.alphabet["2005Q1"].revenue, 1_256_516_000);
   assert.match(dashboard, /const quarterGrowth = computeQuarterlyGrowth\(quarterRevenue\)/);
 });
 
-test("includes Alphabet, Tesla, Visa, and ServiceNow Q2 2026 official results", () => {
+test("includes Alphabet, Tesla, Visa, and ServiceNow Q2 2026 official results", async () => {
   const sourceData = loadFinancialSourceData();
   const alphabet = sourceData.companies.alphabet;
   const tesla = sourceData.companies.tsla;
   const visa = sourceData.companies.visa;
   const servicenow = sourceData.companies.servicenow;
-  const updater = fs.readFileSync(path.join(__dirname, "..", "scripts", "auto-refresh-data.mjs"), "utf8");
+  const { COMPANY_OFFICIAL_QUARTERLY_OVERRIDES: overrides } = await import("../scripts/official-statements.mjs");
 
   assert.equal(alphabet.revenue["2026Q2"], 119_796_000_000);
   assert.equal(alphabet.earnings["2026Q2"], 112_193_000_000);
@@ -169,13 +167,13 @@ test("includes Alphabet, Tesla, Visa, and ServiceNow Q2 2026 official results", 
   assert.equal(servicenow.reportDates["2026Q2"], "2026-07-22");
   assert.ok(Math.abs(servicenow.grossMargin["2026Q2"] - (2_818 / 3_987) * 100) < 1e-12);
 
-  assert.match(updater, /alphabet:\s*\{[\s\S]*"2026Q2": \{[\s\S]*revenue: 119_796_000_000/);
-  assert.match(updater, /tsla:\s*\{[\s\S]*"2026Q2": \{[\s\S]*revenue: 28_236_000_000/);
-  assert.match(updater, /visa:\s*\{[\s\S]*"2026Q2": \{[\s\S]*revenue: 11_633_000_000/);
-  assert.match(updater, /servicenow:\s*\{[\s\S]*"2026Q2": \{[\s\S]*revenue: 3_987_000_000/);
+  assert.equal(overrides.alphabet["2026Q2"].revenue, 119_796_000_000);
+  assert.equal(overrides.tsla["2026Q2"].revenue, 28_236_000_000);
+  assert.equal(overrides.visa["2026Q2"].revenue, 11_633_000_000);
+  assert.equal(overrides.servicenow["2026Q2"].revenue, 3_987_000_000);
 });
 
-test("uses Broadcom's official 2009 Q4 profit and removes the false growth spike", () => {
+test("uses Broadcom's official 2009 Q4 profit and removes the false growth spike", async () => {
   const sourceData = loadFinancialSourceData();
   const broadcom = sourceData.companies.avgo;
   const labels = sourceData.periods.filter((period) => period >= "2009Q4" && period <= "2010Q4");
@@ -187,11 +185,11 @@ test("uses Broadcom's official 2009 Q4 profit and removes the false growth spike
   assert.equal(broadcom.reportDates["2009Q4"], "2009-12-03");
   assert.ok(Math.abs(growth.get("2010Q4") - 127.7777777778) < 1e-9);
 
-  const updater = fs.readFileSync(path.join(__dirname, "..", "scripts", "auto-refresh-data.mjs"), "utf8");
-  assert.match(updater, /avgo:\s*\{[\s\S]*"2009Q4": \{[\s\S]*earnings: 72_000_000/);
+  const { COMPANY_OFFICIAL_QUARTERLY_OVERRIDES: overrides } = await import("../scripts/official-statements.mjs");
+  assert.equal(overrides.avgo["2009Q4"].earnings, 72_000_000);
 });
 
-test("fills Mastercard's audited 2004 data so 2005 Q2/Q4 revenue growth is real", () => {
+test("fills Mastercard's audited 2004 data so 2005 Q2/Q4 revenue growth is real", async () => {
   const sourceData = loadFinancialSourceData();
   const mastercard = sourceData.companies.mastercard;
   const revenue = new Map(sourceData.periods.map((period) => [period, mastercard.revenue[period] ?? null]));
@@ -201,7 +199,7 @@ test("fills Mastercard's audited 2004 data so 2005 Q2/Q4 revenue growth is real"
   );
   const officialQ2 = backfill.companies.mastercard.rows.find((row) => row.period === "2004Q2");
   const officialQ4 = backfill.companies.mastercard.rows.find((row) => row.period === "2004Q4");
-  const updater = fs.readFileSync(path.join(__dirname, "..", "scripts", "auto-refresh-data.mjs"), "utf8");
+  const { COMPANY_OFFICIAL_HISTORICAL_BACKFILL_PERIODS: overrides } = await import("../scripts/official-statements.mjs");
 
   assert.deepEqual(officialQ2, {
     period: "2004Q2",
@@ -225,19 +223,19 @@ test("fills Mastercard's audited 2004 data so 2005 Q2/Q4 revenue growth is real"
   assert.equal(mastercard.earnings["2004Q4"], 1_270_000);
   assert.ok(Math.abs(revenueGrowth.get("2005Q2") - 19.248696458228732) < 1e-12);
   assert.ok(Math.abs(revenueGrowth.get("2005Q4") - 4.681066348493356) < 1e-12);
-  assert.match(updater, /mastercard:\s*new Set\(\["2004Q2", "2004Q4"\]\)/);
+  assert.deepEqual([...overrides.mastercard], ["2004Q2", "2004Q4"]);
 });
 
-test("fills every remaining 2004 comparison period behind the early 2005 YoY gaps", () => {
+test("fills every remaining 2004 comparison period behind the early 2005 YoY gaps", async () => {
   const sourceData = loadFinancialSourceData();
   const backfill = JSON.parse(
     fs.readFileSync(path.join(__dirname, "..", "data", "historical-sec-backfill.json"), "utf8"),
   );
-  const updater = fs.readFileSync(path.join(__dirname, "..", "scripts", "auto-refresh-data.mjs"), "utf8");
+  const { COMPANY_OFFICIAL_HISTORICAL_BACKFILL_PERIODS: overrides } = await import("../scripts/official-statements.mjs");
   const expected = {
     microsoft: {
       quarters: { "2004Q2": [9_292_000_000, 2_690_000_000] },
-      growth: { "2005Q2": 11.275828669823508 },
+      growth: { "2005Q2": (10_161 - 9_292) / 9_292 * 100 },
     },
     alphabet: {
       quarters: {
@@ -258,9 +256,9 @@ test("fills every remaining 2004 comparison period behind the early 2005 YoY gap
         "2004Q4": [515_591_000, 25_879_000],
       },
       growth: {
-        "2005Q2": 21.806719572795362,
-        "2005Q3": 27.92477322112612,
-        "2005Q4": 22.89081849760759,
+        "2005Q2": (583_846 - 471_905) / 471_905 * 100,
+        "2005Q3": (574_812 - 456_061) / 456_061 * 100,
+        "2005Q4": (583_415 - 515_591) / 515_591 * 100,
       },
     },
     exxon: {
@@ -293,7 +291,7 @@ test("fills every remaining 2004 comparison period behind the early 2005 YoY gap
       assert.ok(Math.abs(growth.get(period) - value) < 1e-12, `${companyId}:${period}:computed growth`);
       assert.ok(Math.abs(company.revenueGrowth[period] - value) < 1e-12, `${companyId}:${period}:stored growth`);
     });
-    assert.match(updater, new RegExp(`${companyId}:\\s*new Set\\(`));
+    assert.deepEqual([...overrides[companyId]], Object.keys(quarters));
   });
 });
 
@@ -324,24 +322,24 @@ test("uses NVIDIA reported quarters instead of annual averages and operating-inc
   const revenueGrowth = computeYearOverYearGrowth(labels, revenue, 4);
   const earningsGrowth = computeYearOverYearGrowth(labels, earnings, 4);
 
-  assert.equal(nvidia.revenue["2005Q1"], 583_846_000);
-  assert.equal(nvidia.revenue["2007Q4"], 1_202_730_000);
-  assert.equal(nvidia.revenue["2008Q1"], 1_153_388_000);
-  assert.equal(nvidia.earnings["2005Q1"], 65_522_000);
-  assert.equal(nvidia.earnings["2007Q4"], 256_993_000);
-  assert.equal(nvidia.earnings["2008Q1"], 176_805_000);
-  assert.equal(nvidia.periodEndDates["2005Q1"], "2005-04-30");
-  assert.equal(nvidia.periodEndDates["2008Q1"], "2008-04-27");
+  assert.equal(nvidia.revenue["2005Q1"], 566_476_000);
+  assert.equal(nvidia.revenue["2007Q4"], 1_115_597_000);
+  assert.equal(nvidia.revenue["2008Q1"], 1_202_730_000);
+  assert.equal(nvidia.earnings["2005Q1"], 48_009_000);
+  assert.equal(nvidia.earnings["2007Q4"], 235_661_000);
+  assert.equal(nvidia.earnings["2008Q1"], 256_993_000);
+  assert.equal(nvidia.periodEndDates["2005Q1"], "2005-01-30");
+  assert.equal(nvidia.periodEndDates["2008Q1"], "2008-01-27");
   assert.equal(new Set(labels.slice(0, 4).map((period) => nvidia.revenue[period])).size, 4);
   assert.equal(new Set(labels.slice(0, 4).map((period) => nvidia.earnings[period])).size, 4);
-  assert.ok(Math.abs(revenueGrowth.get("2006Q1") - 16.7785683211) < 1e-9);
-  assert.ok(Math.abs(revenueGrowth.get("2006Q2") - 19.6076282332) < 1e-9);
-  assert.ok(Math.abs(earningsGrowth.get("2006Q1") - 40.5085314856) < 1e-9);
-  assert.ok(Math.abs(earningsGrowth.get("2006Q2") - 17.4989503339) < 1e-9);
+  assert.ok(Math.abs(revenueGrowth.get("2006Q1") - (633_614 - 566_476) / 566_476 * 100) < 1e-9);
+  assert.ok(Math.abs(revenueGrowth.get("2006Q2") - (681_807 - 583_846) / 583_846 * 100) < 1e-9);
+  assert.ok(Math.abs(earningsGrowth.get("2006Q1") - (97_374 - 48_009) / 48_009 * 100) < 1e-9);
+  assert.ok(Math.abs(earningsGrowth.get("2006Q2") - (92_064 - 65_522) / 65_522 * 100) < 1e-9);
   assert.ok(Math.abs(nvidia.revenueGrowth["2008Q1"] - revenueGrowth.get("2008Q1")) < 1e-9);
 
-  const updater = fs.readFileSync(path.join(__dirname, "..", "scripts", "auto-refresh-data.mjs"), "utf8");
-  assert.match(updater, /nvidia:\s*\{[\s\S]*"2005Q1": \{ revenue: 583_846_000/);
+  assert.equal(nvidia.revenue["2008Q2"], 1_153_388_000);
+  assert.equal(nvidia.earnings["2008Q2"], 176_805_000);
 });
 
 test("wires bilingual profit growth into all dashboard frequencies", () => {
@@ -351,9 +349,10 @@ test("wires bilingual profit growth into all dashboard frequencies", () => {
   assert.match(html, /name="metric" value="profitGrowth"/);
   assert.match(html, /data-i18n="profitGrowth">利润增速<\/span>/);
   assert.match(script, /profitGrowth: "Profit Growth"/);
-  assert.match(script, /quarterly\.profitGrowth\.set\(company\.id, quarterProfitGrowth\)/);
-  assert.match(script, /annual\.profitGrowth\.set\(company\.id, annualProfitGrowth\)/);
-  assert.match(script, /rollingAnnual\.profitGrowth\.set\(company\.id, rollingProfitGrowth\)/);
+  const model = fs.readFileSync(path.join(__dirname, "..", "dashboard-state.js"), "utf8");
+  assert.match(model, /quarterly\.profitGrowth\.set\(company\.id, quarterProfitGrowth\)/);
+  assert.match(model, /annual\.profitGrowth\.set\(company\.id, annualProfitGrowth\)/);
+  assert.match(model, /rollingAnnual\.profitGrowth\.set\(company\.id, rollingProfitGrowth\)/);
 });
 
 test("maps revenue and net income bars to their matching growth series", () => {

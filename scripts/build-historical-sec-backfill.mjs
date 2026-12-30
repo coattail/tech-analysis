@@ -2,6 +2,9 @@
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import process from "node:process";
+import { EUR_HISTORICAL_OVERRIDES } from "./official-statements.mjs";
+import { correctNativeBackfill } from "./historical-corrections.mjs";
+import registry from "../company-registry.js";
 
 const DATA_JS_PATH = new URL("../data.js", import.meta.url);
 const OUTPUT_PATH = new URL("../data/historical-sec-backfill.json", import.meta.url);
@@ -20,53 +23,15 @@ const COMPANY_CIK_OVERRIDE_BY_ID = {
   oracle: [777676, 1341439],
 };
 const REQUEST_HEADERS = {
-  "user-agent": "Codex/tech-analysis yuwan@example.com",
+  "user-agent": process.env.SEC_USER_AGENT?.trim() || "Tech-Analysis/1.0 (+https://github.com/coattail/tech-analysis)",
   accept: "application/json,text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
   "accept-language": "en-US,en;q=0.9",
   "cache-control": "no-cache",
 };
-const COMPANY_SOURCES = [
-  { id: "nvidia", ticker: "NVDA", slug: "nvda", name: "英伟达" },
-  { id: "alphabet", ticker: "GOOGL", slug: "googl", name: "谷歌" },
-  { id: "apple", ticker: "AAPL", slug: "aapl", name: "苹果" },
-  { id: "microsoft", ticker: "MSFT", slug: "msft", name: "微软" },
-  { id: "amazon", ticker: "AMZN", slug: "amzn", name: "亚马逊" },
-  { id: "avgo", ticker: "AVGO", slug: "avgo", name: "博通" },
-  { id: "meta", ticker: "META", slug: "meta", name: "Meta" },
-  { id: "tsmc", ticker: "TSM", slug: "tsm", name: "台积电" },
-  { id: "tsla", ticker: "TSLA", slug: "tsla", name: "特斯拉" },
-  { id: "walmart", ticker: "WMT", slug: "wmt", name: "沃尔玛" },
-  { id: "berkshire", ticker: "BRK.B", slug: "brk.b", name: "伯克希尔" },
-  { id: "jpmorgan", ticker: "JPM", slug: "jpm", name: "摩根大通" },
-  { id: "lilly", ticker: "LLY", slug: "lly", name: "礼来" },
-  { id: "exxon", ticker: "XOM", slug: "xom", name: "埃克森美孚" },
-  { id: "visa", ticker: "V", slug: "v", name: "Visa" },
-  { id: "asml", ticker: "ASML", slug: "asml", name: "阿斯麦" },
-  { id: "micron", ticker: "MU", slug: "mu", name: "美光" },
-  { id: "jnj", ticker: "JNJ", slug: "jnj", name: "强生" },
-  { id: "oracle", ticker: "ORCL", slug: "orcl", name: "甲骨文" },
-  { id: "amd", ticker: "AMD", slug: "amd", name: "AMD" },
-  { id: "mastercard", ticker: "MA", slug: "ma", name: "万事达" },
-  { id: "costco", ticker: "COST", slug: "cost", name: "好市多" },
-  { id: "netflix", ticker: "NFLX", slug: "nflx", name: "奈飞" },
-  { id: "bankofamerica", ticker: "BAC", slug: "bac", name: "美国银行" },
-  { id: "caterpillar", ticker: "CAT", slug: "cat", name: "卡特彼勒" },
-  { id: "chevron", ticker: "CVX", slug: "cvx", name: "雪佛龙" },
-  { id: "palantir", ticker: "PLTR", slug: "pltr", name: "Palantir" },
-  { id: "cisco", ticker: "CSCO", slug: "csco", name: "思科" },
-  { id: "abbvie", ticker: "ABBV", slug: "abbv", name: "艾伯维" },
-  { id: "homedepot", ticker: "HD", slug: "hd", name: "家得宝" },
-  { id: "ibm", ticker: "IBM", slug: "ibm", name: "IBM" },
-  { id: "sap", ticker: "SAP", slug: "sap", name: "SAP" },
-  { id: "crowdstrike", ticker: "CRWD", slug: "crwd", name: "CrowdStrike" },
-  { id: "salesforce", ticker: "CRM", slug: "crm", name: "Salesforce" },
-  { id: "servicenow", ticker: "NOW", slug: "now", name: "ServiceNow" },
-  { id: "datadog", ticker: "DDOG", slug: "ddog", name: "Datadog" },
-  { id: "snowflake", ticker: "SNOW", slug: "snow", name: "Snowflake" },
-  { id: "cloudflare", ticker: "NET", slug: "net", name: "Cloudflare" },
-  { id: "adobe", ticker: "ADBE", slug: "adbe", name: "Adobe" },
-  { id: "zoom", ticker: "ZM", slug: "zm", name: "Zoom" },
-];
+// Preserve the archived collector's original scope. Recent issuers have
+// separate, listing-specific history and audited overrides.
+const COMPANY_SOURCES = registry.COMPANY_SOURCES.filter(c =>
+  !["iren", "spacex", "skhynix", "coreweave", "nebius", "chronoscale", "sharonai"].includes(c.id));
 const COMPANY_START_OVERRIDES = {
   meta: "2010Q1",
   tsla: "2010Q1",
@@ -155,33 +120,6 @@ const ROW_ALIASES = {
   ],
 };
 
-// ASML's older 6-K packages contain several tables with labels that normalize to
-// "net income".  The generic historical parser can therefore select an equity-
-// method or other auxiliary row instead of the consolidated statement.  Keep the
-// affected period on ASML's official US GAAP quarterly-summary basis (EUR).
-// Sources: ASML quarterly press releases for Q4 2016 through Q4 2020.
-const COMPANY_OFFICIAL_QUARTERLY_OVERRIDES = {
-  asml: {
-    "2016Q4": { revenue: 1_907_000_000, grossProfit: 901_000_000, netIncome: 524_000_000 },
-    "2017Q1": { revenue: 1_944_000_000, grossProfit: 925_000_000, netIncome: 452_000_000 },
-    "2017Q2": { revenue: 2_101_000_000, grossProfit: 946_000_000, netIncome: 466_000_000 },
-    "2017Q3": { revenue: 2_447_000_000, grossProfit: 1_050_000_000, netIncome: 557_000_000 },
-    "2017Q4": { revenue: 2_561_000_000, grossProfit: 1_156_000_000, netIncome: 644_000_000 },
-    "2018Q1": { revenue: 2_285_000_000, grossProfit: 1_113_000_000, netIncome: 540_000_000 },
-    "2018Q2": { revenue: 2_740_000_000, grossProfit: 1_187_000_000, netIncome: 584_000_000 },
-    "2018Q3": { revenue: 2_776_000_000, grossProfit: 1_336_000_000, netIncome: 680_000_000 },
-    "2018Q4": { revenue: 3_143_000_000, grossProfit: 1_393_000_000, netIncome: 788_000_000 },
-    "2019Q1": { revenue: 2_229_000_000, grossProfit: 928_000_000, netIncome: 355_000_000 },
-    "2019Q2": { revenue: 2_568_000_000, grossProfit: 1_105_000_000, netIncome: 476_000_000 },
-    "2019Q3": { revenue: 2_987_000_000, grossProfit: 1_307_000_000, netIncome: 627_000_000 },
-    "2019Q4": { revenue: 4_036_000_000, grossProfit: 1_940_000_000, netIncome: 1_134_000_000 },
-    "2020Q1": { revenue: 2_441_000_000, grossProfit: 1_101_000_000, netIncome: 391_000_000 },
-    "2020Q2": { revenue: 3_326_000_000, grossProfit: 1_603_000_000, netIncome: 751_000_000 },
-    "2020Q3": { revenue: 3_958_000_000, grossProfit: 1_881_000_000, netIncome: 1_062_000_000 },
-    "2020Q4": { revenue: 4_254_000_000, grossProfit: 2_212_000_000, netIncome: 1_351_000_000 },
-  },
-};
-
 let secTickerMapCache = null;
 const submissionsCache = new Map();
 
@@ -255,19 +193,7 @@ function periodYear(period) {
   return parsed?.year ?? null;
 }
 
-function calendarQuarterFromDate(dateKey) {
-  const parsed = parseDateKey(dateKey);
-  if (!parsed) return null;
-  let { year, month, day } = parsed;
-  if ([1, 4, 7, 10].includes(month) && day >= 1 && day <= 7) {
-    month -= 1;
-    if (month <= 0) {
-      month += 12;
-      year -= 1;
-    }
-  }
-  return `${year}Q${Math.floor((month - 1) / 3) + 1}`;
-}
+const calendarQuarterFromDate = registry.toQuarterLabel;
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -1645,7 +1571,7 @@ function normalizeCompanyBackfillRows(companyId, rows) {
 
   return rows.map((row) => {
     const shouldNormalizeScale = ["salesforce", "adobe"].includes(companyId);
-    const officialOverride = COMPANY_OFFICIAL_QUARTERLY_OVERRIDES[companyId]?.[row.period];
+    const officialOverride = EUR_HISTORICAL_OVERRIDES[companyId]?.[row.period];
     const revenue = officialOverride?.revenue ?? (shouldNormalizeScale ? normalizeValue(row.revenue) : row.revenue);
     let grossProfit = officialOverride?.grossProfit ?? (shouldNormalizeScale ? normalizeValue(row.grossProfit) : row.grossProfit);
     let netIncome = officialOverride?.netIncome ?? (shouldNormalizeScale ? normalizeValue(row.netIncome) : row.netIncome);
@@ -1881,6 +1807,9 @@ function mergeEntriesIntoRows(entries, minPeriod, maxPeriod, annualRevenueSeries
 function mergeBackfillPayload(existingPayload, nextPayload) {
   if (!existingPayload?.rows?.length) return nextPayload;
   if (!nextPayload?.rows?.length) return existingPayload;
+  if (nextPayload.reportingCurrency !== existingPayload.reportingCurrency) {
+    throw Error("Historical backfill cannot merge different statement currencies");
+  }
 
   const rowMap = new Map();
   existingPayload.rows.forEach((row) => rowMap.set(row.period, row));
@@ -2085,6 +2014,9 @@ async function buildCompanyBackfill(company, currentEarliestPeriod, targetStartP
     }
   });
 
+  if (EUR_HISTORICAL_OVERRIDES[company.id] && reportingCurrency !== "EUR") {
+    throw Error(company.ticker + " historical overrides require confirmed EUR statements");
+  }
   return {
     reportingCurrency,
     rows: normalizeCompanyBackfillRows(
@@ -2183,6 +2115,7 @@ async function run() {
     }
 
     output.companies[company.id] = mergeBackfillPayload(output.companies[company.id], backfill);
+    correctNativeBackfill(company.id, output.companies[company.id]);
     console.log(`  已补齐 ${backfill.rows.length} 个季度，区间 ${backfill.rows[0].period} -> ${backfill.rows.at(-1).period}`);
     await writeFile(OUTPUT_PATH, `${JSON.stringify(output, null, 2)}\n`, "utf8");
     await sleep(200);

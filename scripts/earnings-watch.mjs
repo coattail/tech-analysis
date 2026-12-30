@@ -2,12 +2,15 @@
 // Fast path: one shared snapshot plus official releases for every tracked issuer.
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
-import { COMPANY_SOURCES, COMPANY_OFFICIAL_QUARTERLY_OVERRIDES, parseDataJs, formatDataJs, fetchJsonWithCurl } from "./auto-refresh-data.mjs";
+import registry from "../company-registry.js";
+import { COMPANY_OFFICIAL_QUARTERLY_OVERRIDES, parseDataJs, formatDataJs, fetchJsonWithCurl, validateCompanyUpdates, toQuarterLabel } from "./auto-refresh-data.mjs";
+import { derivedIssues, recomputeDerivedMetrics, releaseScale, validDate, writeRefreshReport } from "./refresh-validation.mjs";
 import { enrichAmdRelease } from "./amd-earnings.mjs";
 
 const DATA = new URL("../data.js", import.meta.url);
 const OUT = new URL("../output/", import.meta.url);
-export const tickerKey = ticker => ({ SKHY: "000660", TSMC: "TSM" }[ticker] ?? ticker.replace(/[^A-Z0-9]/gi, "").toUpperCase());
+const { COMPANY_SOURCES } = registry;
+export const { tickerKey } = registry;
 const finite = Number.isFinite;
 const requiredAmounts = entry => [entry.revenueBn, entry.netIncomeBn];
 const CASH_FLOW_METRICS = ["operatingCashFlow", "capex", "freeCashFlow"];
@@ -44,12 +47,27 @@ function recentReport(filingDate, now) {
   return age >= 0 && age < 22 * 86_400_000;
 }
 
-function releaseScale(entry) {
-  if (!entry.statementCurrency || entry.statementCurrency === "USD") return 1;
-  if (entry.displayCurrency === "USD" && finite(entry.displayScaleFactor) && entry.displayScaleFactor > 0) {
-    return entry.displayScaleFactor;
+// The comparison source must be independent of local actuals. Limit checks
+// to published, standalone quarters, not forecasts or fiscal-label guesses.
+export function expectedDisclosures(shared, now = new Date()) {
+  const expected = new Map();
+  const currentDate = now.toISOString().slice(0, 10);
+  const tracked = new Map(COMPANY_SOURCES.map(c => [tickerKey(c.ticker), c.id]));
+  for (const company of shared.companies) {
+    const id = tracked.get(tickerKey(company.ticker));
+    if (!id) continue;
+    for (const q of [...(company.quarters ?? [])].sort().reverse()) {
+      const entry = company.financials?.[q];
+      if (!entry || entry.forecast || entry.isForecast || entry.isEstimate ||
+          entry.statementSpanQuarters > 1 || entry.statementValueMode === "cumulative" ||
+          !validDate(entry.statementFilingDate) || entry.statementFilingDate > currentDate ||
+          !validDate(entry.periodEnd) || entry.periodEnd > entry.statementFilingDate ||
+          !requiredAmounts(entry).every(finite) || toQuarterLabel(entry.periodEnd) !== q) continue;
+      expected.set(id, q);
+      break;
+    }
   }
-  return null;
+  return expected;
 }
 
 export async function publishedDataset(fetcher = fetchJsonWithCurl) {
@@ -112,23 +130,27 @@ export function manifest(data, shared, now = new Date()) {
 }
 
 export function applyQuarter(data, companyId, quarter, entry, official = {}) {
-  if (!/^\d{4}Q[1-4]$/.test(quarter) || entry.statementSpanQuarters > 1 || entry.statementValueMode === "cumulative") return false;
+  if (!/^\d{4}Q[1-4]$/.test(quarter) || entry.forecast || entry.isForecast || entry.isEstimate || entry.statementSpanQuarters > 1 || entry.statementValueMode === "cumulative") return false;
   const scale = releaseScale(entry);
   if (!scale || !requiredAmounts(entry).every(finite) || entry.revenueBn <= 0) return false;
-  const company = data.companies[companyId];
-  if (!company) return false;
+  const existing = data.companies[companyId];
+  if (!existing) return false;
+  const company = structuredClone(existing);
   const previous = actualQuarters(company).at(-1) ?? "";
   const filed = entry.statementFilingDate ?? "";
   const previousRevenue = company.revenue?.[previous];
   if (Math.abs(entry.netIncomeBn) > entry.revenueBn * 20
     || (previousRevenue > 0 && (entry.revenueBn * scale * 1e9 / previousRevenue < .02 || entry.revenueBn * scale * 1e9 / previousRevenue > 50))) return false;
   if (quarter < previous || (quarter === previous && filed < (company.reportDates?.[quarter] ?? ""))) return false;
-  if (!entry.periodEnd || !filed || entry.periodEnd > filed) return false;
+  if (!validDate(entry.periodEnd) || !validDate(filed) || entry.periodEnd > filed ||
+      (finite(entry.grossMarginPct) && Math.abs(entry.grossMarginPct) > 100) ||
+      (finite(entry.grossProfitBn) && Math.abs(entry.grossProfitBn) > entry.revenueBn) ||
+      (finite(entry.capexBn) && entry.capexBn < 0)) return false;
   const periodEnd = official.periodEndDate ?? entry.periodEnd;
   const reportDate = official.reportDate ?? filed;
   // Providers can round a fiscal end to the nearest month boundary.
   const difference = Math.abs(Date.parse(entry.periodEnd) - Date.parse(periodEnd));
-  if (!(difference <= 7 * 86_400_000) || periodEnd > reportDate) return false;
+  if (!(difference <= 7 * 86_400_000) || periodEnd > reportDate || toQuarterLabel(periodEnd) !== quarter) return false;
   const amounts = { revenue: entry.revenueBn, earnings: entry.netIncomeBn, operatingIncome: entry.operatingIncomeBn, netAssets: entry.netAssetsBn,
     operatingCashFlow: entry.operatingCashFlowBn, capex: entry.capexBn };
   const usd = Object.fromEntries(Object.entries(amounts).map(([metric, amount]) => [
@@ -161,24 +183,21 @@ export function applyQuarter(data, companyId, quarter, entry, official = {}) {
   }
   company.periodEndDates ??= {}; company.periodEndDates[quarter] = periodEnd;
   company.reportDates ??= {}; company.reportDates[quarter] = reportDate;
-  const prior = `${Number(quarter.slice(0, 4)) - 1}${quarter.slice(4)}`;
-  company.revenueGrowth ??= {};
-  company.revenueGrowth[quarter] = company.revenue[prior] > 0 ? (company.revenue[quarter] / company.revenue[prior] - 1) * 100 : null;
-  if (finite(company.revenueGrowth[quarter])) clearForecast("revenueGrowth");
-  company.roe ??= {};
-  company.roe[quarter] = company.netAssets?.[quarter] ? company.earnings[quarter] / company.netAssets[quarter] * 100 : null;
-  if (finite(company.roe[quarter])) clearForecast("roe");
+  recomputeDerivedMetrics(company, [quarter]);
   if (actual(company, "operatingCashFlow", quarter) && actual(company, "capex", quarter)) {
     company.freeCashFlow ??= {};
     company.freeCashFlow[quarter] = company.operatingCashFlow[quarter] - company.capex[quarter];
     clearForecast("freeCashFlow");
   }
+  if (validateCompanyUpdates(company, existing).length) return false;
+  Object.assign(existing, company);
   data.periods = [...new Set([...data.periods, quarter])].sort();
   return true;
 }
 
 export function synchronize(data, shared, releases, now = new Date(), overrides = {}) {
   const sharedMap = new Map(shared.companies.map(c => [tickerKey(c.ticker), c]));
+  const expected = expectedDisclosures(shared, now);
   const updates = new Set();
   const failures = [];
   const fallbacks = new Set();
@@ -190,9 +209,12 @@ export function synchronize(data, shared, releases, now = new Date(), overrides 
     const c = data.companies[id];
     const before = actualQuarters(c).at(-1);
     const retryRecent = recentReport(c?.reportDates?.[before], now) && missingMetrics(c, before).length > 0;
-    if (check?.reason === "outside-company-earnings-window" && !retryRecent) continue;
+    const disclosed = expected.get(id);
+    const missingRelease = disclosed && (!actual(c, "revenue", disclosed) || !actual(c, "earnings", disclosed));
+    if (check?.reason === "outside-company-earnings-window" && !retryRecent && !missingRelease) continue;
     const upstream = sharedMap.get(tickerKey(ticker));
     for (const quarter of upstream?.quarters ?? []) {
+      if (before && quarter < before) continue;
       const entry = upstream.financials?.[quarter];
       if (entry && applyQuarter(data, id, quarter, entry, overrides[id]?.[quarter])) updates.add(id);
     }
@@ -201,11 +223,12 @@ export function synchronize(data, shared, releases, now = new Date(), overrides 
     if (candidate?.entry && applyQuarter(data, id, candidate.quarter, candidate.entry, overrides[id]?.[candidate.quarter])) updates.add(id);
 
     const latest = actualQuarters(c).at(-1);
-    if (!check?.needsUpdate && !retryRecent && !updates.has(id)) continue;
+    if (!check?.needsUpdate && !retryRecent && !missingRelease && !updates.has(id)) continue;
     const gaps = latest ? missingMetrics(c, latest, candidate?.quarter === latest ? candidate.entry : undefined) : [];
     const unparsed = check?.needsUpdate && (!candidate?.entry || !requiredAmounts(candidate.entry).every(finite)
       || !releaseScale(candidate.entry) || (check.remoteQuarter && (!latest || latest < check.remoteQuarter)));
-    if (unparsed || gaps.some(metric => !CASH_FLOW_METRICS.includes(metric))) {
+    if (unparsed || (missingRelease && (!actual(c, "revenue", disclosed) || !actual(c, "earnings", disclosed)))
+        || gaps.some(metric => !CASH_FLOW_METRICS.includes(metric))) {
       fallbacks.add(id);
     }
     cashFlowCompanies.add(id);
@@ -213,15 +236,20 @@ export function synchronize(data, shared, releases, now = new Date(), overrides 
   return { companies: [...updates], fallbacks: [...fallbacks], cashFlowCompanies: [...cashFlowCompanies], failures };
 }
 
-export function releaseCoverageIssues(data, releases, synchronizedCompanies = [], now = new Date(), overrides = {}) {
+export function coverageReport(data, releases, synchronizedCompanies = [], now = new Date(), overrides = {}, expectedPeriods = new Map()) {
   const issues = [];
   const checks = new Map(releases.report.map(check => [check.companyId, check]));
   for (const { id, ticker } of COMPANY_SOURCES) {
     const check = checks.get(id);
-    if (check?.reason === "check-failed") issues.push(`${ticker}: source check failed`);
+    const flag = message => issues.push({ companyId: id, message });
+    if (check?.reason === "check-failed") flag(`${ticker}: source check failed`);
     const c = data.companies[id];
     const latest = actualQuarters(c).at(-1) ?? "";
-    const expected = check?.remoteQuarter;
+    const disclosed = expectedPeriods.get(id);
+    if (disclosed && (!actual(c, "revenue", disclosed) || !actual(c, "earnings", disclosed))) {
+      flag(`${ticker} ${disclosed}: published quarter missing locally`);
+    }
+    const expected = check?.remoteQuarter || check?.release?.quarter;
     const entry = check?.release?.quarter === latest ? check?.release?.entry : undefined;
     const official = overrides[id]?.[latest];
     const expectedFiling = entry && official?.periodEndDate === entry.periodEnd
@@ -230,36 +258,53 @@ export function releaseCoverageIssues(data, releases, synchronizedCompanies = []
     if (check?.needsUpdate && (expected
       ? latest < expected || (latest === expected && filed < (expectedFiling ?? ""))
       : (!latest || latest <= (check.localQuarter ?? "")) && filed < check.remoteFilingDate)) {
-      issues.push(`${ticker}: release detected but financial data still lags`);
+      flag(`${ticker}: release detected but financial data still lags`);
       continue;
     }
     if (!latest || !(check?.needsUpdate || synchronizedCompanies.includes(id) || recentReport(filed, now))) continue;
     const expectedEnd = official?.periodEndDate ?? entry?.periodEnd;
     if (expectedEnd && c.periodEndDates?.[latest] !== expectedEnd) {
-      issues.push(`${ticker} ${latest}: period end does not match the release`);
+      flag(`${ticker} ${latest}: period end does not match the release`);
       continue;
     }
+    const end = c.periodEndDates?.[latest];
+    if (!validDate(end) || toQuarterLabel(end) !== latest ||
+        Object.entries(c.periodEndDates ?? {}).some(([q, date]) => q !== latest && date === end && actual(c, "revenue", q))) {
+      flag(`${ticker} ${latest}: invalid or duplicate period end`);
+    }
+    if (Math.abs(c.grossMargin?.[latest]) > 100 || c.capex?.[latest] < 0) {
+      flag(`${ticker} ${latest}: check gross margin and capital spending`);
+    }
+    for (const problem of derivedIssues(c, latest)) flag(ticker + " " + problem);
     const gaps = missingMetrics(c, latest, entry);
-    if (gaps.length) issues.push(`${ticker} ${latest}: missing actuals for ${gaps.join(", ")}`);
+    if (gaps.length) flag(`${ticker} ${latest}: missing actuals for ${gaps.join(", ")}`);
     if (CASH_FLOW_METRICS.every(metric => actual(c, metric, latest))
       && c.freeCashFlow[latest] !== c.operatingCashFlow[latest] - c.capex[latest]) {
-      issues.push(`${ticker} ${latest}: free cash flow does not reconcile`);
+      flag(`${ticker} ${latest}: free cash flow does not reconcile`);
     }
     if (actual(c, "netAssets", latest) && actual(c, "roe", latest) && c.netAssets[latest] !== 0
       && Math.abs(c.roe[latest] - c.earnings[latest] / c.netAssets[latest] * 100) > 1e-6) {
-      issues.push(`${ticker} ${latest}: ROE does not reconcile`);
+      flag(`${ticker} ${latest}: ROE does not reconcile`);
     }
   }
   return issues;
+}
+
+export function releaseCoverageIssues(...args) {
+  return coverageReport(...args).map(issue => issue.message);
 }
 
 async function run() {
   await mkdir(OUT, { recursive: true });
   const data = parseDataJs(await readFile(DATA, "utf8"));
   if (process.argv.includes("--verify-coverage")) {
-    const issues = releaseCoverageIssues(data, { report: [] });
+    const index = process.argv.indexOf("--disclosures");
+    const shared = index >= 0 ? JSON.parse(await readFile(process.argv[index + 1], "utf8")) : await publishedDataset();
+    const expected = expectedDisclosures(shared);
+    if (!expected.size) throw Error("No independently published disclosures available");
+    const issues = releaseCoverageIssues(data, { report: [] }, [], new Date(), {}, expected);
     if (issues.length) throw Error(issues.join("\n"));
-    console.log("Verified coverage of recent quarterly reports");
+    console.log(`Checked local fields and ${expected.size} independently published quarterly disclosures`);
     return;
   }
   if (process.argv.includes("--prepare")) {
@@ -273,8 +318,12 @@ async function run() {
   const releases = JSON.parse(await readFile(new URL("earnings-release-report.json", OUT), "utf8"));
   if (process.argv.includes("--verify")) {
     const sync = JSON.parse(await readFile(new URL("earnings-sync-report.json", OUT), "utf8"));
-    const missing = releaseCoverageIssues(data, releases, sync.companies, new Date(), COMPANY_OFFICIAL_QUARTERLY_OVERRIDES);
-    if (missing.length) throw Error(missing.join("\n"));
+    const missing = coverageReport(data, releases, sync.companies, new Date(),
+      COMPANY_OFFICIAL_QUARTERLY_OVERRIDES, expectedDisclosures(shared));
+    const checkedCompanies = releases.report.filter(check => check.reason !== "outside-company-earnings-window")
+      .map(check => check.companyId);
+    await writeRefreshReport("earnings-verify", missing, { checkedCompanies: [...new Set([...checkedCompanies, ...sync.companies])] });
+    if (missing.length) throw Error(missing.map(issue => issue.message).join("\n"));
     console.log(`Verified all ${releases.checked} companies against detected releases`);
     return;
   }
@@ -286,6 +335,16 @@ async function run() {
     }
   } catch (error) { console.error(`AMD official HTML fallback: ${error.message}`); }
   const result = synchronize(data, shared, releases, new Date(), COMPANY_OFFICIAL_QUARTERLY_OVERRIDES);
+  const checks = new Map(releases.report.map(check => [check.companyId, check]));
+  const issues = [];
+  for (const { id } of COMPANY_SOURCES) {
+    const check = checks.get(id);
+    if (!check || check.reason === "check-failed") issues.push({ companyId: id, message: check?.error ?? "missing source check" });
+  }
+  if (issues.length && !result.failures.length) result.failures.push("Incomplete company release checks");
+  await writeRefreshReport("earnings-sync", issues, {
+    checkedCompanies: releases.report.filter(check => check.reason !== "outside-company-earnings-window").map(check => check.companyId),
+  });
   if (releases.checked !== COMPANY_SOURCES.length) result.failures.push(`Only ${releases.checked}/${COMPANY_SOURCES.length} companies checked`);
   if (result.companies.length) {
     data.meta.generatedAt = new Date().toISOString();
